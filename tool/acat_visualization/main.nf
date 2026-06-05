@@ -56,54 +56,63 @@ workflow ACAT_VISUALIZATION {
     ch_multiqc_report = Channel.empty()
     ch_multiqc_data   = Channel.empty()
     if (!params.skip_multiqc) {
-        // MultiQC config
-        ch_multiqc_config = file("${projectDir}/assets/multiqc_config.yml")
-        ch_multiqc_custom_config = params.multiqc_config ? file(params.multiqc_config) : []
+        // MultiQC config (Dimension 6: value channels)
+        ch_multiqc_config = Channel.value(file("${projectDir}/assets/multiqc_config.yml"))
+        ch_multiqc_custom_config = params.multiqc_config ? Channel.value(file(params.multiqc_config)) : Channel.empty()
 
-        // Collect all QC files
+        // Dimension 6+7: Pre-collect QC channels ONCE to prevent exhaustion
+        // Each queue channel is consumed via .collect() exactly once, then reused as value
+        ch_fastqc_collected    = ch_fastqc_reports.collect { it[1] }.ifEmpty([])
+        ch_trim_collected      = ch_trim_reports.collect { it[1] }.ifEmpty([])
+        ch_flagstat_collected  = ch_flagstat_reports.collect { it[1] }.ifEmpty([])
+        ch_metrics_collected   = ch_complexity_metrics.collect { it[1] }.ifEmpty([])
+        ch_preseq_collected    = ch_preseq_data.collect { it[1] }.ifEmpty([])
+        ch_peaks_collected     = ch_peak_files.collect { it[1] }.ifEmpty([])
+
+        // Collect all QC files — reuse pre-collected value channels
         MULTIQC(
-            Channel.value(file(ch_multiqc_config)),
-            Channel.value(ch_multiqc_custom_config),
+            ch_multiqc_config,
+            ch_multiqc_custom_config,
             Channel.empty(),                                                // software_versions
             Channel.empty(),                                                // workflow_summary
 
-            ch_fastqc_reports.collect { it[1] }.ifEmpty([]),               // fastqc
-            ch_trim_reports.collect { it[1] }.ifEmpty([]),                 // trimgalore/fastqc
-            ch_trim_reports.collect { it[1] }.ifEmpty([]),                  // trimgalore
+            ch_fastqc_collected,                                            // fastqc
+            ch_trim_collected,                                              // trimgalore/fastqc
+            ch_trim_collected,                                              // trimgalore
 
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // alignment/library
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // alignment/library
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // alignment/library
+            ch_flagstat_collected,                                          // alignment/library
+            ch_flagstat_collected,                                          // alignment/library
+            ch_flagstat_collected,                                          // alignment/library
 
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // unfiltered stats
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // unfiltered flagstat
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // unfiltered idxstats
-            ch_complexity_metrics.collect { it[1] }.ifEmpty([]),            // picard_metrics
+            ch_flagstat_collected,                                          // unfiltered stats
+            ch_flagstat_collected,                                          // unfiltered flagstat
+            ch_flagstat_collected,                                          // unfiltered idxstats
+            ch_metrics_collected,                                           // picard_metrics
 
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // filtered stats
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // filtered flagstat
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // filtered idxstats
-            ch_complexity_metrics.collect { it[1] }.ifEmpty([]),            // filtered picard_metrics
+            ch_flagstat_collected,                                          // filtered stats
+            ch_flagstat_collected,                                          // filtered flagstat
+            ch_flagstat_collected,                                          // filtered idxstats
+            ch_metrics_collected,                                           // filtered picard_metrics
 
-            ch_preseq_data.collect { it[1] }.ifEmpty([]),                  // preseq
+            ch_preseq_collected,                                            // preseq
 
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // deeptools
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // deeptools
+            ch_flagstat_collected,                                          // deeptools
+            ch_flagstat_collected,                                          // deeptools
 
-            ch_peak_files.collect { it[1] }.ifEmpty([]),                  // macs2 peaks
-            ch_peak_files.collect { it[1] }.ifEmpty([]),                  // macs2 peaks
-            ch_peak_files.collect { it[1] }.ifEmpty([]),                  // macs2 annotation
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // featurecounts
+            ch_peaks_collected,                                             // macs2 peaks
+            ch_peaks_collected,                                             // macs2 peaks
+            ch_peaks_collected,                                             // macs2 annotation
+            ch_flagstat_collected,                                          // featurecounts
 
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // replicate stats
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // replicate flagstat
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // replicate idxstats
-            ch_complexity_metrics.collect { it[1] }.ifEmpty([]),            // replicate picard
+            ch_flagstat_collected,                                          // replicate stats
+            ch_flagstat_collected,                                          // replicate flagstat
+            ch_flagstat_collected,                                          // replicate idxstats
+            ch_metrics_collected,                                           // replicate picard
 
-            ch_peak_files.collect { it[1] }.ifEmpty([]),                  // replicate peaks
-            ch_peak_files.collect { it[1] }.ifEmpty([]),                  // replicate peaks
-            ch_peak_files.collect { it[1] }.ifEmpty([]),                  // replicate annotation
-            ch_flagstat_reports.collect { it[1] }.ifEmpty([]),             // replicate featurecounts
+            ch_peaks_collected,                                             // replicate peaks
+            ch_peaks_collected,                                             // replicate peaks
+            ch_peaks_collected,                                             // replicate annotation
+            ch_flagstat_collected,                                          // replicate featurecounts
 
             Channel.empty(),                                                // deseq2 library pca
             Channel.empty(),                                                // deseq2 library dists

@@ -124,9 +124,10 @@ workflow ACAT_COMPLEXITYQC {
     ch_macs_gsize = params.macs_gsize ?: 'hs'
 
     // MultiQC header files for peak QC
-    ch_peak_count_header    = file("${projectDir}/assets/multiqc/merged_library_peak_count_header.txt")
-    ch_frip_score_header    = file("${projectDir}/assets/multiqc/merged_library_frip_score_header.txt")
-    ch_peak_annotation_header = file("${projectDir}/assets/multiqc/merged_library_peak_annotation_header.txt")
+    // Dimension 6: value channels for shared resources — single-read, multi-consumer
+    ch_peak_count_header    = Channel.value(file("${projectDir}/assets/multiqc/merged_library_peak_count_header.txt"))
+    ch_frip_score_header    = Channel.value(file("${projectDir}/assets/multiqc/merged_library_frip_score_header.txt"))
+    ch_peak_annotation_header = Channel.value(file("${projectDir}/assets/multiqc/merged_library_peak_annotation_header.txt"))
 
     CALL_ANNOTATE_PEAKS(
         ch_filtered_bam.map { meta, bam, bai -> [ meta, bam, [] ] },
@@ -134,9 +135,9 @@ workflow ACAT_COMPLEXITYQC {
         ch_gtf_ch,
         ch_macs_gsize,
         '.mLb.clN_peaks.annotatePeaks.txt',
-        Channel.value(ch_peak_count_header),
-        Channel.value(ch_frip_score_header),
-        Channel.value(ch_peak_annotation_header),
+        ch_peak_count_header,
+        ch_frip_score_header,
+        ch_peak_annotation_header,
         params.narrow_peak,
         params.skip_peak_annotation,
         params.skip_peak_qc
@@ -155,8 +156,8 @@ workflow ACAT_COMPLEXITYQC {
     ch_deseq2_qc_pdf        = Channel.empty()
 
     if (!params.skip_consensus_peaks) {
-        ch_deseq2_pca_header = file("${projectDir}/assets/multiqc/merged_library_deseq2_pca_header.txt")
-        ch_deseq2_cluster_header = file("${projectDir}/assets/multiqc/merged_library_deseq2_clustering_header.txt")
+        ch_deseq2_pca_header = Channel.value(file("${projectDir}/assets/multiqc/merged_library_deseq2_pca_header.txt"))
+        ch_deseq2_cluster_header = Channel.value(file("${projectDir}/assets/multiqc/merged_library_deseq2_clustering_header.txt"))
 
         // Group BAMs by sample for consensus
         ch_bams_for_consensus = ch_filtered_bam
@@ -167,8 +168,8 @@ workflow ACAT_COMPLEXITYQC {
             ch_bams_for_consensus,
             ch_fasta_ch,
             ch_gtf_ch,
-            Channel.value(ch_deseq2_pca_header),
-            Channel.value(ch_deseq2_cluster_header),
+            ch_deseq2_pca_header,
+            ch_deseq2_cluster_header,
             params.narrow_peak,
             params.skip_peak_annotation,
             params.skip_deseq2_qc

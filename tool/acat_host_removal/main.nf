@@ -6,14 +6,14 @@
 // and Picard MarkDuplicates
 //
 
-// Alignment subworkflows (nf-core)
-include { FASTQ_ALIGN_BOWTIE2  } from '../../../subworkflows/nf-core/fastq_align_bowtie2/main'
-include { FASTQ_ALIGN_BWA      } from '../../../subworkflows/nf-core/fastq_align_bwa/main'
-include { FASTQ_ALIGN_CHROMAP  } from '../../../subworkflows/nf-core/fastq_align_chromap/main'
-include { ALIGN_STAR           } from '../align_star'
+// Dimension 5: as aliases for alignment subworkflows
+include { FASTQ_ALIGN_BOWTIE2  as ALIGN_BOWTIE2  } from '../../../subworkflows/nf-core/fastq_align_bowtie2/main'
+include { FASTQ_ALIGN_BWA      as ALIGN_BWA      } from '../../../subworkflows/nf-core/fastq_align_bwa/main'
+include { FASTQ_ALIGN_CHROMAP  as ALIGN_CHROMAP  } from '../../../subworkflows/nf-core/fastq_align_chromap/main'
+include { ALIGN_STAR                            } from '../align_star'
 
-// Mark duplicates (nf-core)
-include { BAM_MARKDUPLICATES_PICARD } from '../../../subworkflows/nf-core/bam_markduplicates_picard/main'
+// Mark duplicates (nf-core) — Dimension 5: unique alias for multi-module usage
+include { BAM_MARKDUPLICATES_PICARD as MARKDUP_HOST } from '../../../subworkflows/nf-core/bam_markduplicates_picard/main'
 
 workflow ACAT_HOST_REMOVAL {
     take:
@@ -40,51 +40,51 @@ workflow ACAT_HOST_REMOVAL {
         ch_bwa_index = file(params.bwa_index)
             ? Channel.value([ [:], file(params.bwa_index) ])
             : Channel.empty()
-        FASTQ_ALIGN_BWA(
+        ALIGN_BWA(
             ch_trimmed_reads,
             ch_bwa_index,
             params.save_unaligned,
             ch_fasta
         )
-        ch_genome_bam        = FASTQ_ALIGN_BWA.out.bam
-        ch_genome_bam_index  = FASTQ_ALIGN_BWA.out.bai
-        ch_samtools_stats    = FASTQ_ALIGN_BWA.out.stats
-        ch_samtools_flagstat = FASTQ_ALIGN_BWA.out.flagstat
-        ch_samtools_idxstats = FASTQ_ALIGN_BWA.out.idxstats
-        ch_versions = ch_versions.mix(FASTQ_ALIGN_BWA.out.versions)
+        ch_genome_bam        = ALIGN_BWA.out.bam
+        ch_genome_bam_index  = ALIGN_BWA.out.bai
+        ch_samtools_stats    = ALIGN_BWA.out.stats
+        ch_samtools_flagstat = ALIGN_BWA.out.flagstat
+        ch_samtools_idxstats = ALIGN_BWA.out.idxstats
+        ch_versions = ch_versions.mix(ALIGN_BWA.out.versions)
     } else if (aligner == 'bowtie2') {
         ch_bowtie2_index = file(params.bowtie2_index)
             ? Channel.value([ [:], file(params.bowtie2_index) ])
             : Channel.empty()
-        FASTQ_ALIGN_BOWTIE2(
+        ALIGN_BOWTIE2(
             ch_trimmed_reads,
             ch_bowtie2_index,
             params.save_unaligned,
             false,
             ch_fasta
         )
-        ch_genome_bam        = FASTQ_ALIGN_BOWTIE2.out.bam
-        ch_genome_bam_index  = FASTQ_ALIGN_BOWTIE2.out.bai
-        ch_samtools_stats    = FASTQ_ALIGN_BOWTIE2.out.stats
-        ch_samtools_flagstat = FASTQ_ALIGN_BOWTIE2.out.flagstat
-        ch_samtools_idxstats = FASTQ_ALIGN_BOWTIE2.out.idxstats
-        ch_versions = ch_versions.mix(FASTQ_ALIGN_BOWTIE2.out.versions)
+        ch_genome_bam        = ALIGN_BOWTIE2.out.bam
+        ch_genome_bam_index  = ALIGN_BOWTIE2.out.bai
+        ch_samtools_stats    = ALIGN_BOWTIE2.out.stats
+        ch_samtools_flagstat = ALIGN_BOWTIE2.out.flagstat
+        ch_samtools_idxstats = ALIGN_BOWTIE2.out.idxstats
+        ch_versions = ch_versions.mix(ALIGN_BOWTIE2.out.versions)
     } else if (aligner == 'chromap') {
         ch_chromap_index = file(params.chromap_index)
             ? Channel.value([ [:], file(params.chromap_index) ])
             : Channel.empty()
-        FASTQ_ALIGN_CHROMAP(
+        ALIGN_CHROMAP(
             ch_trimmed_reads,
             ch_chromap_index,
             ch_fasta,
             [], [], [], []
         )
-        ch_genome_bam        = FASTQ_ALIGN_CHROMAP.out.bam
-        ch_genome_bam_index  = FASTQ_ALIGN_CHROMAP.out.bai
-        ch_samtools_stats    = FASTQ_ALIGN_CHROMAP.out.stats
-        ch_samtools_flagstat = FASTQ_ALIGN_CHROMAP.out.flagstat
-        ch_samtools_idxstats = FASTQ_ALIGN_CHROMAP.out.idxstats
-        ch_versions = ch_versions.mix(FASTQ_ALIGN_CHROMAP.out.versions)
+        ch_genome_bam        = ALIGN_CHROMAP.out.bam
+        ch_genome_bam_index  = ALIGN_CHROMAP.out.bai
+        ch_samtools_stats    = ALIGN_CHROMAP.out.stats
+        ch_samtools_flagstat = ALIGN_CHROMAP.out.flagstat
+        ch_samtools_idxstats = ALIGN_CHROMAP.out.idxstats
+        ch_versions = ch_versions.mix(ALIGN_CHROMAP.out.versions)
     } else if (aligner == 'star') {
         ch_star_index = file(params.star_index)
             ? file(params.star_index)
@@ -109,12 +109,12 @@ workflow ACAT_HOST_REMOVAL {
     ch_fasta_val = Channel.value(file(ch_genome_fasta)).map { [ [:], it ] }
     ch_fai_val   = Channel.empty()  // fai will be auto-detected by Picard
 
-    BAM_MARKDUPLICATES_PICARD(
+    MARKDUP_HOST(
         ch_genome_bam.map { meta, bam -> [meta, bam[0]] },
         ch_fasta_val,
         ch_fai_val
     )
-    ch_versions = ch_versions.mix(BAM_MARKDUPLICATES_PICARD.out.versions)
+    ch_versions = ch_versions.mix(MARKDUP_HOST.out.versions)
 
     //
     // WARNING: Check alignment rate
@@ -137,12 +137,12 @@ workflow ACAT_HOST_REMOVAL {
         }
 
     emit:
-    bam_sorted       = ch_genome_bam                                                     // channel: [ val(meta), path(bam) ]
-    bai              = ch_genome_bam_index                                               // channel: [ val(meta), path(bai) ]
-    markdup_bam      = BAM_MARKDUPLICATES_PICARD.out.bam                                 // channel: [ val(meta), path(bam) ]
-    markdup_metrics  = BAM_MARKDUPLICATES_PICARD.out.metrics                             // channel: [ val(meta), path(metrics) ]
-    flagstat         = BAM_MARKDUPLICATES_PICARD.out.flagstat                            // channel: [ val(meta), path(flagstat) ]
-    stats            = BAM_MARKDUPLICATES_PICARD.out.stats                               // channel: [ val(meta), path(stats) ]
-    idxstats         = BAM_MARKDUPLICATES_PICARD.out.idxstats                            // channel: [ val(meta), path(idxstats) ]
-    versions         = ch_versions                                                       // channel: [ path(versions.yml) ]
+    filtered_bam       = MARKDUP_HOST.out.bam          // channel: [ val(meta), path(bam) ] — matches workflow-definition.json
+    bai                = MARKDUP_HOST.out.bai          // channel: [ val(meta), path(bai) ]
+    markdup_bam        = MARKDUP_HOST.out.bam          // channel: [ val(meta), path(bam) ]
+    markdup_metrics    = MARKDUP_HOST.out.metrics      // channel: [ val(meta), path(metrics) ]
+    flagstat           = MARKDUP_HOST.out.flagstat     // channel: [ val(meta), path(flagstat) ]
+    stats              = MARKDUP_HOST.out.stats        // channel: [ val(meta), path(stats) ]
+    idxstats           = MARKDUP_HOST.out.idxstats     // channel: [ val(meta), path(idxstats) ]
+    versions           = ch_versions                   // channel: [ path(versions.yml) ]
 }

@@ -5,11 +5,12 @@
 // Composes: PICARD_MERGESAMFILES, PICARD_MARKDUPLICATES, BAM_FILTER_BAMTOOLS
 //
 
-include { PICARD_MERGESAMFILES } from '../../../modules/nf-core/picard/mergesamfiles/main'
-include { PICARD_MARKDUPLICATES } from '../../../modules/nf-core/picard/markduplicates/main'
-include { SAMTOOLS_INDEX        } from '../../../modules/nf-core/samtools/index/main'
-include { SAMTOOLS_SORT         } from '../../../modules/nf-core/samtools/sort/main'
-include { BAM_FILTER_BAMTOOLS   } from '../bam_filter_bamtools'
+// Dimension 5: as aliases — all repeated processes have unique names
+include { PICARD_MERGESAMFILES as MERGE_LIB   } from '../../../modules/nf-core/picard/mergesamfiles/main'
+include { PICARD_MARKDUPLICATES as MARKDUP_LIB } from '../../../modules/nf-core/picard/markduplicates/main'
+include { SAMTOOLS_INDEX        as INDEX_LIB   } from '../../../modules/nf-core/samtools/index/main'
+include { SAMTOOLS_SORT         as SORT_LIB    } from '../../../modules/nf-core/samtools/sort/main'
+include { BAM_FILTER_BAMTOOLS   as FILTER_LIB  } from '../bam_filter_bamtools'
 
 workflow ACAT_MERGE_LIBRARIES {
     take:
@@ -55,11 +56,11 @@ workflow ACAT_MERGE_LIBRARIES {
         .set { ch_to_merge }
 
     if (!ch_to_merge.ifEmpty(false)) {
-        PICARD_MERGESAMFILES(ch_to_merge)
-        ch_merged_lib = PICARD_MERGESAMFILES.out.bam
-            .join(PICARD_MERGESAMFILES.out.bai, by: [0])
+        MERGE_LIB(ch_to_merge)
+        ch_merged_lib = MERGE_LIB.out.bam
+            .join(MERGE_LIB.out.bai, by: [0])
             .map { meta, bam, bai -> [meta, bam, bai] }
-        ch_versions = ch_versions.mix(PICARD_MERGESAMFILES.out.versions.first())
+        ch_versions = ch_versions.mix(MERGE_LIB.out.versions.first())
     }
 
     // Combine single + merged
@@ -72,17 +73,17 @@ workflow ACAT_MERGE_LIBRARIES {
     ch_remerged_metrics = Channel.empty()
     ch_remerged_bai = Channel.empty()
     if (!ch_all_libraries.ifEmpty(false)) {
-        PICARD_MARKDUPLICATES(
+        MARKDUP_LIB(
             ch_all_libraries.map { meta, bam, bai -> [meta, bam] },
             Channel.value([ [:], file(params.fasta) ]),
             Channel.empty()
         )
-        ch_remerged_bam     = PICARD_MARKDUPLICATES.out.bam
-        ch_remerged_metrics = PICARD_MARKDUPLICATES.out.metrics
-        ch_versions = ch_versions.mix(PICARD_MARKDUPLICATES.out.versions)
+        ch_remerged_bam     = MARKDUP_LIB.out.bam
+        ch_remerged_metrics = MARKDUP_LIB.out.metrics
+        ch_versions = ch_versions.mix(MARKDUP_LIB.out.versions)
 
         // Index re-marked BAM
-        SAMTOOLS_INDEX(ch_remerged_bam)
+        INDEX_LIB(ch_remerged_bam)
         ch_remerged_bai = SAMTOOLS_INDEX.out.bai
         ch_versions = ch_versions.mix(SAMTOOLS_INDEX.out.versions)
     }
@@ -117,18 +118,18 @@ workflow ACAT_MERGE_LIBRARIES {
     ch_bam_input = ch_remerged_bam.join(ch_remerged_bai, by: [0])
 
     if (!ch_bam_input.ifEmpty(false)) {
-        BAM_FILTER_BAMTOOLS(
+        FILTER_LIB(
             ch_bam_input,
             ch_filter_bed.ifEmpty([]),
             Channel.value([ [:], file(params.fasta) ]),
             Channel.value(ch_bamtools_se_config),
             Channel.value(ch_bamtools_pe_config)
         )
-        ch_filtered_bam    = BAM_FILTER_BAMTOOLS.out.bam
-        ch_filtered_bai    = BAM_FILTER_BAMTOOLS.out.bai
-        ch_filter_flagstat = BAM_FILTER_BAMTOOLS.out.flagstat
-        ch_filter_stats    = BAM_FILTER_BAMTOOLS.out.stats
-        ch_versions = ch_versions.mix(BAM_FILTER_BAMTOOLS.out.versions)
+        ch_filtered_bam    = FILTER_LIB.out.bam
+        ch_filtered_bai    = FILTER_LIB.out.bai
+        ch_filter_flagstat = FILTER_LIB.out.flagstat
+        ch_filter_stats    = FILTER_LIB.out.stats
+        ch_versions = ch_versions.mix(FILTER_LIB.out.versions)
     }
 
     //

@@ -5,8 +5,10 @@
 // Composes nf-core modules: FASTQC + TRIMGALORE
 //
 
-include { FASTQC     } from '../../../modules/nf-core/fastqc/main'
-include { TRIMGALORE } from '../../../modules/nf-core/trimgalore/main'
+// Dimension 5: as aliases — FASTQC called twice (raw + trimmed)
+include { FASTQC     as FASTQC_RAW     } from '../../../modules/nf-core/fastqc/main'
+include { FASTQC     as FASTQC_TRIMMED } from '../../../modules/nf-core/fastqc/main'
+include { TRIMGALORE                   } from '../../../modules/nf-core/trimgalore/main'
 
 workflow ACAT_QC_PROCESS {
     take:
@@ -21,10 +23,10 @@ workflow ACAT_QC_PROCESS {
     fastqc_html = Channel.empty()
     fastqc_zip  = Channel.empty()
     if (!params.skip_fastqc) {
-        FASTQC(ch_reads)
-        fastqc_html = FASTQC.out.html
-        fastqc_zip  = FASTQC.out.zip
-        ch_versions = ch_versions.mix(FASTQC.out.versions.first())
+        FASTQC_RAW(ch_reads)
+        fastqc_html = FASTQC_RAW.out.html
+        fastqc_zip  = FASTQC_RAW.out.zip
+        ch_versions = ch_versions.mix(FASTQC_RAW.out.versions.first())
     }
 
     //
@@ -34,6 +36,8 @@ workflow ACAT_QC_PROCESS {
     trim_html  = Channel.empty()
     trim_zip   = Channel.empty()
     trim_log   = Channel.empty()
+    trimmed_fastqc_html = Channel.empty()
+    trimmed_fastqc_zip  = Channel.empty()
     if (!params.skip_trimming) {
         TRIMGALORE(ch_reads)
         trim_reads = TRIMGALORE.out.reads
@@ -41,6 +45,14 @@ workflow ACAT_QC_PROCESS {
         trim_zip   = TRIMGALORE.out.zip
         trim_log   = TRIMGALORE.out.log
         ch_versions = ch_versions.mix(TRIMGALORE.out.versions.first())
+
+        // Dimension 1: FASTQC on trimmed reads (per doc Module1 internal processes)
+        if (!params.skip_fastqc) {
+            FASTQC_TRIMMED(trim_reads)
+            trimmed_fastqc_html = FASTQC_TRIMMED.out.html
+            trimmed_fastqc_zip  = FASTQC_TRIMMED.out.zip
+            ch_versions = ch_versions.mix(FASTQC_TRIMMED.out.versions.first())
+        }
 
         // Filter samples with too few trimmed reads
         TRIMGALORE.out.reads
@@ -66,12 +78,13 @@ workflow ACAT_QC_PROCESS {
     }
 
     emit:
-    trimmed_reads = trim_reads  // channel: [ val(meta), [ path(read1), path(read2) ] ]
-    fastqc_html   = fastqc_html // channel: [ val(meta), path(html) ]
-    fastqc_zip    = fastqc_zip  // channel: [ val(meta), path(zip) ]
-    trim_html     = trim_html   // channel: [ val(meta), path(html) ]
-    trim_zip      = trim_zip    // channel: [ val(meta), path(zip) ]
-    trim_log      = trim_log    // channel: [ val(meta), path(log) ]
-    trim_report   = trim_log    // channel: alias for compatibility
-    versions      = ch_versions // channel: [ path(versions.yml) ]
+    trimmed_reads       = trim_reads            // channel: [ val(meta), [ path(r1), path(r2) ] ]
+    fastqc_raw_html     = fastqc_html           // channel: [ val(meta), path(html) ]
+    fastqc_raw_zip      = fastqc_zip            // channel: [ val(meta), path(zip) ]
+    fastqc_trimmed_html = trimmed_fastqc_html   // channel: [ val(meta), path(html) ]
+    fastqc_trimmed_zip  = trimmed_fastqc_zip    // channel: [ val(meta), path(zip) ]
+    trim_html           = trim_html             // channel: [ val(meta), path(html) ]
+    trim_zip            = trim_zip              // channel: [ val(meta), path(zip) ]
+    trim_log            = trim_log              // channel: [ val(meta), path(log) ]
+    versions            = ch_versions           // channel: [ path(versions.yml) ]
 }

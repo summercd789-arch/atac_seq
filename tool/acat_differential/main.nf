@@ -29,9 +29,9 @@ workflow ACAT_DIFFERENTIAL {
     //
     // Steps 22-23: Call peaks (MACS2) + Annotate (HOMER) on merged replicates
     //
-    ch_peak_count_header    = file("${projectDir}/assets/multiqc/merged_replicate_peak_count_header.txt")
-    ch_frip_score_header    = file("${projectDir}/assets/multiqc/merged_replicate_frip_score_header.txt")
-    ch_peak_annotation_header = file("${projectDir}/assets/multiqc/merged_replicate_peak_annotation_header.txt")
+    ch_peak_count_header    = Channel.value(file("${projectDir}/assets/multiqc/merged_replicate_peak_count_header.txt"))
+    ch_frip_score_header    = Channel.value(file("${projectDir}/assets/multiqc/merged_replicate_frip_score_header.txt"))
+    ch_peak_annotation_header = Channel.value(file("${projectDir}/assets/multiqc/merged_replicate_peak_annotation_header.txt"))
 
     CALL_ANNOTATE_PEAKS_MERGED(
         ch_merged_bam.map { meta, bam, bai -> [ meta, bam, [] ] },
@@ -39,9 +39,9 @@ workflow ACAT_DIFFERENTIAL {
         ch_gtf_ch,
         ch_macs_gsize,
         '.mRp.clN_peaks.annotatePeaks.txt',
-        Channel.value(ch_peak_count_header),
-        Channel.value(ch_frip_score_header),
-        Channel.value(ch_peak_annotation_header),
+        ch_peak_count_header,
+        ch_frip_score_header,
+        ch_peak_annotation_header,
         params.narrow_peak,
         params.skip_peak_annotation,
         params.skip_peak_qc
@@ -60,8 +60,8 @@ workflow ACAT_DIFFERENTIAL {
     ch_deseq2_qc_pdf      = Channel.empty()
 
     if (!params.skip_consensus_peaks) {
-        ch_deseq2_pca_header    = file("${projectDir}/assets/multiqc/merged_replicate_deseq2_pca_header.txt")
-        ch_deseq2_cluster_header = file("${projectDir}/assets/multiqc/merged_replicate_deseq2_clustering_header.txt")
+        ch_deseq2_pca_header    = Channel.value(file("${projectDir}/assets/multiqc/merged_replicate_deseq2_pca_header.txt"))
+        ch_deseq2_cluster_header = Channel.value(file("${projectDir}/assets/multiqc/merged_replicate_deseq2_clustering_header.txt"))
 
         // Group BAMs for consensus quantification
         ch_bams_for_consensus = ch_merged_bam
@@ -72,8 +72,8 @@ workflow ACAT_DIFFERENTIAL {
             ch_bams_for_consensus,
             ch_fasta_ch,
             ch_gtf_ch,
-            Channel.value(ch_deseq2_pca_header),
-            Channel.value(ch_deseq2_cluster_header),
+            ch_deseq2_pca_header,
+            ch_deseq2_cluster_header,
             params.narrow_peak,
             params.skip_peak_annotation,
             params.skip_deseq2_qc

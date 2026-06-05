@@ -6,12 +6,13 @@
 //           SAMTOOLS_SORT, SAMTOOLS_INDEX, BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC
 //
 
-include { PICARD_MERGESAMFILES } from '../../../modules/nf-core/picard/mergesamfiles/main'
-include { PICARD_MARKDUPLICATES } from '../../../modules/nf-core/picard/markduplicates/main'
-include { SAMTOOLS_INDEX        } from '../../../modules/nf-core/samtools/index/main'
-include { SAMTOOLS_SORT         } from '../../../modules/nf-core/samtools/sort/main'
-include { BAM_SORT_STATS_SAMTOOLS as BAM_SORT_STATS } from '../../../subworkflows/nf-core/bam_sort_stats_samtools/main'
-include { BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC as BAM_TO_BIGWIG } from '../bam_bedgraph_bigwig_bedtools_ucsc'
+// Dimension 5: as aliases for repeated processes (also used in Modules 2 & 3)
+include { PICARD_MERGESAMFILES as MERGE_SAM    } from '../../../modules/nf-core/picard/mergesamfiles/main'
+include { PICARD_MARKDUPLICATES as MARKDUP_SAM  } from '../../../modules/nf-core/picard/markduplicates/main'
+include { SAMTOOLS_INDEX        as INDEX_SAM    } from '../../../modules/nf-core/samtools/index/main'
+include { SAMTOOLS_SORT         as SORT_SAM     } from '../../../modules/nf-core/samtools/sort/main'
+include { BAM_SORT_STATS_SAMTOOLS as SORTSTATS_SAM } from '../../../subworkflows/nf-core/bam_sort_stats_samtools/main'
+include { BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC as BAM2BW_SAM } from '../bam_bedgraph_bigwig_bedtools_ucsc'
 
 workflow ACAT_MERGE_SAMPLES {
     take:
@@ -60,7 +61,7 @@ workflow ACAT_MERGE_SAMPLES {
         .set { ch_to_merge }
 
     if (!ch_to_merge.ifEmpty(false)) {
-        PICARD_MERGESAMFILES(ch_to_merge)
+        MERGE_SAM(ch_to_merge)
         ch_merged_rep = PICARD_MERGESAMFILES.out.bam
         ch_versions = ch_versions.mix(PICARD_MERGESAMFILES.out.versions.first())
     }
@@ -70,14 +71,14 @@ workflow ACAT_MERGE_SAMPLES {
     //
     // Step 19: Re-mark duplicates (after merge)
     //
-    PICARD_MARKDUPLICATES(
+    MARKDUP_SAM(
         ch_all_replicates,
         Channel.value([ [:], file(params.fasta) ]),
         Channel.empty()
     )
-    ch_versions = ch_versions.mix(PICARD_MARKDUPLICATES.out.versions)
+    ch_versions = ch_versions.mix(MARKDUP_SAM.out.versions)
 
-    SAMTOOLS_INDEX(PICARD_MARKDUPLICATES.out.bam)
+    INDEX_SAM(MARKDUP_SAM.out.bam)
     ch_versions = ch_versions.mix(SAMTOOLS_INDEX.out.versions)
 
     //
@@ -89,18 +90,18 @@ workflow ACAT_MERGE_SAMPLES {
     ch_dedup_flagstat = Channel.empty()
 
     // Name sort before dedup (for proper pair handling)
-    SAMTOOLS_SORT(PICARD_MARKDUPLICATES.out.bam)
+    SORT_SAM(MARKDUP_SAM.out.bam)
     ch_versions = ch_versions.mix(SAMTOOLS_SORT.out.versions.first())
 
     // Sort back to coordinate order, index and get stats
-    BAM_SORT_STATS(
+    SORTSTATS_SAM(
         SAMTOOLS_SORT.out.bam,
         Channel.value([ [:], file(params.fasta) ])
     )
-    ch_dedup_bam      = BAM_SORT_STATS.out.bam
-    ch_dedup_bai      = BAM_SORT_STATS.out.bai
-    ch_dedup_flagstat = BAM_SORT_STATS.out.flagstat
-    ch_versions = ch_versions.mix(BAM_SORT_STATS.out.versions)
+    ch_dedup_bam      = SORTSTATS_SAM.out.bam
+    ch_dedup_bai      = SORTSTATS_SAM.out.bai
+    ch_dedup_flagstat = SORTSTATS_SAM.out.flagstat
+    ch_versions = ch_versions.mix(SORTSTATS_SAM.out.versions)
 
     //
     // Step 21: Create normalized bigWig (merged replicates)
@@ -111,12 +112,12 @@ workflow ACAT_MERGE_SAMPLES {
             .join(ch_dedup_flagstat, by: [0])
             .map { meta, bam, flagstat -> [ meta, bam, flagstat ] }
 
-        BAM_TO_BIGWIG(
+        BAM2BW_SAM(
             ch_dedup_flagstat_joined,
             Channel.empty()  // chrom_sizes auto-detected
         )
-        ch_merged_bigwig = BAM_TO_BIGWIG.out.bigwig
-        ch_versions = ch_versions.mix(BAM_TO_BIGWIG.out.versions)
+        ch_merged_bigwig = BAM2BW_SAM.out.bigwig
+        ch_versions = ch_versions.mix(BAM2BW_SAM.out.versions)
     }
 
     //
@@ -137,8 +138,8 @@ workflow ACAT_MERGE_SAMPLES {
 
     emit:
     merged_bam     = ch_all_replicates                            // channel: [ val(meta), path(bam) ]
-    markdup_bam    = PICARD_MARKDUPLICATES.out.bam                // channel: [ val(meta), path(bam) ]
-    markdup_metrics = PICARD_MARKDUPLICATES.out.metrics           // channel: [ val(meta), path(metrics) ]
+    markdup_bam    = MARKDUP_SAM.out.bam                // channel: [ val(meta), path(bam) ]
+    markdup_metrics = MARKDUP_SAM.out.metrics           // channel: [ val(meta), path(metrics) ]
     dedup_bam      = ch_dedup_bam                                 // channel: [ val(meta), path(bam) ]
     dedup_bai      = ch_dedup_bai                                 // channel: [ val(meta), path(bai) ]
     flagstat       = ch_dedup_flagstat                            // channel: [ val(meta), path(flagstat) ]
