@@ -1,0 +1,118 @@
+name: "acat_merge_libraries"
+
+description: |
+  Merge multiple libraries from the same sample, re-mark duplicates, and apply
+  11 comprehensive filtering steps to remove low-quality reads.
+  Steps 5-6: Picard MergeSamFiles + Re-markDuplicates.
+  Steps 7a-7k: Multi-step filtering pipeline.
+
+keywords:
+  - atac-seq
+  - merge-libraries
+  - filtering
+  - bamtools
+  - picard
+  - samtools
+
+modules:
+  - PICARD_MERGESAMFILES
+  - PICARD_MARKDUPLICATES
+  - BAM_FILTER_BAMTOOLS
+  - SAMTOOLS_INDEX
+  - BAM_STATS_SAMTOOLS
+
+input:
+  - name: ch_markdup_bam
+    description: |
+      MarkDuplicates BAM files from ACAT_HOST_REMOVAL.
+      格式: [ val(meta), path(bam), path(bai) ]
+      meta必须包含: id, single_end, sample_id, library
+    type: channel
+    required: true
+  - name: ch_blacklist
+    description: "ENCODE blacklist BED file (optional)."
+    type: path
+    required: false
+  - name: mito_name
+    description: "Mitochondrial chromosome name for filtering."
+    type: value
+    required: false
+
+output:
+  - name: merged_bam
+    description: "Merged BAM. 格式: [ val(meta), path(*_merged.bam) ]"
+    type: channel
+  - name: filtered_bam
+    description: "Filtered BAM. 格式: [ val(meta), path(*_filtered.bam) ]"
+    type: channel
+  - name: filtered_bai
+    description: "Filtered BAM index. 格式: [ val(meta), path(*_filtered.bam.bai) ]"
+    type: channel
+  - name: filter_stats
+    description: "Per-step filter statistics. 格式: [ val(meta), path(*_filter_stats.json) ]"
+    type: channel
+  - name: versions
+    description: "Software versions. 格式: [ path(versions.yml) ]"
+    type: channel
+
+params:
+  - name: "VALIDATION_STRINGENCY"
+    label_zh: "验证严苛程度"
+    label_en: "Validation Stringency"
+    type: "string"
+    required: false
+    default: "SILENT"
+    advanced: false
+    description: "合并/标记重复时的验证严苛程度"
+    nf_param: "params.picard_validation_stringency"
+    cli_flag: "VALIDATION_STRINGENCY=SILENT"
+  - name: "exclude_chr"
+    label_zh: "线粒体染色体"
+    label_en: "Mitochondrial Chromosome"
+    type: "string"
+    required: false
+    default: "chrM"
+    advanced: false
+    description: "需要移除的线粒体染色体名称"
+    nf_param: "params.mito_name"
+    cli_flag: "awk '\\$3!=\"chrM\"'"
+  - name: "max_mismatches"
+    label_zh: "最大错配数"
+    label_en: "Max Mismatches"
+    type: "integer"
+    required: false
+    default: 4
+    advanced: true
+    description: "允许的每条read最大错配碱基数"
+    nf_param: "params.filter_max_mismatches"
+    cli_flag: "BAMTools filter.json"
+  - name: "insert_size"
+    label_zh: "最大插入片段"
+    label_en: "Max Insert Size"
+    type: "integer"
+    required: false
+    default: 2000
+    advanced: true
+    description: "最大插入片段长度"
+    nf_param: "params.filter_max_insert_size"
+    cli_flag: "BAMTools filter.json"
+
+script: |
+  执行步骤：
+  5. Merge Libraries: Picard MergeSamFiles (同一样本多文库合并)
+  6. Re-mark Duplicates: Picard MarkDuplicates
+  7a. SAMtools view: 移除线粒体reads
+  7b. BEDTools intersect: 过滤blacklist区域
+  7c. SAMtools view -F 1024: 去除重复reads
+  7d. SAMtools view -F 256: 保留primary alignments
+  7e. SAMtools view -F 4: 移除未比对reads
+  7f. SAMtools view -q 1: 移除多比对reads
+  7g. BAMTools filter: 错配>4过滤
+  7h. BAMTools filter: soft-clipped reads过滤
+  7i. BAMTools filter: insert size>2kb过滤
+  7j. Pysam filter: discordant pairs过滤
+  7k. Pysam filter: both pair pass过滤
+
+dependencies:
+  upstream: [acat_host_removal]
+  downstream: [acat_complexityqc, acat_merge_samples]

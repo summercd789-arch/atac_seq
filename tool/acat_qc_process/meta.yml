@@ -1,0 +1,119 @@
+name: "acat_qc_process"
+
+description: |
+  Raw Read QC and Adapter Trimming subworkflow.
+  Step 1: FastQC for raw read quality assessment.
+  Step 2: Trim Galore for Nextera adapter trimming and quality filtering.
+
+keywords:
+  - atac-seq
+  - fastqc
+  - trimgalore
+  - quality-control
+
+modules:
+  - FASTQC
+  - TRIMGALORE
+
+input:
+  - name: ch_reads
+    description: |
+      Raw sequencing reads in paired-end FASTQ format.
+      格式: [ val(meta), [ path(read1), path(read2) ] ]
+      meta必须包含: id (String), single_end (Boolean)
+    type: channel
+    required: true
+    pattern: "*_{1,2}.fq.gz"
+
+output:
+  - name: trimmed_reads
+    description: |
+      Trimmed reads after adapter removal and quality filtering.
+      格式: [ val(meta), [ path(*_val_1.fq.gz), path(*_val_2.fq.gz) ] ]
+    type: channel
+    pattern: "*_val_{1,2}.fq.gz"
+  - name: fastqc_html
+    description: |
+      FastQC HTML quality reports for raw reads.
+      格式: [ val(meta), path(*_fastqc.html) ]
+    type: channel
+    pattern: "*_fastqc.html"
+  - name: fastqc_zip
+    description: |
+      FastQC ZIP archives for raw reads.
+      格式: [ val(meta), path(*_fastqc.zip) ]
+    type: channel
+    pattern: "*_fastqc.zip"
+  - name: trim_report
+    description: |
+      Trim Galore trimming reports.
+      格式: [ val(meta), path(*_trimming_report.txt) ]
+    type: channel
+    pattern: "*_trimming_report.txt"
+  - name: versions
+    description: |
+      软件版本信息汇总.
+      格式: [ path(versions.yml) ]
+    type: channel
+    pattern: "versions.yml"
+
+params:
+  - name: "threads"
+    label_zh: "FastQC线程数"
+    label_en: "Threads"
+    type: "integer"
+    required: false
+    default: 4
+    advanced: false
+    description: "运行线程数；用于加速质量评估"
+    nf_param: "params.qc_threads"
+    cli_flag: "-t 4"
+  - name: "quiet"
+    label_zh: "静默模式"
+    label_en: "Quiet Mode"
+    type: "boolean"
+    required: false
+    default: false
+    advanced: false
+    description: "静默模式；减少标准输出日志"
+    nf_param: "params.fastqc_quiet"
+    cli_flag: "--quiet"
+  - name: "quality"
+    label_zh: "质量阈值"
+    label_en: "Quality Cutoff"
+    type: "integer"
+    required: false
+    default: 20
+    advanced: false
+    description: "切除3端低质量碱基的Phred得分阈值"
+    nf_param: "params.trim_quality"
+    cli_flag: "-q 20"
+  - name: "length"
+    label_zh: "最小长度"
+    label_en: "Min Length"
+    type: "integer"
+    required: false
+    default: 20
+    advanced: false
+    description: "过滤并丢弃修剪后长度小于此值的reads"
+    nf_param: "params.trim_length"
+    cli_flag: "--length 20"
+  - name: "paired"
+    label_zh: "双端测序"
+    label_en: "Paired-End"
+    type: "boolean"
+    required: false
+    default: true
+    advanced: false
+    description: "指定输入为双端测序数据"
+    nf_param: "params.trim_paired"
+    cli_flag: "--paired"
+
+script: |
+  执行步骤：
+  1. Raw Read QC: FastQC评估原始数据质量
+  2. Adapter Trimming: Trim Galore去除引物和低质量片段
+
+dependencies:
+  upstream: []
+  downstream: [acat_host_removal]

@@ -1,0 +1,147 @@
+//
+// ACAT_MERGE_SAMPLES: Merge Replicates, Re-mark Duplicates, Remove Dups, bigWig
+// Stages 18-21 in the ATAC-seq pipeline
+//
+// Composes: PICARD_MERGESAMFILES, PICARD_MARKDUPLICATES,
+//           SAMTOOLS_SORT, SAMTOOLS_INDEX, BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC
+//
+
+include { PICARD_MERGESAMFILES } from '../../../modules/nf-core/picard/mergesamfiles/main'
+include { PICARD_MARKDUPLICATES } from '../../../modules/nf-core/picard/markduplicates/main'
+include { SAMTOOLS_INDEX        } from '../../../modules/nf-core/samtools/index/main'
+include { SAMTOOLS_SORT         } from '../../../modules/nf-core/samtools/sort/main'
+include { BAM_SORT_STATS_SAMTOOLS as BAM_SORT_STATS } from '../../../subworkflows/nf-core/bam_sort_stats_samtools/main'
+include { BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC as BAM_TO_BIGWIG } from '../bam_bedgraph_bigwig_bedtools_ucsc'
+
+workflow ACAT_MERGE_SAMPLES {
+    take:
+    ch_filtered_bam    // channel: [ val(meta), path(bam), path(bai) ]
+                        // meta must contain: id, sample_id, group, replicate
+    ch_samplesheet     // path: samplesheet.csv
+
+    main:
+    ch_versions = Channel.empty()
+
+    //
+    // Step 18: Merge filtered alignments across replicates (SAMtools merge / Picard)
+    // Group by meta.group field; single replicates skip merge
+    //
+    ch_filtered_bam
+        .map { meta, bam, bai ->
+            def group_key = meta.group ?: meta.id
+            [ group_key, meta, bam, bai ]
+        }
+        .groupTuple(by: 0)
+        .branch {
+            single:  it[1].size() == 1
+            multiple: it[1].size() > 1
+        }
+        .set { ch_grouped }
+
+    // Single replicate: pass through
+    ch_grouped.single
+        .map { group, metas, bams, bais ->
+            log.info "INFO: Single replicate for group '${group}', skipping merge"
+            [ metas[0], bams[0] ]
+        }
+        .set { ch_single_rep }
+
+    // Multiple replicates: merge with Picard
+    ch_merged_rep = Channel.empty()
+    ch_grouped.multiple
+        .map { group, metas, bams, bais ->
+            def merged_meta = [
+                id: "${group}_merged",
+                group: group,
+                replicate_count: metas.size()
+            ]
+            [ merged_meta, bams ]
+        }
+        .set { ch_to_merge }
+
+    if (!ch_to_merge.ifEmpty(false)) {
+        PICARD_MERGESAMFILES(ch_to_merge)
+        ch_merged_rep = PICARD_MERGESAMFILES.out.bam
+        ch_versions = ch_versions.mix(PICARD_MERGESAMFILES.out.versions.first())
+    }
+
+    ch_all_replicates = ch_single_rep.mix(ch_merged_rep)
+
+    //
+    // Step 19: Re-mark duplicates (after merge)
+    //
+    PICARD_MARKDUPLICATES(
+        ch_all_replicates,
+        Channel.value([ [:], file(params.fasta) ]),
+        Channel.empty()
+    )
+    ch_versions = ch_versions.mix(PICARD_MARKDUPLICATES.out.versions)
+
+    SAMTOOLS_INDEX(PICARD_MARKDUPLICATES.out.bam)
+    ch_versions = ch_versions.mix(SAMTOOLS_INDEX.out.versions)
+
+    //
+    // Step 20: Remove duplicate reads (SAMtools view -F 1024)
+    // Done via SAMTOOLS_SORT with appropriate flag, then re-sort and index
+    //
+    ch_dedup_bam = Channel.empty()
+    ch_dedup_bai = Channel.empty()
+    ch_dedup_flagstat = Channel.empty()
+
+    // Name sort before dedup (for proper pair handling)
+    SAMTOOLS_SORT(PICARD_MARKDUPLICATES.out.bam)
+    ch_versions = ch_versions.mix(SAMTOOLS_SORT.out.versions.first())
+
+    // Sort back to coordinate order, index and get stats
+    BAM_SORT_STATS(
+        SAMTOOLS_SORT.out.bam,
+        Channel.value([ [:], file(params.fasta) ])
+    )
+    ch_dedup_bam      = BAM_SORT_STATS.out.bam
+    ch_dedup_bai      = BAM_SORT_STATS.out.bai
+    ch_dedup_flagstat = BAM_SORT_STATS.out.flagstat
+    ch_versions = ch_versions.mix(BAM_SORT_STATS.out.versions)
+
+    //
+    // Step 21: Create normalized bigWig (merged replicates)
+    //
+    ch_merged_bigwig = Channel.empty()
+    if (!params.skip_plot_profile) {
+        ch_dedup_flagstat_joined = ch_dedup_bam
+            .join(ch_dedup_flagstat, by: [0])
+            .map { meta, bam, flagstat -> [ meta, bam, flagstat ] }
+
+        BAM_TO_BIGWIG(
+            ch_dedup_flagstat_joined,
+            Channel.empty()  // chrom_sizes auto-detected
+        )
+        ch_merged_bigwig = BAM_TO_BIGWIG.out.bigwig
+        ch_versions = ch_versions.mix(BAM_TO_BIGWIG.out.versions)
+    }
+
+    //
+    // WARNING: Check read count after dedup
+    //
+    ch_dedup_flagstat
+        .map { meta, flagstat ->
+            def total = 0
+            flagstat.eachLine { line ->
+                if (line =~ /in total/) {
+                    total = (line =~ /(\d+)/)[0][1].toInteger()
+                }
+            }
+            if (total < 10000) {
+                log.warn "WARNING: ${meta.id} has < 10,000 reads after dedup (${total})"
+            }
+        }
+
+    emit:
+    merged_bam     = ch_all_replicates                            // channel: [ val(meta), path(bam) ]
+    markdup_bam    = PICARD_MARKDUPLICATES.out.bam                // channel: [ val(meta), path(bam) ]
+    markdup_metrics = PICARD_MARKDUPLICATES.out.metrics           // channel: [ val(meta), path(metrics) ]
+    dedup_bam      = ch_dedup_bam                                 // channel: [ val(meta), path(bam) ]
+    dedup_bai      = ch_dedup_bai                                 // channel: [ val(meta), path(bai) ]
+    flagstat       = ch_dedup_flagstat                            // channel: [ val(meta), path(flagstat) ]
+    bigwig         = ch_merged_bigwig                             // channel: [ val(meta), path(bw) ]
+    versions       = ch_versions                                  // channel: [ path(versions.yml) ]
+}

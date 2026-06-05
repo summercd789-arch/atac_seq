@@ -1,0 +1,688 @@
+{
+  "id": "wf_16s_otu_standard_v0_1_0",
+  "workflow_name": "16s_otu_standard",
+  "project_id": "16srRNA",
+  "workflow_version": "0.1.0",
+  "created_by": "platform",
+  "owner_id": "platform",
+  "is_shared": true,
+  "created_at": "2026-05-12T00:00:00+08:00",
+  "updated_at": "2026-05-12T00:00:00+08:00",
+  "nodes": [
+    {
+      "node_id": "node_qc_preprocess",
+      "node_type": "tool",
+      "ref_id": "QC_PREPROCESS",
+      "label": "QC_PREPROCESS",
+      "enabled": true,
+      "position": {
+        "x": 80,
+        "y": 80
+      },
+      "context": {
+        "stage": "qc",
+        "order": 1,
+        "entry_file": "tools/QC_PREPROCESS.nf"
+      },
+      "input_bindings": [
+        {
+          "port_key": "reads",
+          "value": {
+            "global_input": "input"
+          }
+        }
+      ],
+      "params": [
+        {
+          "name": "primer_f",
+          "label_zh": "Forward Primer",
+          "label_eh": "Forward Primer",
+          "type": "string",
+          "required": false,
+          "default": "AACMGGATTAGATACCCKG",
+          "advanced": false,
+          "description": "上游引物序列，传递给cutadapt，用于引物序列的去除",
+          "nf_param": "primer_f"
+        },
+        {
+          "name": "primer_r",
+          "label_zh": "Reverse Primer",
+          "label_eh": "Reverse Primer",
+          "type": "string",
+          "required": false,
+          "default": "ACGTCATCCCCACCTTCC",
+          "advanced": false,
+          "description": "下游引物序列，传递给cutadapt，用于引物序列的去除",
+          "nf_param": "primer_r"
+        }
+      ]
+    },
+    {
+      "node_id": "node_otu_build",
+      "node_type": "tool",
+      "ref_id": "OTU_BUILD",
+      "label": "OTU_BUILD",
+      "enabled": true,
+      "position": {
+        "x": 360,
+        "y": 80
+      },
+      "context": {
+        "stage": "otu",
+        "order": 2,
+        "entry_file": "tools/OTU_BUILD.nf"
+      },
+      "params": [
+        {
+          "name": "merge_minovlen",
+          "label_zh": "Minimum Overlap",
+          "label_en": "Minimum Overlap",
+          "type": "integer",
+          "required": true,
+          "default": 20,
+          "advanced": false,
+          "description": "双端数据合并最小重叠区域长度",
+          "nf_param": "merge_minovlen"
+        },
+        {
+          "name": "merge_maxdiffs",
+          "label_zh": "Maximum Mismatches",
+          "label_en": "Maximum Mismatches",
+          "type": "integer",
+          "required": true,
+          "default": 10,
+          "advanced": true,
+          "description": "序列合并期间运行的最大错配数",
+          "nf_param": "merge_maxdiffs"
+        },
+        {
+          "name": "filter_maxee",
+          "label_zh": "Max Expected Errors",
+          "label_en": "Max Expected Errors",
+          "type": "number",
+          "required": true,
+          "default": 1.0,
+          "advanced": false,
+          "description": "抛弃错误率高于该值的序列",
+          "nf_param": "filter_maxee"
+        },
+        {
+          "name": "min_length",
+          "label_zh": "Minimum Length",
+          "label_en": "Minimum Length",
+          "type": "integer",
+          "required": true,
+          "default": 200,
+          "advanced": false,
+          "description": "最小序列长度，短于该值的序列会被抛弃",
+          "nf_param": "min_length"
+        },
+        {
+          "name": "max_length",
+          "label_zh": "Maximum Length",
+          "label_en": "Maximum Length",
+          "type": "integer",
+          "required": true,
+          "default": 500,
+          "advanced": false,
+          "description": "序列最大长度，更长的序列将会被抛弃",
+          "nf_param": "max_length"
+        },
+        {
+          "name": "max_ns",
+          "label_zh": "Maximum Ambiguous Bases",
+          "label_en": "Maximum Ambiguous Bases",
+          "type": "integer",
+          "required": true,
+          "default": 0,
+          "advanced": true,
+          "description": "最大模糊碱基数，N数量高于该值的序列将被抛弃",
+          "nf_param": "max_ns"
+        },
+        {
+          "name": "cluster_identity",
+          "label_zh": "Identity Threshold",
+          "label_en": "Identity Threshold",
+          "type": "number",
+          "required": true,
+          "default": 0.97,
+          "advanced": false,
+          "description": "VSEARCH聚类时使用的相似度阈值，默认为0.97",
+          "nf_param": "cluster_identity"
+        }
+      ]
+    },
+    {
+      "node_id": "node_taxonomy_annotation",
+      "node_type": "tool",
+      "ref_id": "TAXONOMY_ANNOTATION",
+      "label": "TAXONOMY_ANNOTATION",
+      "enabled": true,
+      "position": {
+        "x": 640,
+        "y": 80
+      },
+      "context": {
+        "stage": "taxonomy",
+        "order": 3,
+        "entry_file": "tools/TAXONOMY_ANNOTATION.nf"
+      }
+    },
+    {
+      "node_id": "node_taxonomy_visualization",
+      "node_type": "tool",
+      "ref_id": "TAXONOMY_VISUALIZATION",
+      "label": "TAXONOMY_VISUALIZATION",
+      "enabled": true,
+      "position": {
+        "x": 920,
+        "y": 20
+      },
+      "context": {
+        "stage": "taxonomy_visualization",
+        "order": 4,
+        "entry_file": "tools/TAXONOMY_VISUALIZATION.nf"
+      },
+      "input_bindings": [
+        {
+          "port_key": "metadata",
+          "value": {
+            "global_input": "metadata",
+            "optional": true
+          }
+        }
+      ]
+    },
+    {
+      "node_id": "node_alpha_diversity",
+      "node_type": "tool",
+      "ref_id": "ALPHA_DIVERSITY_ANALYSIS",
+      "label": "ALPHA_DIVERSITY_ANALYSIS",
+      "enabled": true,
+      "position": {
+        "x": 920,
+        "y": 180
+      },
+      "context": {
+        "stage": "alpha_diversity",
+        "order": 5,
+        "entry_file": "tools/ALPHA_DIVERSITY_ANALYSIS.nf"
+      },
+      "input_bindings": [
+        {
+          "port_key": "metadata",
+          "value": {
+            "global_input": "metadata",
+            "optional": true
+          }
+        }
+      ],
+      "params": [
+        {
+          "name": "alpha_metric",
+          "label_zh": "Alpha Metric",
+          "label_en": "Alpha Metric",
+          "type": "enum",
+          "required": true,
+          "default": "shannon",
+          "enum": [
+            "shannon",
+            "simpson",
+            "chao1"
+          ],
+          "advanced": false,
+          "description": "需要计算的Alpha多样性指数，可选项为shannon,simpson和chao1",
+          "nf_param": "alpha_metric"
+        }
+      ]
+    },
+    {
+      "node_id": "node_beta_diversity",
+      "node_type": "tool",
+      "ref_id": "BETA_DIVERSITY_ANALYSIS",
+      "label": "BETA_DIVERSITY_ANALYSIS",
+      "enabled": true,
+      "position": {
+        "x": 920,
+        "y": 340
+      },
+      "context": {
+        "stage": "beta_diversity",
+        "order": 6,
+        "entry_file": "tools/BETA_DIVERSITY_ANALYSIS.nf"
+      },
+      "input_bindings": [
+        {
+          "port_key": "metadata",
+          "value": {
+            "global_input": "metadata",
+            "optional": true
+          }
+        }
+      ],
+      "params": [
+        {
+          "name": "beta_metric",
+          "label_zh": "Beta Metric",
+          "label_en": "Beta Metric",
+          "type": "enum",
+          "required": true,
+          "default": "braycurtis",
+          "enum": [
+            "braycurtis",
+            "jaccard",
+            "euclidean"
+          ],
+          "advanced": false,
+          "description": "样本间距离计算度量",
+          "nf_param": "beta_metric"
+        },
+        {
+          "name": "nmds_trymax",
+          "label_zh": "NMDS Trymax",
+          "label_en": "NMDS Trymax",
+          "type": "integer",
+          "required": false,
+          "default": 50,
+          "advanced": true,
+          "description": "NMDS 随机启动最大次数，用于避免局部最优解",
+          "nf_param": "nmds_trymax"
+        }
+      ]
+    },
+    {
+      "node_id": "node_differential_analysis",
+      "node_type": "tool",
+      "ref_id": "DIFFERENTIAL_ANALYSIS_16S",
+      "label": "DIFFERENTIAL_ANALYSIS_16S",
+      "enabled": true,
+      "position": {
+        "x": 1200,
+        "y": 80
+      },
+      "context": {
+        "stage": "differential",
+        "order": 7,
+        "entry_file": "tools/DIFFERENTIAL_ANALYSIS_16S.nf"
+      },
+      "input_bindings": [
+        {
+          "port_key": "metadata",
+          "value": {
+            "global_input": "metadata"
+          }
+        }
+      ],
+      "params": [
+        {
+          "name": "group_column",
+          "label_zh": "Group Column",
+          "label_en": "Group Column",
+          "type": "string",
+          "required": true,
+          "default": "Group",
+          "advanced": false,
+          "description": "建议的对外统一分组列参数，内部映射到 LEfSe 和 Metastats",
+          "nf_param": "group_column"
+        },
+        {
+          "name": "alpha_threshold",
+          "label_zh": "Alpha Threshold",
+          "label_en": "Alpha Threshold",
+          "type": "number",
+          "required": false,
+          "default": 0.05,
+          "advanced": false,
+          "description": "统一显著性阈值，内部映射到 lefse_alpha 与 metastats_alpha",
+          "nf_param": "alpha_threshold"
+        },
+        {
+          "name": "lefse_lda_threshold",
+          "label_zh": "LDA Threshold",
+          "label_en": "LDA Threshold",
+          "type": "number",
+          "required": false,
+          "default": 2.0,
+          "advanced": true,
+          "description": "LEfSe LDA 报告阈值",
+          "nf_param": "lefse_lda_threshold"
+        }
+      ]
+    },
+    {
+      "node_id": "node_association_analysis",
+      "node_type": "tool",
+      "ref_id": "ASSOCIATION_ANALYSIS_16S",
+      "label": "ASSOCIATION_ANALYSIS_16S",
+      "enabled": true,
+      "position": {
+        "x": 1200,
+        "y": 240
+      },
+      "context": {
+        "stage": "association",
+        "order": 8,
+        "entry_file": "tools/ASSOCIATION_ANALYSIS_16S.nf"
+      },
+      "input_bindings": [
+        {
+          "port_key": "metadata",
+          "value": {
+            "global_input": "metadata",
+            "optional": true
+          }
+        },
+        {
+          "port_key": "env_metadata",
+          "value": {
+            "global_input": "env_metadata",
+            "optional": true
+          }
+        }
+      ],
+      "params": [
+        {
+          "name": "cca_rda_method",
+          "label_zh": "Ordination Method",
+          "label_en": "Ordination Method",
+          "type": "string",
+          "required": false,
+          "default": "rda",
+          "advanced": false,
+          "description": "Use rda or cca as the constrained ordination backend选择cca或rda进行约束排序分析",
+          "nf_param": "ordination_method"
+        }
+      ]
+    },
+    {
+      "node_id": "node_functional_prediction",
+      "node_type": "tool",
+      "ref_id": "FUNCTIONAL_PREDICTION_16S",
+      "label": "FUNCTIONAL_PREDICTION_16S",
+      "enabled": true,
+      "position": {
+        "x": 1200,
+        "y": 400
+      },
+      "context": {
+        "stage": "functional_prediction",
+        "order": 9,
+        "entry_file": "tools/FUNCTIONAL_PREDICTION_16S.nf"
+      },
+      "input_bindings": [
+        {
+          "port_key": "metadata",
+          "value": {
+            "global_input": "metadata",
+            "optional": true
+          }
+        }
+      ],
+      "params": [
+        {
+          "name": "picrust2_pathway_top_n",
+          "label_zh": "Top Pathways",
+          "label_en": "Top Pathways",
+          "type": "integer",
+          "required": false,
+          "default": 20,
+          "advanced": false,
+          "description": "汇总和可视化中保留的 Top pathway 数量",
+          "nf_param": "picrust2_pathway_top_n"
+        },
+        {
+          "name": "picrust2_pathway_group_column",
+          "label_zh": "Pathway Group Column",
+          "label_en": "Pathway Group Column",
+          "type": "string",
+          "required": false,
+          "default": "Group",
+          "advanced": false,
+          "description": "用于 pathway 分组汇总的 metadata 列",
+          "nf_param": "picrust2_pathway_group_column"
+        }
+      ]
+    },
+    {
+      "node_id": "node_summary_report",
+      "node_type": "tool",
+      "ref_id": "SUMMARY_REPORT",
+      "label": "SUMMARY_REPORT",
+      "enabled": true,
+      "position": {
+        "x": 1480,
+        "y": 240
+      },
+      "context": {
+        "stage": "report",
+        "order": 10,
+        "entry_file": "tools/SUMMARY_REPORT.nf"
+      },
+      "input_bindings": [
+        {
+          "port_key": "metadata",
+          "value": {
+            "global_input": "metadata",
+            "optional": true
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "1",
+      "source_node_id": "node_qc_preprocess",
+      "source_port_key": "clean_reads",
+      "target_node_id": "node_otu_build",
+      "target_port_key": "clean_reads"
+    },
+    {
+      "edge_id": "2",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "rep_seqs",
+      "target_node_id": "node_taxonomy_annotation",
+      "target_port_key": "rep_seqs"
+    },
+    {
+      "edge_id": "3",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "otu_table",
+      "target_node_id": "node_taxonomy_annotation",
+      "target_port_key": "otu_table"
+    },
+    {
+      "edge_id": "4",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "otu_table",
+      "target_node_id": "node_taxonomy_visualization",
+      "target_port_key": "otu_table"
+    },
+    {
+      "edge_id": "5",
+      "source_node_id": "node_taxonomy_annotation",
+      "source_port_key": "taxonomy",
+      "target_node_id": "node_taxonomy_visualization",
+      "target_port_key": "taxonomy"
+    },
+    {
+      "edge_id": "6",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "rep_seqs",
+      "target_node_id": "node_taxonomy_visualization",
+      "target_port_key": "rep_seqs"
+    },
+    {
+      "edge_id": "7",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "otu_table",
+      "target_node_id": "node_alpha_diversity",
+      "target_port_key": "otu_table"
+    },
+    {
+      "edge_id": "8",
+      "source_node_id": "node_taxonomy_annotation",
+      "source_port_key": "taxonomy",
+      "target_node_id": "node_alpha_diversity",
+      "target_port_key": "taxonomy"
+    },
+    {
+      "edge_id": "9",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "otu_table",
+      "target_node_id": "node_beta_diversity",
+      "target_port_key": "otu_table"
+    },
+    {
+      "edge_id": "10",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "otu_table",
+      "target_node_id": "node_differential_analysis",
+      "target_port_key": "otu_table"
+    },
+    {
+      "edge_id": "11",
+      "source_node_id": "node_taxonomy_annotation",
+      "source_port_key": "taxonomy",
+      "target_node_id": "node_differential_analysis",
+      "target_port_key": "taxonomy"
+    },
+    {
+      "edge_id": "12",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "otu_table",
+      "target_node_id": "node_association_analysis",
+      "target_port_key": "otu_table"
+    },
+    {
+      "edge_id": "13",
+      "source_node_id": "node_taxonomy_annotation",
+      "source_port_key": "taxonomy",
+      "target_node_id": "node_association_analysis",
+      "target_port_key": "taxonomy"
+    },
+    {
+      "edge_id": "14",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "rep_seqs",
+      "target_node_id": "node_functional_prediction",
+      "target_port_key": "rep_seqs"
+    },
+    {
+      "edge_id": "15",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "otu_table",
+      "target_node_id": "node_functional_prediction",
+      "target_port_key": "otu_table"
+    },
+    {
+      "edge_id": "16",
+      "source_node_id": "node_qc_preprocess",
+      "source_port_key": "qc_files",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    },
+    {
+      "edge_id": "17",
+      "source_node_id": "node_otu_build",
+      "source_port_key": "otu_table",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    },
+    {
+      "edge_id": "18",
+      "source_node_id": "node_taxonomy_annotation",
+      "source_port_key": "taxonomy",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    },
+    {
+      "edge_id": "19",
+      "source_node_id": "node_taxonomy_visualization",
+      "source_port_key": "taxonomy_visualizations",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    },
+    {
+      "edge_id": "20",
+      "source_node_id": "node_alpha_diversity",
+      "source_port_key": "alpha_results",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    },
+    {
+      "edge_id": "21",
+      "source_node_id": "node_beta_diversity",
+      "source_port_key": "beta_results",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    },
+    {
+      "edge_id": "22",
+      "source_node_id": "node_differential_analysis",
+      "source_port_key": "differential_results",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    },
+    {
+      "edge_id": "23",
+      "source_node_id": "node_association_analysis",
+      "source_port_key": "association_results",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    },
+    {
+      "edge_id": "24",
+      "source_node_id": "node_functional_prediction",
+      "source_port_key": "functional_results",
+      "target_node_id": "node_summary_report",
+      "target_port_key": "result_files"
+    }
+  ],
+  "global_inputs": {
+    "input": {
+      "label": "Sample sheet",
+      "data_type": "samplesheet",
+      "required": true,
+      "format": "tsv",
+      "nf_param": "input",
+      "example": "examples/samplesheet.tsv"
+    },
+    "metadata": {
+      "label": "Sample metadata",
+      "data_type": "metadata_table",
+      "required": false,
+      "format": "tsv",
+      "nf_param": "metadata",
+      "example": "examples/metadata.tsv"
+    },
+    "env_metadata": {
+      "label": "Environmental metadata",
+      "data_type": "metadata_table",
+      "required": false,
+      "format": "tsv_or_csv",
+      "nf_param": "env_metadata",
+      "example": "outputs/lefse_data_converted/env_metadata.tsv"
+    }
+  },
+  "global_parameters": {},
+  "compile_options": {
+    "execution_profile": "real,singularity",
+    "outdir": "",
+    "publish_dir_mode": "copy",
+    "nextflow_entry": "main.nf",
+    "main_workflow": "workflows/otu_16s.nf",
+    "tool_registry": "",
+    "tool_definitions_dir": ""
+  },
+  "status": "published",
+  "validation_summary": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "taxonomy_db is required for real taxonomy annotation and should be resolved by the platform before launch.",
+      "metadata is optional for some tools but required for differential analysis when DIFFERENTIAL_ANALYSIS_16S is enabled.",
+      "This workflow definition describes the public stage-tool graph; fine-grained process nodes remain internal Nextflow implementation details."
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+# Nextflow
+work/
+.nextflow/
+.history/
+.cache/
+
+# Results
+results/
+output/
+
+# Data
+*.fastq
+*.fastq.gz
+*.bam
+*.bai
+*.bed
+*.bigWig
+*.sif
+*.img
+
+# Temp
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/

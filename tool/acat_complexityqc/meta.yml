@@ -1,0 +1,156 @@
+name: "acat_complexityqc"
+
+description: |
+  Library complexity assessment, normalized bigWig generation, meta-profile plots,
+  genome-wide enrichment, MACS2 peak calling, HOMER peak annotation, consensus
+  peakset construction, read counting, differential accessibility, and ATAC-seq QC report.
+  Steps 8-17 in the ATAC-seq analysis pipeline.
+
+keywords:
+  - atac-seq
+  - peak-calling
+  - macs2
+  - homer
+  - deeptools
+  - deseq2
+  - ataqv
+  - bigwig
+  - consensus-peaks
+
+modules:
+  - PICARD_COLLECTMULTIPLEMETRICS
+  - PRESEQ_LCEXTRAP
+  - BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC
+  - BIGWIG_PLOT_DEEPTOOLS
+  - BAM_PEAKS_CALL_QC_ANNOTATE_MACS2_HOMER
+  - BED_CONSENSUS_QUANTIFY_QC_BEDTOOLS_FEATURECOUNTS_DESEQ2
+  - ATAQV_ATAQV
+  - ATAQV_MKARV
+
+input:
+  - name: ch_filtered_bam
+    description: |
+      Filtered BAM files from ACAT_MERGE_LIBRARIES.
+      格式: [ val(meta), path(bam), path(bai) ]
+    type: channel
+    required: true
+  - name: ch_gene_bed
+    description: "Gene BED file for meta-profile analysis."
+    type: path
+    required: true
+  - name: ch_genome_annotation
+    description: "GTF annotation file for HOMER and featureCounts."
+    type: path
+    required: true
+  - name: ch_blacklist
+    description: "ENCODE blacklist BED (optional)."
+    type: path
+    required: false
+  - name: ch_samplesheet
+    description: "Sample sheet for differential analysis."
+    type: path
+    required: true
+
+output:
+  - name: complexity_metrics
+    description: "Picard alignment metrics. 格式: [ val(meta), path(*_metrics.txt) ]"
+    type: channel
+  - name: preseq_curve
+    description: "Preseq complexity curve. 格式: [ val(meta), path(*_lc_extrap.txt) ]"
+    type: channel
+  - name: bigwig
+    description: "Normalized bigWig. 格式: [ val(meta), path(*.bw) ]"
+    type: channel
+  - name: metaprofile
+    description: "Gene-body meta-profile plot. 格式: [ val(meta), path(*_profile.png) ]"
+    type: channel
+  - name: peaks
+    description: "Called peaks. 格式: [ val(meta), path(*.narrowPeak) ]"
+    type: channel
+  - name: peaks_annotated
+    description: "HOMER annotated peaks. 格式: [ val(meta), path(*_annotated.txt) ]"
+    type: channel
+  - name: consensus_peaks
+    description: "Consensus peak set. 格式: [ path(consensus_peaks.bed) ]"
+    type: channel
+  - name: counts
+    description: "featureCounts matrix. 格式: [ path(counts.txt) ]"
+    type: channel
+  - name: diff_results
+    description: "Differential results. 格式: [ path(differential_results.csv) ]"
+    type: channel
+  - name: qc_report
+    description: "ATAQV QC report. 格式: [ val(meta), path(*_ataqv.json) ]"
+    type: channel
+  - name: versions
+    description: "Software versions. 格式: [ path(versions.yml) ]"
+    type: channel
+
+params:
+  - name: "gsize"
+    label_zh: "基因组大小"
+    label_en: "Genome Size"
+    type: "string"
+    required: false
+    default: "hs"
+    advanced: false
+    description: "对应物种的有效基因组大小"
+    nf_param: "params.macs_gsize"
+    cli_flag: "-g hs"
+  - name: "qvalue"
+    label_zh: "Q值阈值"
+    label_en: "Q-value Cutoff"
+    type: "number"
+    required: false
+    default: 0.05
+    advanced: false
+    description: "显著性富集的FDR筛选阈值"
+    nf_param: "params.macs_qvalue"
+    cli_flag: "-q 0.05"
+  - name: "shift"
+    label_zh: "位移大小"
+    label_en: "Shift Size"
+    type: "integer"
+    required: false
+    default: -100
+    advanced: false
+    description: "ATAC-seq标准位移参数(从Tn5切割位点)"
+    nf_param: "params.macs_shift"
+    cli_flag: "--shift -100"
+  - name: "extsize"
+    label_zh: "延伸大小"
+    label_en: "Extension Size"
+    type: "integer"
+    required: false
+    default: 200
+    advanced: false
+    description: "从Tn5切割位点向外延伸片段大小"
+    nf_param: "params.macs_extsize"
+    cli_flag: "--extsize 200"
+  - name: "padj"
+    label_zh: "校正P值"
+    label_en: "Adjusted P-value"
+    type: "number"
+    required: false
+    default: 0.05
+    advanced: false
+    description: "多重假设检验校正后的显著性水平阈值"
+    nf_param: "params.deseq2_padj"
+    cli_flag: "R: results(dds, alpha=0.05)"
+
+script: |
+  执行步骤：
+  8. Complexity QC: Picard CollectAlignmentSummaryMetrics + Preseq lc_extrap
+  9. Create normalized bigWig: BEDTools genomecov + bedGraphToBigWig (scaled to 1M)
+  10. Gene-body meta-profile: deepTools computeMatrix + plotProfile
+  11. Genome-wide enrichment: deepTools bamCompare (vs control)
+  12. Peak Calling: MACS2 callpeak
+  13. Annotate peaks: HOMER annotatePeaks.pl
+  14. Consensus peakset: BEDTools merge
+  15. Count reads: featureCounts
+  16. Differential accessibility: DESeq2
+  17. ATAC-seq QC report: ataqv
+
+dependencies:
+  upstream: [acat_merge_libraries]
+  downstream: [acat_visualization]

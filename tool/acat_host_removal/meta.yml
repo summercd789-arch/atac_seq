@@ -1,0 +1,122 @@
+name: "acat_host_removal"
+
+description: |
+  Host genome alignment and PCR duplicate marking.
+  Step 3: Alignment with choice of BWA, Bowtie2, Chromap, or STAR.
+  Step 4: Picard MarkDuplicates for PCR duplicate identification.
+
+keywords:
+  - atac-seq
+  - alignment
+  - bowtie2
+  - bwa
+  - chromap
+  - star
+  - picard
+  - markduplicates
+
+modules:
+  - BWA_MEM
+  - BOWTIE2_ALIGN
+  - CHROMAP_CHROMAP
+  - ALIGN_STAR
+  - BAM_SORT_STATS_SAMTOOLS
+  - BAM_MARKDUPLICATES_PICARD
+
+input:
+  - name: ch_trimmed_reads
+    description: |
+      Trimmed reads from ACAT_QC_PROCESS.
+      格式: [ val(meta), [ path(read1), path(read2) ] ]
+    type: channel
+    required: true
+    pattern: "*_val_{1,2}.fq.gz"
+  - name: ch_genome_fasta
+    description: |
+      Reference genome FASTA file.
+      格式: path(genome.fa)
+    type: value
+    required: true
+  - name: aligner
+    description: |
+      Aligner selection: bwa, bowtie2, chromap, or star.
+    type: value
+    required: true
+
+output:
+  - name: bam_sorted
+    description: "Sorted BAM file. 格式: [ val(meta), path(*.sorted.bam) ]"
+    type: channel
+    pattern: "*.sorted.bam"
+  - name: bai
+    description: "BAM index. 格式: [ val(meta), path(*.bam.bai) ]"
+    type: channel
+    pattern: "*.bam.bai"
+  - name: markdup_bam
+    description: "MarkDuplicates BAM. 格式: [ val(meta), path(*.markdup.bam) ]"
+    type: channel
+    pattern: "*_markdup.bam"
+  - name: markdup_metrics
+    description: "Duplicate metrics. 格式: [ val(meta), path(*_metrics.txt) ]"
+    type: channel
+    pattern: "*_metrics.txt"
+  - name: flagstat
+    description: "SAMtools flagstat. 格式: [ val(meta), path(*.flagstat) ]"
+    type: channel
+    pattern: "*.flagstat"
+  - name: versions
+    description: "Software versions. 格式: [ path(versions.yml) ]"
+    type: channel
+    pattern: "versions.yml"
+
+params:
+  - name: "threads"
+    label_zh: "比对线程数"
+    label_en: "Threads"
+    type: "integer"
+    required: false
+    default: 8
+    advanced: false
+    description: "序列比对多线程支持"
+    nf_param: "params.aligner_threads"
+    cli_flag: "-t 8 / -p 8"
+  - name: "M"
+    label_zh: "标记分裂比对"
+    label_en: "Mark Split"
+    type: "boolean"
+    required: false
+    default: true
+    advanced: false
+    description: "将较短的分裂比对片段标记为次要比对 (BWA-MEM)"
+    nf_param: "params.bwa_mark_split"
+    cli_flag: "-M"
+  - name: "VALIDATION_STRINGENCY"
+    label_zh: "验证严苛程度"
+    label_en: "Validation Stringency"
+    type: "string"
+    required: false
+    default: "SILENT"
+    advanced: false
+    description: "设置比对文件验证的严苛程度"
+    nf_param: "params.picard_validation_stringency"
+    cli_flag: "VALIDATION_STRINGENCY=SILENT"
+  - name: "REMOVE_DUPLICATES"
+    label_zh: "删除重复"
+    label_en: "Remove Duplicates"
+    type: "boolean"
+    required: false
+    default: false
+    advanced: false
+    description: "是否在输出文件中直接删除PCR重复(False为仅标记)"
+    nf_param: "params.picard_remove_duplicates"
+    cli_flag: "REMOVE_DUPLICATES=false"
+
+script: |
+  执行步骤：
+  3. Alignment: 根据params.aligner选择BWA/Bowtie2/Chromap/STAR进行比对
+     → SAMTOOLS_SORT → SAMTOOLS_INDEX → SAMTOOLS_FLAGSTAT
+  4. Mark Duplicates: Picard MarkDuplicates标记PCR重复
+
+dependencies:
+  upstream: [acat_qc_process]
+  downstream: [acat_merge_libraries]

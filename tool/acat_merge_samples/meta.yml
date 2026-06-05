@@ -1,0 +1,107 @@
+name: "acat_merge_samples"
+
+description: |
+  Merge filtered BAM alignments across biological replicates within the same
+  condition/group. Re-mark and remove PCR duplicates. Generate normalized
+  bigWig coverage tracks for merged replicates.
+  Steps 18-21 in the ATAC-seq analysis pipeline.
+
+keywords:
+  - atac-seq
+  - merge-replicates
+  - picard
+  - samtools
+  - bigwig
+
+modules:
+  - PICARD_MERGESAMFILES
+  - PICARD_MARKDUPLICATES
+  - SAMTOOLS_SORT
+  - SAMTOOLS_INDEX
+  - BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC
+
+input:
+  - name: ch_filtered_bam
+    description: |
+      Filtered BAM files from ACAT_MERGE_LIBRARIES.
+      格式: [ val(meta), path(bam), path(bai) ]
+      meta必须包含: id, sample_id, group, replicate
+    type: channel
+    required: true
+  - name: ch_chrom_sizes
+    description: "Chromosome sizes file for bigWig generation."
+    type: path
+    required: true
+  - name: ch_samplesheet
+    description: "Sample grouping information."
+    type: path
+    required: true
+
+output:
+  - name: merged_bam
+    description: "Merged BAM. 格式: [ val(meta), path(*_merged.bam) ]"
+    type: channel
+  - name: markdup_bam
+    description: "MarkDuplicates BAM. 格式: [ val(meta), path(*_markdup.bam) ]"
+    type: channel
+  - name: markdup_metrics
+    description: "Duplicate metrics. 格式: [ val(meta), path(*_metrics.txt) ]"
+    type: channel
+  - name: dedup_bam
+    description: "Deduplicated BAM. 格式: [ val(meta), path(*_dedup.bam) ]"
+    type: channel
+  - name: dedup_bai
+    description: "Deduplicated BAM index. 格式: [ val(meta), path(*_dedup.bam.bai) ]"
+    type: channel
+  - name: flagstat
+    description: "SAMtools flagstat. 格式: [ val(meta), path(*.flagstat) ]"
+    type: channel
+  - name: bigwig
+    description: "Normalized bigWig. 格式: [ val(meta), path(*.bw) ]"
+    type: channel
+  - name: versions
+    description: "Software versions. 格式: [ path(versions.yml) ]"
+    type: channel
+
+params:
+  - name: "threads"
+    label_zh: "合并线程数"
+    label_en: "Threads"
+    type: "integer"
+    required: false
+    default: 4
+    advanced: false
+    description: "合并操作的线程数"
+    nf_param: "params.merge_threads"
+    cli_flag: "-@ 4"
+  - name: "F_flag"
+    label_zh: "排除标志"
+    label_en: "Exclude Flag"
+    type: "integer"
+    required: false
+    default: 1024
+    advanced: false
+    description: "排除标记为重复的reads (F=1024)"
+    nf_param: "params.filter_dedup_flag"
+    cli_flag: "-F 1024"
+  - name: "scale"
+    label_zh: "缩放因子"
+    label_en: "ScaleFactor"
+    type: "number"
+    required: false
+    default: 1.0
+    advanced: false
+    description: "bigWig归一化缩放因子 (1e6/mapped_reads)"
+    nf_param: "params.bigwig_scale"
+    cli_flag: "-scale $scale_factor"
+
+script: |
+  执行步骤：
+  18. Merge filtered alignments across replicates: SAMtools merge (按group分组)
+  19. Re-mark duplicates: Picard MarkDuplicates
+  20. Remove duplicate reads: SAMtools view -F 1024 + SAMTOOLS_SORT + SAMTOOLS_INDEX
+  21. Create normalized bigWig: BEDTools genomecov + bedGraphToBigWig
+
+dependencies:
+  upstream: [acat_merge_libraries]
+  downstream: [acat_differential]

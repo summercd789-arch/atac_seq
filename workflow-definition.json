@@ -1,0 +1,683 @@
+{
+  "id": "wf_atacseq_acat_v1_0_0",
+  "workflow_name": "ACAT-seq: ATAC Analysis Pipeline",
+  "project_id": "atacseq",
+  "workflow_version": "1.0.0",
+  "created_by": "platform",
+  "owner_id": "platform",
+  "is_shared": true,
+  "created_at": "2026-06-03T00:00:00+08:00",
+  "updated_at": "2026-06-03T00:00:00+08:00",
+  "nodes": [
+    {
+      "node_id": "node_qc_process",
+      "node_type": "tool",
+      "ref_id": "ACAT_QC_PROCESS",
+      "label": "QC_PREPROCESS",
+      "enabled": true,
+      "position": { "x": 80, "y": 160 },
+      "context": {
+        "stage": "qc",
+        "order": 1,
+        "entry_file": "tools/ACAT_QC_PROCESS.nf"
+      },
+      "input_bindings": [
+        { "port_key": "reads", "value": { "global_input": "input" } }
+      ],
+      "params": [
+        {
+          "name": "trim_galore_quality",
+          "label_zh": "Trim质量阈值",
+          "label_en": "Trim Quality Cutoff",
+          "type": "integer",
+          "required": false,
+          "default": 20,
+          "advanced": false,
+          "description": "切除3'端低质量碱基的Phred得分阈值",
+          "nf_param": "trim_quality"
+        },
+        {
+          "name": "trim_galore_length",
+          "label_zh": "最小reads长度",
+          "label_en": "Minimum Read Length",
+          "type": "integer",
+          "required": false,
+          "default": 20,
+          "advanced": false,
+          "description": "过滤并丢弃修剪后长度小于此值的reads",
+          "nf_param": "trim_length"
+        },
+        {
+          "name": "adapter_auto_detect",
+          "label_zh": "自动检测接头",
+          "label_en": "Auto-detect Adapters",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "自动检测并去除Nextera接头序列",
+          "nf_param": "trim_adapter_auto_detect"
+        },
+        {
+          "name": "fastqc_enable",
+          "label_zh": "启用FastQC",
+          "label_en": "Enable FastQC",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "是否运行FastQC进行原始数据质量评估",
+          "nf_param": "skip_fastqc"
+        },
+        {
+          "name": "paired_end",
+          "label_zh": "双端测序",
+          "label_en": "Paired-End",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "指定输入为双端测序数据",
+          "nf_param": "trim_paired"
+        }
+      ]
+    },
+    {
+      "node_id": "node_host_removal",
+      "node_type": "tool",
+      "ref_id": "ACAT_HOST_REMOVAL",
+      "label": "HOST_REMOVAL",
+      "enabled": true,
+      "position": { "x": 360, "y": 160 },
+      "context": {
+        "stage": "alignment",
+        "order": 2,
+        "entry_file": "tools/ACAT_HOST_REMOVAL.nf"
+      },
+      "input_bindings": [
+        { "port_key": "trimmed_reads", "value": { "source_type": "node", "source_ref": "node_qc_process", "source_port": "trimmed_reads" } }
+      ],
+      "params": [
+        {
+          "name": "reference_genome",
+          "label_zh": "参考基因组",
+          "label_en": "Reference Genome",
+          "type": "string",
+          "required": true,
+          "default": "",
+          "advanced": false,
+          "description": "参考基因组版本/路径 (如 hg38, mm10)",
+          "nf_param": "fasta"
+        },
+        {
+          "name": "aligner",
+          "label_zh": "比对工具",
+          "label_en": "Aligner",
+          "type": "enum",
+          "required": true,
+          "default": "bwamem2",
+          "enum": ["bwamem2", "bowtie2", "chromap", "star"],
+          "advanced": false,
+          "description": "选择比对工具: BWAMEM2, Bowtie2, Chromap 或 STAR",
+          "nf_param": "aligner"
+        },
+        {
+          "name": "mapping_quality",
+          "label_zh": "比对质量阈值",
+          "label_en": "Mapping Quality",
+          "type": "integer",
+          "required": false,
+          "default": 30,
+          "advanced": false,
+          "description": "SAMtools view -q 的最小MAPQ值",
+          "nf_param": "mapping_quality"
+        },
+        {
+          "name": "remove_duplicates",
+          "label_zh": "标记PCR重复",
+          "label_en": "Mark Duplicates",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "使用Picard MarkDuplicates标记PCR重复",
+          "nf_param": "picard_markduplicates"
+        },
+        {
+          "name": "keep_proper_pair",
+          "label_zh": "仅保留Proper Pair",
+          "label_en": "Keep Proper Pair Only",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "仅保留properly paired的reads (SAMtools -f 2)",
+          "nf_param": "keep_proper_pair"
+        }
+      ]
+    },
+    {
+      "node_id": "node_merge_libraries",
+      "node_type": "tool",
+      "ref_id": "ACAT_MERGE_LIBRARIES",
+      "label": "MERGE_LIBRARIES",
+      "enabled": true,
+      "position": { "x": 640, "y": 160 },
+      "context": {
+        "stage": "merge_libraries",
+        "order": 3,
+        "entry_file": "tools/ACAT_MERGE_LIBRARIES.nf"
+      },
+      "input_bindings": [
+        { "port_key": "filtered_bam", "value": { "source_type": "node", "source_ref": "node_host_removal", "source_port": "filtered_bam" } }
+      ],
+      "params": [
+        {
+          "name": "merge_strategy",
+          "label_zh": "合并策略",
+          "label_en": "Merge Strategy",
+          "type": "enum",
+          "required": false,
+          "default": "picard",
+          "enum": ["picard", "samtools"],
+          "advanced": false,
+          "description": "同一样本多个文库的合并工具选择",
+          "nf_param": "merge_strategy"
+        },
+        {
+          "name": "mark_duplicates",
+          "label_zh": "重新标记重复",
+          "label_en": "Re-mark Duplicates",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "合并后重新运行Picard MarkDuplicates",
+          "nf_param": "remark_duplicates"
+        },
+        {
+          "name": "remove_mitochondrial",
+          "label_zh": "移除线粒体reads",
+          "label_en": "Remove Mitochondrial Reads",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "移除比对到线粒体染色体的reads (如chrM)",
+          "nf_param": "remove_mito"
+        },
+        {
+          "name": "remove_blacklist",
+          "label_zh": "移除黑名单区域",
+          "label_en": "Remove Blacklist Regions",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "使用BEDTools过滤ENCODE黑名单区域",
+          "nf_param": "filter_blacklist"
+        },
+        {
+          "name": "remove_multi_mapping",
+          "label_zh": "移除多比对",
+          "label_en": "Remove Multi-mapping",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": true,
+          "description": "移除MAPQ=0的多比对reads",
+          "nf_param": "filter_multi_mapping"
+        },
+        {
+          "name": "max_insert_size",
+          "label_zh": "最大插入片段",
+          "label_en": "Max Insert Size",
+          "type": "integer",
+          "required": false,
+          "default": 2000,
+          "advanced": true,
+          "description": "过滤插入片段超过此值的reads",
+          "nf_param": "filter_max_insert_size"
+        }
+      ]
+    },
+    {
+      "node_id": "node_complexity_qc",
+      "node_type": "tool",
+      "ref_id": "ACAT_COMPLEXITY_QC",
+      "label": "COMPLEXITY_QC",
+      "enabled": true,
+      "position": { "x": 920, "y": 80 },
+      "context": {
+        "stage": "complexity_qc",
+        "order": 4,
+        "entry_file": "tools/ACAT_COMPLEXITY_QC.nf"
+      },
+      "input_bindings": [
+        { "port_key": "merged_bam", "value": { "source_type": "node", "source_ref": "node_merge_libraries", "source_port": "merged_bam" } }
+      ],
+      "params": [
+        {
+          "name": "peak_caller",
+          "label_zh": "Peak Calling工具",
+          "label_en": "Peak Caller",
+          "type": "enum",
+          "required": false,
+          "default": "macs2",
+          "enum": ["macs2", "genrich", "hmmratac"],
+          "advanced": false,
+          "description": "选择Peak Calling工具",
+          "nf_param": "peak_caller"
+        },
+        {
+          "name": "macs2_qvalue",
+          "label_zh": "MACS2 Q值阈值",
+          "label_en": "MACS2 Q-value Cutoff",
+          "type": "number",
+          "required": false,
+          "default": 0.05,
+          "advanced": false,
+          "description": "显著性富集的FDR筛选阈值",
+          "nf_param": "macs_qvalue"
+        },
+        {
+          "name": "genome_size",
+          "label_zh": "有效基因组大小",
+          "label_en": "Effective Genome Size",
+          "type": "string",
+          "required": false,
+          "default": "hs",
+          "advanced": false,
+          "description": "对应物种的有效基因组大小 (hs/mm/ce/dm)",
+          "nf_param": "macs_gsize"
+        },
+        {
+          "name": "compute_preseq",
+          "label_zh": "计算库复杂度",
+          "label_en": "Compute Library Complexity",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "使用Preseq评估文库复杂度与饱和度",
+          "nf_param": "skip_preseq"
+        },
+        {
+          "name": "generate_bigwig",
+          "label_zh": "生成bigWig",
+          "label_en": "Generate bigWig",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "生成归一化bigWig信号轨迹 (scaled to 1M)",
+          "nf_param": "generate_bigwig"
+        },
+        {
+          "name": "annotate_peaks",
+          "label_zh": "注释Peak",
+          "label_en": "Annotate Peaks",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "使用HOMER对Peak进行基因组注释",
+          "nf_param": "skip_peak_annotation"
+        },
+        {
+          "name": "compute_tss_enrichment",
+          "label_zh": "TSS富集分析",
+          "label_en": "TSS Enrichment",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "使用deepTools计算TSS富集profile",
+          "nf_param": "skip_plot_profile"
+        },
+        {
+          "name": "ataqv_enable",
+          "label_zh": "启用ataqv QC",
+          "label_en": "Enable ataqv QC",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": true,
+          "description": "使用ataqv进行ATAC特异性QC评估",
+          "nf_param": "skip_ataqv"
+        }
+      ]
+    },
+    {
+      "node_id": "node_merge_samples",
+      "node_type": "tool",
+      "ref_id": "ACAT_MERGE_SAMPLES",
+      "label": "MERGE_SAMPLES",
+      "enabled": true,
+      "position": { "x": 920, "y": 280 },
+      "context": {
+        "stage": "merge_samples",
+        "order": 5,
+        "entry_file": "tools/ACAT_MERGE_SAMPLES.nf"
+      },
+      "input_bindings": [
+        { "port_key": "merged_bam", "value": { "source_type": "node", "source_ref": "node_merge_libraries", "source_port": "merged_bam" } }
+      ],
+      "params": [
+        {
+          "name": "merge_replicates",
+          "label_zh": "合并生物学重复",
+          "label_en": "Merge Biological Replicates",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "按分组条件合并同组内的生物学重复BAM文件",
+          "nf_param": "skip_merge_replicates"
+        },
+        {
+          "name": "remove_duplicates",
+          "label_zh": "移除PCR重复",
+          "label_en": "Remove PCR Duplicates",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "合并后移除标记的PCR重复reads",
+          "nf_param": "picard_remove_duplicates"
+        },
+        {
+          "name": "normalize_bigwig",
+          "label_zh": "归一化bigWig",
+          "label_en": "Normalize bigWig",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "为合并后的样本生成归一化bigWig (scaled to 1M)",
+          "nf_param": "generate_bigwig"
+        }
+      ]
+    },
+    {
+      "node_id": "node_differential",
+      "node_type": "tool",
+      "ref_id": "ACAT_DIFFERENTIAL",
+      "label": "DIFFERENTIAL",
+      "enabled": true,
+      "position": { "x": 1200, "y": 160 },
+      "context": {
+        "stage": "differential",
+        "order": 6,
+        "entry_file": "tools/ACAT_DIFFERENTIAL.nf"
+      },
+      "input_bindings": [
+        { "port_key": "peak_file", "value": { "source_type": "node", "source_ref": "node_complexity_qc", "source_port": "peak_file" } },
+        { "port_key": "sample_merged_bam", "value": { "source_type": "node", "source_ref": "node_merge_samples", "source_port": "sample_merged_bam" } },
+        { "port_key": "metadata", "value": { "global_input": "metadata" } }
+      ],
+      "params": [
+        {
+          "name": "group_column",
+          "label_zh": "分组列",
+          "label_en": "Group Column",
+          "type": "string",
+          "required": true,
+          "default": "Group",
+          "advanced": false,
+          "description": "Metadata表中用于定义分组的列名",
+          "nf_param": "group_column"
+        },
+        {
+          "name": "control_group",
+          "label_zh": "对照组名",
+          "label_en": "Control Group",
+          "type": "string",
+          "required": true,
+          "default": "control",
+          "advanced": false,
+          "description": "差异分析中的对照组名称",
+          "nf_param": "control_group"
+        },
+        {
+          "name": "treatment_group",
+          "label_zh": "实验组名",
+          "label_en": "Treatment Group",
+          "type": "string",
+          "required": true,
+          "default": "treatment",
+          "advanced": false,
+          "description": "差异分析中的实验组名称",
+          "nf_param": "treatment_group"
+        },
+        {
+          "name": "padj_cutoff",
+          "label_zh": "显著性阈值",
+          "label_en": "Adjusted P-value Cutoff",
+          "type": "number",
+          "required": false,
+          "default": 0.05,
+          "advanced": false,
+          "description": "多重假设检验校正后的显著性水平阈值",
+          "nf_param": "deseq2_padj"
+        },
+        {
+          "name": "log2fc_cutoff",
+          "label_zh": "Log2FC阈值",
+          "label_en": "Log2FC Cutoff",
+          "type": "number",
+          "required": false,
+          "default": 1.0,
+          "advanced": true,
+          "description": "差异可及性倍数的对数绝对值阈值",
+          "nf_param": "deseq2_lfc_threshold"
+        },
+        {
+          "name": "consensus_peak_overlap",
+          "label_zh": "Consensus Peak最小重叠",
+          "label_en": "Consensus Peak Min Overlap",
+          "type": "integer",
+          "required": false,
+          "default": 1,
+          "advanced": true,
+          "description": "Peak需要在至少N个样本中出现才纳入consensus set",
+          "nf_param": "consensus_min_overlap"
+        },
+        {
+          "name": "count_paired",
+          "label_zh": "双端计数模式",
+          "label_en": "Count Paired-End Mode",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "featureCounts使用双端配对片段模式计数",
+          "nf_param": "featurecounts_paired"
+        }
+      ]
+    },
+    {
+      "node_id": "node_visualization",
+      "node_type": "tool",
+      "ref_id": "ACAT_VISUALIZATION",
+      "label": "VISUALIZATION",
+      "enabled": true,
+      "position": { "x": 1480, "y": 160 },
+      "context": {
+        "stage": "visualization",
+        "order": 7,
+        "entry_file": "tools/ACAT_VISUALIZATION.nf"
+      },
+      "input_bindings": [
+        { "port_key": "qc_metrics", "value": { "source_type": "node", "source_ref": "node_complexity_qc", "source_port": "qc_metrics" } },
+        { "port_key": "peak_file", "value": { "source_type": "node", "source_ref": "node_complexity_qc", "source_port": "peak_file" } },
+        { "port_key": "bigwig", "value": { "source_type": "node", "source_ref": "node_complexity_qc", "source_port": "bigwig" } },
+        { "port_key": "diff_results", "value": { "source_type": "node", "source_ref": "node_differential", "source_port": "diff_results" } },
+        { "port_key": "count_matrix", "value": { "source_type": "node", "source_ref": "node_differential", "source_port": "count_matrix" } }
+      ],
+      "params": [
+        {
+          "name": "generate_igv_session",
+          "label_zh": "生成IGV会话",
+          "label_en": "Generate IGV Session",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "生成包含所有轨迹的IGV会话XML文件",
+          "nf_param": "skip_igv"
+        },
+        {
+          "name": "generate_multiqc",
+          "label_zh": "生成MultiQC报告",
+          "label_en": "Generate MultiQC Report",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "advanced": false,
+          "description": "汇总所有QC指标生成交互式MultiQC报告",
+          "nf_param": "skip_multiqc"
+        },
+        {
+          "name": "report_title",
+          "label_zh": "报告标题",
+          "label_en": "Report Title",
+          "type": "string",
+          "required": false,
+          "default": "ACAT-seq Analysis Report",
+          "advanced": false,
+          "description": "MultiQC报告标题",
+          "nf_param": "multiqc_title"
+        },
+        {
+          "name": "igv_genome_build",
+          "label_zh": "IGV基因组版本",
+          "label_en": "IGV Genome Build",
+          "type": "string",
+          "required": false,
+          "default": "hg38",
+          "advanced": false,
+          "description": "IGV会话参考基因组版本标识",
+          "nf_param": "igv_genome_build"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "1",
+      "source_node_id": "node_qc_process",
+      "source_port_key": "trimmed_reads",
+      "target_node_id": "node_host_removal",
+      "target_port_key": "trimmed_reads"
+    },
+    {
+      "edge_id": "2",
+      "source_node_id": "node_host_removal",
+      "source_port_key": "filtered_bam",
+      "target_node_id": "node_merge_libraries",
+      "target_port_key": "filtered_bam"
+    },
+    {
+      "edge_id": "3",
+      "source_node_id": "node_merge_libraries",
+      "source_port_key": "merged_bam",
+      "target_node_id": "node_complexity_qc",
+      "target_port_key": "merged_bam"
+    },
+    {
+      "edge_id": "4",
+      "source_node_id": "node_merge_libraries",
+      "source_port_key": "merged_bam",
+      "target_node_id": "node_merge_samples",
+      "target_port_key": "merged_bam"
+    },
+    {
+      "edge_id": "5",
+      "source_node_id": "node_merge_samples",
+      "source_port_key": "sample_merged_bam",
+      "target_node_id": "node_differential",
+      "target_port_key": "sample_merged_bam"
+    },
+    {
+      "edge_id": "6",
+      "source_node_id": "node_complexity_qc",
+      "source_port_key": "peak_file",
+      "target_node_id": "node_differential",
+      "target_port_key": "peak_file"
+    },
+    {
+      "edge_id": "7",
+      "source_node_id": "node_complexity_qc",
+      "source_port_key": "qc_metrics",
+      "target_node_id": "node_visualization",
+      "target_port_key": "qc_metrics"
+    },
+    {
+      "edge_id": "8",
+      "source_node_id": "node_complexity_qc",
+      "source_port_key": "peak_file",
+      "target_node_id": "node_visualization",
+      "target_port_key": "peak_file"
+    },
+    {
+      "edge_id": "9",
+      "source_node_id": "node_complexity_qc",
+      "source_port_key": "bigwig",
+      "target_node_id": "node_visualization",
+      "target_port_key": "bigwig"
+    },
+    {
+      "edge_id": "10",
+      "source_node_id": "node_differential",
+      "source_port_key": "diff_results",
+      "target_node_id": "node_visualization",
+      "target_port_key": "diff_results"
+    },
+    {
+      "edge_id": "11",
+      "source_node_id": "node_differential",
+      "source_port_key": "count_matrix",
+      "target_node_id": "node_visualization",
+      "target_port_key": "count_matrix"
+    }
+  ],
+  "global_inputs": {
+    "input": {
+      "label": "Sample sheet",
+      "data_type": "samplesheet",
+      "required": true,
+      "format": "tsv",
+      "nf_param": "input",
+      "example": "assets/samplesheet.csv"
+    },
+    "metadata": {
+      "label": "Sample metadata",
+      "data_type": "metadata_table",
+      "required": false,
+      "format": "tsv",
+      "nf_param": "metadata",
+      "example": "examples/metadata.tsv"
+    }
+  },
+  "global_parameters": {},
+  "compile_options": {
+    "execution_profile": "real,singularity",
+    "outdir": "",
+    "publish_dir_mode": "copy",
+    "nextflow_entry": "main.nf",
+    "main_workflow": "workflows/atacseq.nf",
+    "tool_registry": "",
+    "tool_definitions_dir": ""
+  },
+  "status": "published",
+  "validation_summary": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "metadata is required when node_differential is enabled for group comparison.",
+      "reference_genome must be a valid genome build or FASTA file path accessible to the execution environment.",
+      "This workflow definition describes 7 Tool nodes (subworkflows), each encapsulating multiple internal Nextflow processes."
+    ]
+  }
+}
