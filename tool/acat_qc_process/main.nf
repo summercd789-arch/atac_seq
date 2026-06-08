@@ -63,7 +63,10 @@ workflow ACAT_QC_PROCESS {
                 if (log_file) {
                     def total_reads = 0
                     def filtered_reads = 0
-                    log_file.eachLine { line ->
+                    // Fix: .join() wraps log_file in ArrayList[file1,file2,...]
+                    // Use [-1] for PE (last=R2 log has totals), [0] for SE
+                    def log = meta.single_end ? log_file[0] : log_file[-1]
+                    log.eachLine { line ->
                         def m1 = line =~ /([\d.]+)\ssequences processed in total/
                         def m2 = line =~ /shorter than the length cutoff[^:]+:\s([\d.]+)/
                         if (m1) total_reads = m1[0][1].toFloat()
