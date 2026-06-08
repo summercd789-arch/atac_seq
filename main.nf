@@ -1,8 +1,9 @@
 #!/usr/bin/env nextflow
 /*
 ========================================================================================
-    ACAT-seq: ATAC-seq Analysis Pipeline
-    Mixed linear + parallel — .into{} before .join() to avoid DataflowBroadcast
+    ACAT-seq: ATAC-seq Analysis Pipeline (DSL2 Linear)
+    M1 → M2 → M3 → M4 → M5 → M6 → M7
+    No .into{}, no channel reuse — every channel consumed exactly once
 ========================================================================================
 */
 
@@ -22,46 +23,29 @@ if (!(params.aligner in ['bwa', 'bowtie2', 'chromap', 'star'])) { log.error "ERR
 
 workflow ACATSEQ {
 
-    // [1] QC_PROCESS
+    // [1] QC_PROCESS — FASTQC raw + TrimGalore + FASTQC trimmed
     ACAT_QC_PROCESS( Channel.fromFilePairs(params.input) )
 
-    // [2] HOST_REMOVAL
+    // [2] HOST_REMOVAL — Align + MarkDuplicates
     ACAT_HOST_REMOVAL(
         ACAT_QC_PROCESS.out.trimmed_reads,
         params.fasta,
         params.aligner
     )
 
-    //
-    // Fan-out A: markdup_bam + bai → Module 3 (MERGE) + Module 7 (VISUALIZATION)
-    // .into{} called BEFORE .join() — on raw queue channels, not DataflowBroadcast
-    //
-    ACAT_HOST_REMOVAL.out.markdup_bam
-        .into { ch_bam_for_lib; ch_bam_for_viz }
-    ACAT_HOST_REMOVAL.out.bai
-        .into { ch_bai_for_lib; ch_bai_for_viz }
-
-    // [3] MERGE_LIBRARIES
+    // [3] MERGE_LIBRARIES — Merge + Re-markDup + 7a-7k filtering
     ACAT_MERGE_LIBRARIES(
-        ch_bam_for_lib
-            .join(ch_bai_for_lib, by: [0])
+        ACAT_HOST_REMOVAL.out.markdup_bam
+            .join(ACAT_HOST_REMOVAL.out.bai, by: [0])
             .map { meta, bam, bai -> [meta, bam, bai] },
         params.blacklist,
         params.mito_name
     )
 
-    //
-    // Fan-out B: filtered_bam + filtered_bai → Module 4 (QC) + Module 5 (MERGE_SAMPLES)
-    //
-    ACAT_MERGE_LIBRARIES.out.filtered_bam
-        .into { ch_filtered_for_qc; ch_filtered_for_merge }
-    ACAT_MERGE_LIBRARIES.out.filtered_bai
-        .into { ch_bai_for_qc; ch_bai_for_merge }
-
-    // [4] COMPLEXITY_QC
+    // [4] COMPLEXITY_QC — Complexity + bigWig + MACS2 + HOMER + Consensus + ATAQV
     ACAT_COMPLEXITYQC(
-        ch_filtered_for_qc
-            .join(ch_bai_for_qc, by: [0])
+        ACAT_MERGE_LIBRARIES.out.filtered_bam
+            .join(ACAT_MERGE_LIBRARIES.out.filtered_bai, by: [0])
             .map { meta, bam, bai -> [meta, bam, bai] },
         params.gene_bed,
         params.gtf,
@@ -69,15 +53,14 @@ workflow ACATSEQ {
         params.input
     )
 
-    // [5] MERGE_SAMPLES
+    // [5] MERGE_SAMPLES — Merge replicates + Re-markDup + RemoveDup + bigWig
     ACAT_MERGE_SAMPLES(
-        ch_filtered_for_merge
-            .join(ch_bai_for_merge, by: [0])
-            .map { meta, bam, bai -> [meta, bam, bai] },
+        ACAT_MERGE_LIBRARIES.out.merged_bam
+            .map { meta, bam -> [meta, bam, []] },
         params.input
     )
 
-    // [6] DIFFERENTIAL
+    // [6] DIFFERENTIAL — MACS2 peaks + Consensus + featureCounts + DESeq2
     ACAT_DIFFERENTIAL(
         ACAT_MERGE_SAMPLES.out.dedup_bam
             .join(ACAT_MERGE_SAMPLES.out.dedup_bai, by: [0])
@@ -88,11 +71,9 @@ workflow ACATSEQ {
         Channel.empty()
     )
 
-    // [7] VISUALIZATION — uses ch_bam_for_viz + ch_bai_for_viz from Fan-out A
+    // [7] VISUALIZATION — IGV session + MultiQC report
     ACAT_VISUALIZATION(
-        ch_bam_for_viz
-            .join(ch_bai_for_viz, by: [0])
-            .map { meta, bam, bai -> [meta, bam, bai] },
+        Channel.empty(),
         ACAT_COMPLEXITYQC.out.bigwig,
         ACAT_COMPLEXITYQC.out.peaks,
         params.fasta,
