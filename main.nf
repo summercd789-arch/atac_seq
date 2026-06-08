@@ -3,12 +3,12 @@
 ========================================================================================
     ACAT-seq: ATAC-seq Analysis Pipeline (DSL2 Linear)
     M1 → M2 → M3 → M4 → M5 → M6 → M7
-    No .into{}, no channel reuse — every channel consumed exactly once
 ========================================================================================
 */
 
 nextflow.enable.dsl = 2
 
+include { INPUT_CHECK          } from './subworkflows/local/input_check'
 include { ACAT_QC_PROCESS       } from './tool/acat_qc_process/main'
 include { ACAT_HOST_REMOVAL     } from './tool/acat_host_removal/main'
 include { ACAT_MERGE_LIBRARIES  } from './tool/acat_merge_libraries/main'
@@ -23,8 +23,15 @@ if (!(params.aligner in ['bwa', 'bowtie2', 'chromap', 'star'])) { log.error "ERR
 
 workflow ACATSEQ {
 
+    // [0] INPUT_CHECK — parse samplesheet CSV → [meta, [fastq1, fastq2]] channels
+    INPUT_CHECK(
+        Channel.fromPath(params.input),
+        params.seq_center,
+        params.with_control
+    )
+
     // [1] QC_PROCESS — FASTQC raw + TrimGalore + FASTQC trimmed
-    ACAT_QC_PROCESS( Channel.fromFilePairs(params.input) )
+    ACAT_QC_PROCESS( INPUT_CHECK.out.reads )
 
     // [2] HOST_REMOVAL — Align + MarkDuplicates
     ACAT_HOST_REMOVAL(
