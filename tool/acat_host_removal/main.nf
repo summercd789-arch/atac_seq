@@ -32,15 +32,17 @@ workflow ACAT_HOST_REMOVAL {
     ch_samtools_flagstat = Channel.empty()
     ch_samtools_idxstats = Channel.empty()
 
-    // Prepare genome fasta channel
-    ch_fasta = Channel.value(file(ch_genome_fasta))
-        .map { [ [:], it ] }
+    // Fix: null-guard — wrap genome fasta only if non-null
+    ch_fasta = ch_genome_fasta
+        ? Channel.value(file(ch_genome_fasta)).map { [ [:], it ] }
+        : Channel.empty()
 
     //
     // Step 3: Alignment based on selected aligner
     //
     if (aligner == 'bwa') {
-        ch_bwa_index = file(params.bwa_index)
+        // Fix: use params value as boolean instead of file() to avoid file(null) crash
+        ch_bwa_index = params.bwa_index
             ? Channel.value([ [:], file(params.bwa_index) ])
             : Channel.empty()
         ALIGN_BWA(
@@ -56,7 +58,7 @@ workflow ACAT_HOST_REMOVAL {
         ch_samtools_idxstats = ALIGN_BWA.out.idxstats
         ch_versions = ch_versions.mix(ALIGN_BWA.out.versions)
     } else if (aligner == 'bowtie2') {
-        ch_bowtie2_index = file(params.bowtie2_index)
+        ch_bowtie2_index = params.bowtie2_index
             ? Channel.value([ [:], file(params.bowtie2_index) ])
             : Channel.empty()
         ALIGN_BOWTIE2(
@@ -73,7 +75,7 @@ workflow ACAT_HOST_REMOVAL {
         ch_samtools_idxstats = ALIGN_BOWTIE2.out.idxstats
         ch_versions = ch_versions.mix(ALIGN_BOWTIE2.out.versions)
     } else if (aligner == 'chromap') {
-        ch_chromap_index = file(params.chromap_index)
+        ch_chromap_index = params.chromap_index
             ? Channel.value([ [:], file(params.chromap_index) ])
             : Channel.empty()
         ALIGN_CHROMAP(
@@ -89,7 +91,7 @@ workflow ACAT_HOST_REMOVAL {
         ch_samtools_idxstats = ALIGN_CHROMAP.out.idxstats
         ch_versions = ch_versions.mix(ALIGN_CHROMAP.out.versions)
     } else if (aligner == 'star') {
-        ch_star_index = file(params.star_index)
+        ch_star_index = params.star_index
             ? file(params.star_index)
             : Channel.empty()
         ALIGN_STAR(
@@ -109,13 +111,14 @@ workflow ACAT_HOST_REMOVAL {
     //
     // Step 4: Mark Duplicates with Picard
     //
-    ch_fasta_val = Channel.value(file(ch_genome_fasta)).map { [ [:], it ] }
-    ch_fai_val   = Channel.empty()  // fai will be auto-detected by Picard
+    ch_fasta_val = ch_genome_fasta
+        ? Channel.value(file(ch_genome_fasta)).map { [ [:], it ] }
+        : Channel.empty()
 
     MARKDUP_HOST(
         ch_genome_bam.map { meta, bam -> [meta, bam[0]] },
         ch_fasta_val,
-        ch_fai_val
+        Channel.empty()
     )
     ch_versions = ch_versions.mix(MARKDUP_HOST.out.versions)
 

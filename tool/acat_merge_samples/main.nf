@@ -73,9 +73,11 @@ workflow ACAT_MERGE_SAMPLES {
     //
     // Step 19: Re-mark duplicates (after merge)
     //
+    // Fix: null-guard params.fasta
+    ch_fasta_val = params.fasta ? Channel.value([ [:], file(params.fasta) ]) : Channel.empty()
     MARKDUP_SAM(
         ch_all_replicates,
-        Channel.value([ [:], file(params.fasta) ]),
+        ch_fasta_val,
         Channel.empty()
     )
     ch_versions = ch_versions.mix(MARKDUP_SAM.out.versions)
@@ -96,9 +98,10 @@ workflow ACAT_MERGE_SAMPLES {
     ch_versions = ch_versions.mix(SORT_SAM.out.versions.first())
 
     // Sort back to coordinate order, index and get stats
+    // Fix: reuse null-guarded fasta channel
     SORTSTATS_SAM(
         SORT_SAM.out.bam,
-        Channel.value([ [:], file(params.fasta) ])
+        ch_fasta_val
     )
     ch_dedup_bam      = SORTSTATS_SAM.out.bam
     ch_dedup_bai      = SORTSTATS_SAM.out.bai

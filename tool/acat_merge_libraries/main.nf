@@ -75,9 +75,11 @@ workflow ACAT_MERGE_LIBRARIES {
     ch_remerged_metrics = Channel.empty()
     ch_remerged_bai = Channel.empty()
     if (!ch_all_libraries.ifEmpty(false)) {
+        // Fix: null-guard params.fasta to prevent file(null) crash
+        ch_fasta_val = params.fasta ? Channel.value([ [:], file(params.fasta) ]) : Channel.empty()
         MARKDUP_LIB(
             ch_all_libraries.map { meta, bam, bai -> [meta, bam] },
-            Channel.value([ [:], file(params.fasta) ]),
+            ch_fasta_val,
             Channel.empty()
         )
         ch_remerged_bam     = MARKDUP_LIB.out.bam
@@ -120,10 +122,11 @@ workflow ACAT_MERGE_LIBRARIES {
     ch_bam_input = ch_remerged_bam.join(ch_remerged_bai, by: [0])
 
     if (!ch_bam_input.ifEmpty(false)) {
+        // Fix: reuse null-guarded fasta channel
         FILTER_LIB(
             ch_bam_input,
             ch_filter_bed.ifEmpty([]),
-            Channel.value([ [:], file(params.fasta) ]),
+            ch_fasta_val,
             Channel.value(ch_bamtools_se_config),
             Channel.value(ch_bamtools_pe_config)
         )

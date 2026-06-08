@@ -31,7 +31,8 @@ workflow ACAT_VISUALIZATION {
     // Step 27: IGV session file
     //
     ch_igv_session = Channel.empty()
-    if (!params.skip_igv) {
+    // Fix: null-guard — skip IGV if fasta not available
+    if (!params.skip_igv && params.fasta) {
         IGV(
             file(params.fasta),
             Channel.empty(),                                   // fai (auto-detect)
