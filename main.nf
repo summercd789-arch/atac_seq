@@ -30,7 +30,6 @@ if (!params.input) {
     log.error "ERROR: --input is required (samplesheet.csv)"
     System.exit(1)
 }
-// Fix: genome-aware validation — suggest --genome if fasta is not set
 if (!params.fasta) {
     log.error "ERROR: --fasta or --genome is required (reference genome FASTA)"
     System.exit(1)
@@ -47,7 +46,6 @@ if (!(params.aligner in ['bwa', 'bowtie2', 'chromap', 'star'])) {
 */
 workflow ACATSEQ {
 
-    // Collect versions from all modules (Dimension 7: fan-in)
     ch_versions = Channel.empty()
 
     //
@@ -70,15 +68,13 @@ workflow ACATSEQ {
 
     //
     // Step 3: Merge Libraries & Multi-step Filtering
-    // Fix: join bam+bai into [meta, bam, bai]
+    // Fan-out: markdup_bam+bai needed by BOTH Module 3 AND Module 7
     //
-    ch_markdup_bam_bai = ACAT_HOST_REMOVAL.out.markdup_bam
+    ACAT_HOST_REMOVAL.out.markdup_bam
         .join(ACAT_HOST_REMOVAL.out.bai, by: [0])
         .map { meta, bam, bai -> [meta, bam, bai] }
-
-    // 🔴 Fix: fan-out — same channel consumed by Module 3 AND Module 7
-    ch_markdup_bam_bai
-        .into { ch_bam_for_merge_lib; ch_bam_for_viz }
+        .into { ch_bam_for_merge_lib
+                ch_bam_for_viz }
 
     ACAT_MERGE_LIBRARIES(
         ch_bam_for_merge_lib,
@@ -90,13 +86,11 @@ workflow ACATSEQ {
     //
     // Step 4/5: Fan-out — same filtered bam to COMPLEXITYQC + MERGE_SAMPLES
     //
-    ch_filtered_bam_bai = ACAT_MERGE_LIBRARIES.out.filtered_bam
+    ACAT_MERGE_LIBRARIES.out.filtered_bam
         .join(ACAT_MERGE_LIBRARIES.out.filtered_bai, by: [0])
         .map { meta, bam, bai -> [meta, bam, bai] }
-
-    // 🔴 Fix: fan-out — split channel for two downstream consumers
-    ch_filtered_bam_bai
-        .into { ch_bam_for_qc; ch_bam_for_merge_samples }
+        .into { ch_bam_for_qc
+                ch_bam_for_merge_samples }
 
     ACAT_COMPLEXITYQC(
         ch_bam_for_qc,
@@ -116,9 +110,11 @@ workflow ACATSEQ {
     //
     // Step 6: Differential Analysis on Merged Replicates
     //
-    ch_dedup_bam_bai = ACAT_MERGE_SAMPLES.out.dedup_bam
+    ACAT_MERGE_SAMPLES.out.dedup_bam
         .join(ACAT_MERGE_SAMPLES.out.dedup_bai, by: [0])
         .map { meta, bam, bai -> [meta, bam, bai] }
+        .set { ch_dedup_bam_bai }
+
     ACAT_DIFFERENTIAL(
         ch_dedup_bam_bai,
         params.gtf,
@@ -130,7 +126,6 @@ workflow ACATSEQ {
 
     //
     // Step 7: IGV Session + MultiQC Report
-    // 🔴 Fix: use fan-out copy (ch_bam_for_viz), not the original (already consumed)
     //
     ACAT_VISUALIZATION(
         ch_bam_for_viz,
