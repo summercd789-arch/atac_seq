@@ -53,10 +53,11 @@ workflow ACATSEQ {
         params.input
     )
 
-    // [5] MERGE_SAMPLES — Merge replicates + Re-markDup + RemoveDup + bigWig
+    // [5] MERGE_SAMPLES — waits for COMPLEXITYQC (dep: M4→M5 via combine)
     ACAT_MERGE_SAMPLES(
         ACAT_MERGE_LIBRARIES.out.merged_bam
-            .map { meta, bam -> [meta, bam, []] },
+            .combine(ACAT_COMPLEXITYQC.out.peaks.first())
+            .map { meta, bam, _ -> [meta, bam, []] },
         params.input
     )
 
