@@ -8,9 +8,6 @@
 
 nextflow.enable.dsl = 2
 
-// Module paths use standard nf-core relative path conventions:
-//   ../../../modules/nf-core/{tool}/main  (from subworkflows/local/{module}/main.nf)
-//   ../{name}                              (sibling subworkflows in same directory)
 /*
 ========================================================================================
     IMPORT SUBWORKFLOWS
@@ -33,8 +30,9 @@ if (!params.input) {
     log.error "ERROR: --input is required (samplesheet.csv)"
     System.exit(1)
 }
+// Fix: genome-aware validation — suggest --genome if fasta is not set
 if (!params.fasta) {
-    log.error "ERROR: --fasta is required (reference genome)"
+    log.error "ERROR: --fasta or --genome is required (reference genome FASTA)"
     System.exit(1)
 }
 if (!(params.aligner in ['bwa', 'bowtie2', 'chromap', 'star'])) {
@@ -49,50 +47,75 @@ if (!(params.aligner in ['bwa', 'bowtie2', 'chromap', 'star'])) {
 */
 workflow ACATSEQ {
 
+    // Collect versions from all modules (Dimension 7: fan-in)
+    ch_versions = Channel.empty()
+
+    //
     // Step 1: QC & Adapter Trimming
+    //
     ACAT_QC_PROCESS(
         Channel.fromFilePairs(params.input)
     )
+    ch_versions = ch_versions.mix(ACAT_QC_PROCESS.out.versions)
 
+    //
     // Step 2: Alignment & Mark Duplicates
+    //
     ACAT_HOST_REMOVAL(
         ACAT_QC_PROCESS.out.trimmed_reads,
         params.fasta,
         params.aligner
     )
+    ch_versions = ch_versions.mix(ACAT_HOST_REMOVAL.out.versions)
 
+    //
     // Step 3: Merge Libraries & Multi-step Filtering
-    // Fix: join bam+bai into [meta, bam, bai] as Module 3 take expects
+    // Fix: join bam+bai into [meta, bam, bai]
+    //
     ch_markdup_bam_bai = ACAT_HOST_REMOVAL.out.markdup_bam
         .join(ACAT_HOST_REMOVAL.out.bai, by: [0])
         .map { meta, bam, bai -> [meta, bam, bai] }
+
+    // 🔴 Fix: fan-out — same channel consumed by Module 3 AND Module 7
+    ch_markdup_bam_bai
+        .into { ch_bam_for_merge_lib; ch_bam_for_viz }
+
     ACAT_MERGE_LIBRARIES(
-        ch_markdup_bam_bai,
+        ch_bam_for_merge_lib,
         params.blacklist,
         params.mito_name
     )
+    ch_versions = ch_versions.mix(ACAT_MERGE_LIBRARIES.out.versions)
 
-    // Step 4: Complexity QC, Peak Calling, Annotation, Consensus, Differential
-    // Fix: join bam+bai into [meta, bam, bai] as Module 4 take expects
+    //
+    // Step 4/5: Fan-out — same filtered bam to COMPLEXITYQC + MERGE_SAMPLES
+    //
     ch_filtered_bam_bai = ACAT_MERGE_LIBRARIES.out.filtered_bam
         .join(ACAT_MERGE_LIBRARIES.out.filtered_bai, by: [0])
         .map { meta, bam, bai -> [meta, bam, bai] }
+
+    // 🔴 Fix: fan-out — split channel for two downstream consumers
+    ch_filtered_bam_bai
+        .into { ch_bam_for_qc; ch_bam_for_merge_samples }
+
     ACAT_COMPLEXITYQC(
-        ch_filtered_bam_bai,
+        ch_bam_for_qc,
         params.gene_bed,
         params.gtf,
         params.blacklist,
         params.input
     )
+    ch_versions = ch_versions.mix(ACAT_COMPLEXITYQC.out.versions)
 
-    // Step 5: Merge Across Replicates — reuses ch_filtered_bam_bai (Dimension 7: fan-out)
     ACAT_MERGE_SAMPLES(
-        ch_filtered_bam_bai,
+        ch_bam_for_merge_samples,
         params.input
     )
+    ch_versions = ch_versions.mix(ACAT_MERGE_SAMPLES.out.versions)
 
+    //
     // Step 6: Differential Analysis on Merged Replicates
-    // Fix: join bam+bai + add empty comparison_csv for optional take param
+    //
     ch_dedup_bam_bai = ACAT_MERGE_SAMPLES.out.dedup_bam
         .join(ACAT_MERGE_SAMPLES.out.dedup_bai, by: [0])
         .map { meta, bam, bai -> [meta, bam, bai] }
@@ -101,23 +124,27 @@ workflow ACATSEQ {
         params.gtf,
         params.blacklist,
         params.input,
-        Channel.empty()     // comparison_csv → optional, empty if not provided
+        Channel.empty()
     )
+    ch_versions = ch_versions.mix(ACAT_DIFFERENTIAL.out.versions)
 
+    //
     // Step 7: IGV Session + MultiQC Report
-    // Dimension 7: Fan-in from Modules 1-6 into Visualization
+    // 🔴 Fix: use fan-out copy (ch_bam_for_viz), not the original (already consumed)
+    //
     ACAT_VISUALIZATION(
-        ch_markdup_bam_bai,                           // ch_bam_files
-        ACAT_COMPLEXITYQC.out.bigwig,                 // ch_bigwig_files
-        ACAT_COMPLEXITYQC.out.peaks,                  // ch_peak_files
-        params.fasta,                                 // ch_genome_fasta
-        ACAT_QC_PROCESS.out.fastqc_raw_zip,           // ch_fastqc_reports — renamed after Module1 fix
-        ACAT_QC_PROCESS.out.trim_log,                 // ch_trim_reports — emit renamed: trim_report→trim_log
-        ACAT_HOST_REMOVAL.out.markdup_metrics,        // ch_alignment_metrics
-        ACAT_COMPLEXITYQC.out.complexity_metrics,     // ch_complexity_metrics
-        ACAT_COMPLEXITYQC.out.preseq_curve,           // ch_preseq_data
-        ACAT_HOST_REMOVAL.out.flagstat                // ch_flagstat_reports
+        ch_bam_for_viz,
+        ACAT_COMPLEXITYQC.out.bigwig,
+        ACAT_COMPLEXITYQC.out.peaks,
+        params.fasta,
+        ACAT_QC_PROCESS.out.fastqc_raw_zip,
+        ACAT_QC_PROCESS.out.trim_log,
+        ACAT_HOST_REMOVAL.out.markdup_metrics,
+        ACAT_COMPLEXITYQC.out.complexity_metrics,
+        ACAT_COMPLEXITYQC.out.preseq_curve,
+        ACAT_HOST_REMOVAL.out.flagstat
     )
+    ch_versions = ch_versions.mix(ACAT_VISUALIZATION.out.versions)
 }
 
 /*
