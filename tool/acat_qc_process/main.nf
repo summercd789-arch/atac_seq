@@ -2,13 +2,15 @@
 // ACAT_QC_PROCESS: Raw Read QC and Adapter Trimming
 // Stages 1-2 in the ATAC-seq pipeline
 //
-// Composes nf-core modules: FASTQC + TRIMGALORE
+// Reference files: resolved dynamically via --genome <key> from nextflow.config
+//
+// Composes nf-core modules: FASTQC (raw + trimmed) + TRIMGALORE
 //
 
 // Dimension 5: as aliases — FASTQC called twice (raw + trimmed)
-include { FASTQC     as FASTQC_RAW     } from '../../../modules/nf-core/fastqc/main'
-include { FASTQC     as FASTQC_TRIMMED } from '../../../modules/nf-core/fastqc/main'
-include { TRIMGALORE                   } from '../../../modules/nf-core/trimgalore/main'
+include { FASTQC     as FASTQC_RAW     } from '../../modules/nf-core/fastqc/main'
+include { FASTQC     as FASTQC_TRIMMED } from '../../modules/nf-core/fastqc/main'
+include { TRIMGALORE                   } from '../../modules/nf-core/trimgalore/main'
 
 workflow ACAT_QC_PROCESS {
     take:

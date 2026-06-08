@@ -2,15 +2,17 @@
 // ACAT_MERGE_LIBRARIES: Merge Libraries and Multi-step Filtering
 // Stages 5-7k in the ATAC-seq pipeline
 //
+// Reference files: params.fasta resolved via --genome <key> from nextflow.config
+//
 // Composes: PICARD_MERGESAMFILES, PICARD_MARKDUPLICATES, BAM_FILTER_BAMTOOLS
 //
 
 // Dimension 5: as aliases — all repeated processes have unique names
-include { PICARD_MERGESAMFILES as MERGE_LIB   } from '../../../modules/nf-core/picard/mergesamfiles/main'
-include { PICARD_MARKDUPLICATES as MARKDUP_LIB } from '../../../modules/nf-core/picard/markduplicates/main'
-include { SAMTOOLS_INDEX        as INDEX_LIB   } from '../../../modules/nf-core/samtools/index/main'
-include { SAMTOOLS_SORT         as SORT_LIB    } from '../../../modules/nf-core/samtools/sort/main'
-include { BAM_FILTER_BAMTOOLS   as FILTER_LIB  } from '../bam_filter_bamtools'
+include { PICARD_MERGESAMFILES as MERGE_LIB   } from '../../modules/nf-core/picard/mergesamfiles/main'
+include { PICARD_MARKDUPLICATES as MARKDUP_LIB } from '../../modules/nf-core/picard/markduplicates/main'
+include { SAMTOOLS_INDEX        as INDEX_LIB   } from '../../modules/nf-core/samtools/index/main'
+include { SAMTOOLS_SORT         as SORT_LIB    } from '../../modules/nf-core/samtools/sort/main'
+include { BAM_FILTER_BAMTOOLS   as FILTER_LIB  } from '../../subworkflows/local/bam_filter_bamtools'
 
 workflow ACAT_MERGE_LIBRARIES {
     take:
@@ -84,8 +86,8 @@ workflow ACAT_MERGE_LIBRARIES {
 
         // Index re-marked BAM
         INDEX_LIB(ch_remerged_bam)
-        ch_remerged_bai = SAMTOOLS_INDEX.out.bai
-        ch_versions = ch_versions.mix(SAMTOOLS_INDEX.out.versions)
+        ch_remerged_bai = INDEX_LIB.out.bai
+        ch_versions = ch_versions.mix(INDEX_LIB.out.versions)
     }
 
     //

@@ -3,12 +3,14 @@
 //                    for Merged Replicates
 // Stages 22-26 in the ATAC-seq pipeline
 //
+// Reference files: params.fasta, params.gtf resolved via --genome <key> from nextflow.config
+//
 // Composes: BAM_PEAKS_CALL_QC_ANNOTATE_MACS2_HOMER,
 //           BED_CONSENSUS_QUANTIFY_QC_BEDTOOLS_FEATURECOUNTS_DESEQ2
 //
 
-include { BAM_PEAKS_CALL_QC_ANNOTATE_MACS2_HOMER as CALL_ANNOTATE_PEAKS_MERGED } from '../bam_peaks_call_qc_annotate_macs2_homer'
-include { BED_CONSENSUS_QUANTIFY_QC_BEDTOOLS_FEATURECOUNTS_DESEQ2 as CONSENSUS_QUANTIFY_QC_MERGED } from '../bed_consensus_quantify_qc_bedtools_featurecounts_deseq2'
+include { BAM_PEAKS_CALL_QC_ANNOTATE_MACS2_HOMER as CALL_ANNOTATE_PEAKS_MERGED } from '../../subworkflows/local/bam_peaks_call_qc_annotate_macs2_homer'
+include { BED_CONSENSUS_QUANTIFY_QC_BEDTOOLS_FEATURECOUNTS_DESEQ2 as CONSENSUS_QUANTIFY_QC_MERGED } from '../../subworkflows/local/bed_consensus_quantify_qc_bedtools_featurecounts_deseq2'
 
 workflow ACAT_DIFFERENTIAL {
     take:
@@ -22,8 +24,9 @@ workflow ACAT_DIFFERENTIAL {
     main:
     ch_versions = Channel.empty()
 
-    ch_fasta_ch   = Channel.value(file(params.fasta))
-    ch_gtf_ch     = file(params.gtf) ? Channel.value(file(params.gtf)) : Channel.empty()
+    // Fix: null-guard file() calls to prevent NPE at runtime
+    ch_fasta_ch   = params.fasta ? Channel.value(file(params.fasta)) : Channel.empty()
+    ch_gtf_ch     = params.gtf   ? Channel.value(file(params.gtf))   : Channel.empty()
     ch_macs_gsize = params.macs_gsize ?: 'hs'
 
     //

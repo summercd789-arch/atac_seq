@@ -3,31 +3,33 @@
 //                    Consensus Peaks, Differential Accessibility, ATAC QC Report
 // Stages 8-17 in the ATAC-seq pipeline
 //
+// Reference files: params.fasta, params.gtf resolved via --genome <key> from nextflow.config
+//
 // Composes multiple nf-core subworkflows and modules
 //
 
 // QC modules
-include { PICARD_COLLECTMULTIPLEMETRICS as PICARD_COLLECTMULTIPLEMETRICS_LIB } from '../../../modules/nf-core/picard/collectmultiplemetrics/main'
-include { PRESEQ_LCEXTRAP               as PRESEQ_LCEXTRAP_LIB               } from '../../../modules/nf-core/preseq/lcextrap/main'
+include { PICARD_COLLECTMULTIPLEMETRICS as PICARD_COLLECTMULTIPLEMETRICS_LIB } from '../../modules/nf-core/picard/collectmultiplemetrics/main'
+include { PRESEQ_LCEXTRAP               as PRESEQ_LCEXTRAP_LIB               } from '../../modules/nf-core/preseq/lcextrap/main'
 
 // bigWig generation
-include { BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC as BAM_TO_BIGWIG } from '../bam_bedgraph_bigwig_bedtools_ucsc'
+include { BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC as BAM_TO_BIGWIG } from '../../subworkflows/local/bam_bedgraph_bigwig_bedtools_ucsc'
 
 // deepTools plots
-include { BIGWIG_PLOT_DEEPTOOLS as DEEPTOOLS_PLOTS } from '../bigwig_plot_deeptools'
+include { BIGWIG_PLOT_DEEPTOOLS as DEEPTOOLS_PLOTS } from '../../subworkflows/local/bigwig_plot_deeptools'
 
 // Peak calling + annotation
-include { BAM_PEAKS_CALL_QC_ANNOTATE_MACS2_HOMER as CALL_ANNOTATE_PEAKS } from '../bam_peaks_call_qc_annotate_macs2_homer'
+include { BAM_PEAKS_CALL_QC_ANNOTATE_MACS2_HOMER as CALL_ANNOTATE_PEAKS } from '../../subworkflows/local/bam_peaks_call_qc_annotate_macs2_homer'
 
 // Consensus + quantification + DESeq2 QC
-include { BED_CONSENSUS_QUANTIFY_QC_BEDTOOLS_FEATURECOUNTS_DESEQ2 as CONSENSUS_QUANTIFY_QC } from '../bed_consensus_quantify_qc_bedtools_featurecounts_deseq2'
+include { BED_CONSENSUS_QUANTIFY_QC_BEDTOOLS_FEATURECOUNTS_DESEQ2 as CONSENSUS_QUANTIFY_QC } from '../../subworkflows/local/bed_consensus_quantify_qc_bedtools_featurecounts_deseq2'
 
 // ATAC-specific QC
-include { ATAQV_ATAQV as ATAQV_ATAQV_LIB } from '../../../modules/nf-core/ataqv/ataqv/main'
-include { ATAQV_MKARV as ATAQV_MKARV_LIB } from '../../../modules/nf-core/ataqv/mkarv/main'
+include { ATAQV_ATAQV as ATAQV_ATAQV_LIB } from '../../modules/nf-core/ataqv/ataqv/main'
+include { ATAQV_MKARV as ATAQV_MKARV_LIB } from '../../modules/nf-core/ataqv/mkarv/main'
 
 // deepTools fingerprint plot
-include { DEEPTOOLS_PLOTFINGERPRINT as DEEPTOOLS_PLOTFINGERPRINT_LIB } from '../../../modules/nf-core/deeptools/plotfingerprint/main'
+include { DEEPTOOLS_PLOTFINGERPRINT as DEEPTOOLS_PLOTFINGERPRINT_LIB } from '../../modules/nf-core/deeptools/plotfingerprint/main'
 
 workflow ACAT_COMPLEXITYQC {
     take:
@@ -51,7 +53,8 @@ workflow ACAT_COMPLEXITYQC {
     ch_preseq_curve       = Channel.empty()
 
     // Picard CollectAlignmentSummaryMetrics
-    if (!params.skip_picard_metrics) {
+    // Fix: null-guard params.fasta before file() to prevent NPE
+    if (!params.skip_picard_metrics && params.fasta) {
         PICARD_COLLECTMULTIPLEMETRICS_LIB(
             ch_filtered_bam.map { meta, bam, bai -> [ meta, bam, [] ] },
             Channel.value([ [:], file(params.fasta) ]),
@@ -70,16 +73,12 @@ workflow ACAT_COMPLEXITYQC {
 
     //
     // Step 9: Create normalized bigWig (scaled to 1M reads)
-    //
-    // Join BAM with flagstat for scaling factor calculation
-    ch_bam_flagstat = ch_filtered_bam
-        .map { meta, bam, bai -> [ meta, bam ] }
-
+    // Fix: reuse ch_bam_only instead of re-mapping from ch_filtered_bam
     ch_bigwig     = Channel.empty()
     ch_bedgraph   = Channel.empty()
     if (!params.skip_plot_profile) {
         BAM_TO_BIGWIG(
-            ch_bam_flagstat,
+            ch_bam_only,
             Channel.empty()  // chrom_sizes will be auto-detected
         )
         ch_bigwig   = BAM_TO_BIGWIG.out.bigwig
@@ -95,8 +94,8 @@ workflow ACAT_COMPLEXITYQC {
     if (!params.skip_plot_profile) {
         DEEPTOOLS_PLOTS(
             ch_bigwig.map { meta, bw -> [ meta, bw ] },
-            file(params.gene_bed) ? Channel.value(file(params.gene_bed)) : Channel.empty(),
-            file(params.tss_bed)  ? Channel.value(file(params.tss_bed))  : Channel.empty()
+            params.gene_bed ? Channel.value(file(params.gene_bed)) : Channel.empty(),
+            params.tss_bed  ? Channel.value(file(params.tss_bed))  : Channel.empty()
         )
         ch_plotprofile_table = DEEPTOOLS_PLOTS.out.plotprofile_table
         ch_plotprofile_pdf   = DEEPTOOLS_PLOTS.out.plotprofile_pdf
@@ -118,9 +117,9 @@ workflow ACAT_COMPLEXITYQC {
     //
     // Steps 12-13: Peak Calling (MACS2) + Annotation (HOMER)
     //
-    // Prepare channels
-    ch_fasta_ch = Channel.value(file(params.fasta))
-    ch_gtf_ch   = file(params.gtf) ? Channel.value(file(params.gtf)) : Channel.empty()
+    // Prepare channels — Fix: null-guard file() calls
+    ch_fasta_ch = params.fasta ? Channel.value(file(params.fasta)) : Channel.empty()
+    ch_gtf_ch   = params.gtf   ? Channel.value(file(params.gtf))   : Channel.empty()
     ch_macs_gsize = params.macs_gsize ?: 'hs'
 
     // MultiQC header files for peak QC
@@ -196,10 +195,12 @@ workflow ACAT_COMPLEXITYQC {
             .join(CALL_ANNOTATE_PEAKS.out.peaks, by: [0])
             .map { meta, bam, peaks -> [ meta, bam, peaks ] }
 
-        ch_autosomes = file(params.mito_name)
+        // Fix: params.mito_name is a String, not a file path
+        // Use truthiness check on the string value, not file() which always returns a Path
+        ch_autosomes = params.mito_name
             ? Channel.value(file("${projectDir}/assets/autosomes.txt"))
             : Channel.empty()
-        ch_tss_bed = file(params.tss_bed) ? Channel.value(file(params.tss_bed)) : Channel.empty()
+        ch_tss_bed = params.tss_bed ? Channel.value(file(params.tss_bed)) : Channel.empty()
 
         ATAQV_ATAQV_LIB(
             ch_bam_peaks,

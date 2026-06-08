@@ -2,12 +2,14 @@
 // ACAT_VISUALIZATION: IGV Session + MultiQC Report
 // Stages 27-28 in the ATAC-seq pipeline
 //
+// Reference files: params.fasta resolved via --genome <key> from nextflow.config
+//
 // Composes: IGV, MULTIQC, CUSTOM_DUMPSOFTWAREVERSIONS
 //
 
-include { IGV                         } from '../../../modules/local/igv'
-include { MULTIQC                     } from '../../../modules/local/multiqc'
-include { CUSTOM_DUMPSOFTWAREVERSIONS } from '../../../modules/nf-core/custom/dumpsoftwareversions/main'
+include { IGV                         } from '../../modules/local/igv'
+include { MULTIQC                     } from '../../modules/local/multiqc'
+include { CUSTOM_DUMPSOFTWAREVERSIONS } from '../../modules/nf-core/custom/dumpsoftwareversions/main'
 
 workflow ACAT_VISUALIZATION {
     take:

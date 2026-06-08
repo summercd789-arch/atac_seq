@@ -2,17 +2,19 @@
 // ACAT_MERGE_SAMPLES: Merge Replicates, Re-mark Duplicates, Remove Dups, bigWig
 // Stages 18-21 in the ATAC-seq pipeline
 //
+// Reference files: params.fasta resolved via --genome <key> from nextflow.config
+//
 // Composes: PICARD_MERGESAMFILES, PICARD_MARKDUPLICATES,
 //           SAMTOOLS_SORT, SAMTOOLS_INDEX, BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC
 //
 
 // Dimension 5: as aliases for repeated processes (also used in Modules 2 & 3)
-include { PICARD_MERGESAMFILES as MERGE_SAM    } from '../../../modules/nf-core/picard/mergesamfiles/main'
-include { PICARD_MARKDUPLICATES as MARKDUP_SAM  } from '../../../modules/nf-core/picard/markduplicates/main'
-include { SAMTOOLS_INDEX        as INDEX_SAM    } from '../../../modules/nf-core/samtools/index/main'
-include { SAMTOOLS_SORT         as SORT_SAM     } from '../../../modules/nf-core/samtools/sort/main'
-include { BAM_SORT_STATS_SAMTOOLS as SORTSTATS_SAM } from '../../../subworkflows/nf-core/bam_sort_stats_samtools/main'
-include { BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC as BAM2BW_SAM } from '../bam_bedgraph_bigwig_bedtools_ucsc'
+include { PICARD_MERGESAMFILES as MERGE_SAM    } from '../../modules/nf-core/picard/mergesamfiles/main'
+include { PICARD_MARKDUPLICATES as MARKDUP_SAM  } from '../../modules/nf-core/picard/markduplicates/main'
+include { SAMTOOLS_INDEX        as INDEX_SAM    } from '../../modules/nf-core/samtools/index/main'
+include { SAMTOOLS_SORT         as SORT_SAM     } from '../../modules/nf-core/samtools/sort/main'
+include { BAM_SORT_STATS_SAMTOOLS as SORTSTATS_SAM } from '../../subworkflows/nf-core/bam_sort_stats_samtools/main'
+include { BAM_BEDGRAPH_BIGWIG_BEDTOOLS_UCSC as BAM2BW_SAM } from '../../subworkflows/local/bam_bedgraph_bigwig_bedtools_ucsc'
 
 workflow ACAT_MERGE_SAMPLES {
     take:
@@ -62,8 +64,8 @@ workflow ACAT_MERGE_SAMPLES {
 
     if (!ch_to_merge.ifEmpty(false)) {
         MERGE_SAM(ch_to_merge)
-        ch_merged_rep = PICARD_MERGESAMFILES.out.bam
-        ch_versions = ch_versions.mix(PICARD_MERGESAMFILES.out.versions.first())
+        ch_merged_rep = MERGE_SAM.out.bam
+        ch_versions = ch_versions.mix(MERGE_SAM.out.versions.first())
     }
 
     ch_all_replicates = ch_single_rep.mix(ch_merged_rep)
@@ -79,7 +81,7 @@ workflow ACAT_MERGE_SAMPLES {
     ch_versions = ch_versions.mix(MARKDUP_SAM.out.versions)
 
     INDEX_SAM(MARKDUP_SAM.out.bam)
-    ch_versions = ch_versions.mix(SAMTOOLS_INDEX.out.versions)
+    ch_versions = ch_versions.mix(INDEX_SAM.out.versions)
 
     //
     // Step 20: Remove duplicate reads (SAMtools view -F 1024)
@@ -91,11 +93,11 @@ workflow ACAT_MERGE_SAMPLES {
 
     // Name sort before dedup (for proper pair handling)
     SORT_SAM(MARKDUP_SAM.out.bam)
-    ch_versions = ch_versions.mix(SAMTOOLS_SORT.out.versions.first())
+    ch_versions = ch_versions.mix(SORT_SAM.out.versions.first())
 
     // Sort back to coordinate order, index and get stats
     SORTSTATS_SAM(
-        SAMTOOLS_SORT.out.bam,
+        SORT_SAM.out.bam,
         Channel.value([ [:], file(params.fasta) ])
     )
     ch_dedup_bam      = SORTSTATS_SAM.out.bam

@@ -2,18 +2,21 @@
 // ACAT_HOST_REMOVAL: Alignment and Duplicate Marking
 // Stages 3-4 in the ATAC-seq pipeline
 //
+// Reference files: params.fasta resolved via --genome <key> from nextflow.config
+// Indices: built internally by aligner processes (no pre-built index paths)
+//
 // Composes nf-core subworkflows for alignment (BWA/Bowtie2/Chromap/STAR)
 // and Picard MarkDuplicates
 //
 
 // Dimension 5: as aliases for alignment subworkflows
-include { FASTQ_ALIGN_BOWTIE2  as ALIGN_BOWTIE2  } from '../../../subworkflows/nf-core/fastq_align_bowtie2/main'
-include { FASTQ_ALIGN_BWA      as ALIGN_BWA      } from '../../../subworkflows/nf-core/fastq_align_bwa/main'
-include { FASTQ_ALIGN_CHROMAP  as ALIGN_CHROMAP  } from '../../../subworkflows/nf-core/fastq_align_chromap/main'
-include { ALIGN_STAR                            } from '../align_star'
+include { FASTQ_ALIGN_BOWTIE2  as ALIGN_BOWTIE2  } from '../../subworkflows/nf-core/fastq_align_bowtie2/main'
+include { FASTQ_ALIGN_BWA      as ALIGN_BWA      } from '../../subworkflows/nf-core/fastq_align_bwa/main'
+include { FASTQ_ALIGN_CHROMAP  as ALIGN_CHROMAP  } from '../../subworkflows/nf-core/fastq_align_chromap/main'
+include { ALIGN_STAR                            } from '../../subworkflows/local/align_star'
 
 // Mark duplicates (nf-core) — Dimension 5: unique alias for multi-module usage
-include { BAM_MARKDUPLICATES_PICARD as MARKDUP_HOST } from '../../../subworkflows/nf-core/bam_markduplicates_picard/main'
+include { BAM_MARKDUPLICATES_PICARD as MARKDUP_HOST } from '../../subworkflows/nf-core/bam_markduplicates_picard/main'
 
 workflow ACAT_HOST_REMOVAL {
     take:
