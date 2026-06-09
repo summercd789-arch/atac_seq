@@ -1,0 +1,3 @@
+sample	Intergenic	TTS	exon	promoter-TSS
+GM12878_OMNI	16	53	6	1336
+GM12878_STD	16	55	23	1059

@@ -1,0 +1,68 @@
+GM12878_OMNI:
+  duplicates_failed: 0
+  duplicates_passed: 0
+  flagstat_total: 237776
+  mapped_failed: 0
+  mapped_failed_pct: .nan
+  mapped_passed: 237776
+  mapped_passed_pct: 100.0
+  paired in sequencing_failed: 0
+  paired in sequencing_passed: 237776
+  properly paired_failed: 0
+  properly paired_failed_pct: .nan
+  properly paired_passed: 237534
+  properly paired_passed_pct: 99.9
+  read1_failed: 0
+  read1_passed: 118888
+  read2_failed: 0
+  read2_passed: 118888
+  secondary_failed: 0
+  secondary_passed: 0
+  singletons_failed: 0
+  singletons_failed_pct: .nan
+  singletons_passed: 0
+  singletons_passed_pct: 0.0
+  supplementary_failed: 0
+  supplementary_passed: 0
+  total_failed: 0
+  total_passed: 237776
+  with itself and mate mapped_failed: 0
+  with itself and mate mapped_passed: 237776
+  with mate mapped to a different chr (mapQ >= 5)_failed: 0
+  with mate mapped to a different chr (mapQ >= 5)_passed: 0
+  with mate mapped to a different chr_failed: 0
+  with mate mapped to a different chr_passed: 0
+GM12878_STD:
+  duplicates_failed: 0
+  duplicates_passed: 0
+  flagstat_total: 178646
+  mapped_failed: 0
+  mapped_failed_pct: .nan
+  mapped_passed: 178646
+  mapped_passed_pct: 100.0
+  paired in sequencing_failed: 0
+  paired in sequencing_passed: 178646
+  properly paired_failed: 0
+  properly paired_failed_pct: .nan
+  properly paired_passed: 178426
+  properly paired_passed_pct: 99.88
+  read1_failed: 0
+  read1_passed: 89323
+  read2_failed: 0
+  read2_passed: 89323
+  secondary_failed: 0
+  secondary_passed: 0
+  singletons_failed: 0
+  singletons_failed_pct: .nan
+  singletons_passed: 0
+  singletons_passed_pct: 0.0
+  supplementary_failed: 0
+  supplementary_passed: 0
+  total_failed: 0
+  total_passed: 178646
+  with itself and mate mapped_failed: 0
+  with itself and mate mapped_passed: 178646
+  with mate mapped to a different chr (mapQ >= 5)_failed: 0
+  with mate mapped to a different chr (mapQ >= 5)_passed: 0
+  with mate mapped to a different chr_failed: 0
+  with mate mapped to a different chr_passed: 0

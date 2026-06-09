@@ -1,0 +1,17 @@
+#id: 'mrep_deseq2_clustering_1'
+#section_name: 'MERGED REP: consensus_peaks DESeq2 sample similarity'
+#description: "Matrix is generated from clustering with Euclidean distances between
+#	       <a href='https://bioconductor.org/packages/release/bioc/html/DESeq2.html' target='_blank'>DESeq2</a>
+#              rlog values for each sample
+#              in the <a href='https://github.com/nf-core/atacseq/blob/master/bin/deseq2_qc.r'><code>deseq2_qc.r</code></a> script."
+#plot_type: 'heatmap'
+#anchor: 'mrep_deseq2_clustering_1'
+#pconfig:
+#    title: 'DESeq2: Heatmap of the sample-to-sample distances'
+#    xlab: True
+#    reverseColors: True
+sample	GM12878_STD_REP2_T1	GM12878_OMNI_REP1_T1	GM12878_STD_REP1_T1	GM12878_OMNI_REP2_T1
+GM12878_STD_REP2_T1	0	16.9538949708466	11.7128491946954	16.1495102417398
+GM12878_OMNI_REP1_T1	16.9538949708466	0	14.3605413288937	10.3959871331254
+GM12878_STD_REP1_T1	11.7128491946954	14.3605413288937	0	13.7865145356691
+GM12878_OMNI_REP2_T1	16.1495102417398	10.3959871331254	13.7865145356691	0

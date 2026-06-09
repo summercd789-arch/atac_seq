@@ -1,0 +1,2 @@
+sample	Unassigned
+GM12878_STD_REP1_T1	1026

@@ -1,0 +1,14 @@
+bwa/merged_library/macs2/broad_peak/consensus/consensus_peaks.mLb.clN.bed	0,0,0
+bwa/merged_library/bigwig/GM12878_STD_REP1.mLb.clN.bigWig	0,0,178
+bwa/merged_library/bigwig/GM12878_OMNI_REP2.mLb.clN.bigWig	0,0,178
+bwa/merged_library/bigwig/GM12878_OMNI_REP1.mLb.clN.bigWig	0,0,178
+bwa/merged_library/bigwig/GM12878_STD_REP2.mLb.clN.bigWig	0,0,178
+bwa/merged_library/macs2/broad_peak/GM12878_STD_REP2.mLb.clN_peaks.broadPeak	0,0,178
+bwa/merged_library/macs2/broad_peak/GM12878_OMNI_REP2.mLb.clN_peaks.broadPeak	0,0,178
+bwa/merged_library/macs2/broad_peak/GM12878_STD_REP1.mLb.clN_peaks.broadPeak	0,0,178
+bwa/merged_library/macs2/broad_peak/GM12878_OMNI_REP1.mLb.clN_peaks.broadPeak	0,0,178
+bwa/merged_replicate/macs2/broad_peak/consensus/consensus_peaks.mRp.clN.bed	0,0,0
+bwa/merged_replicate/bigwig/GM12878_STD.mRp.clN.bigWig	0,0,178
+bwa/merged_replicate/bigwig/GM12878_OMNI.mRp.clN.bigWig	0,0,178
+bwa/merged_replicate/macs2/broad_peak/GM12878_STD.mRp.clN_peaks.broadPeak	0,0,178
+bwa/merged_replicate/macs2/broad_peak/GM12878_OMNI.mRp.clN_peaks.broadPeak	0,0,178

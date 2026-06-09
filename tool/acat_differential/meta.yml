@@ -1,0 +1,127 @@
+name: "acat_differential"
+
+description: |
+  Peak calling, annotation, consensus peakset construction, read counting,
+  and differential accessibility analysis on merged replicate samples.
+  Steps 22-26 in the ATAC-seq analysis pipeline.
+
+keywords:
+  - atac-seq
+  - differential-accessibility
+  - macs2
+  - homer
+  - featurecounts
+  - deseq2
+  - consensus-peaks
+
+modules:
+  - BAM_PEAKS_CALL_QC_ANNOTATE_MACS2_HOMER
+  - BED_CONSENSUS_QUANTIFY_QC_BEDTOOLS_FEATURECOUNTS_DESEQ2
+
+input:
+  - name: ch_merged_bam
+    description: |
+      Merged deduplicated BAM files from ACAT_MERGE_SAMPLES.
+      格式: [ val(meta), path(bam), path(bai) ]
+      meta必须包含: id, group
+    type: channel
+    required: true
+  - name: ch_genome_annotation
+    description: "GTF annotation for HOMER and featureCounts."
+    type: path
+    required: true
+  - name: ch_blacklist
+    description: "ENCODE blacklist BED (optional)."
+    type: path
+    required: false
+  - name: ch_samplesheet
+    description: "Sample grouping information with group and condition columns."
+    type: path
+    required: true
+  - name: ch_comparison
+    description: "Differential comparison definition CSV (contrast, treatment, control columns)."
+    type: path
+    required: true
+
+output:
+  - name: peaks
+    description: "Merged sample peaks. 格式: [ val(meta), path(*_peaks.narrowPeak) ]"
+    type: channel
+  - name: peaks_annotated
+    description: "HOMER annotated peaks. 格式: [ val(meta), path(*_annotated.txt) ]"
+    type: channel
+  - name: consensus_peaks
+    description: "Consensus peak set. 格式: [ path(consensus_peaks.bed) ]"
+    type: channel
+  - name: counts
+    description: "featureCounts matrix. 格式: [ path(consensus_counts.txt) ]"
+    type: channel
+  - name: diff_results
+    description: "Differential results per contrast. 格式: [ val(contrast), path(*_differential_results.csv) ]"
+    type: channel
+  - name: ma_plot
+    description: "MA plot. 格式: [ val(contrast), path(*_ma_plot.png) ]"
+    type: channel
+  - name: volcano_plot
+    description: "Volcano plot. 格式: [ val(contrast), path(*_volcano_plot.png) ]"
+    type: channel
+  - name: pca_plot
+    description: "PCA plot. 格式: [ path(pca_plot.png) ]"
+    type: channel
+  - name: versions
+    description: "Software versions. 格式: [ path(versions.yml) ]"
+    type: channel
+
+params:
+  - name: "gsize"
+    label_zh: "基因组大小"
+    label_en: "Genome Size"
+    type: "string"
+    required: false
+    default: "hs"
+    advanced: false
+    description: "对应物种的有效基因组大小"
+    nf_param: "params.macs_gsize"
+    cli_flag: "-g hs"
+  - name: "qvalue"
+    label_zh: "Q值阈值"
+    label_en: "Q-value Cutoff"
+    type: "number"
+    required: false
+    default: 0.05
+    advanced: false
+    description: "显著性富集的FDR筛选阈值"
+    nf_param: "params.macs_qvalue"
+    cli_flag: "-q 0.05"
+  - name: "padj"
+    label_zh: "校正P值"
+    label_en: "Adjusted P-value"
+    type: "number"
+    required: false
+    default: 0.05
+    advanced: false
+    description: "多重假设检验校正后的显著性水平阈值"
+    nf_param: "params.deseq2_padj"
+    cli_flag: "R: results(dds, alpha=0.05)"
+  - name: "lfc_threshold"
+    label_zh: "Log2FC阈值"
+    label_en: "Log2FC Cutoff"
+    type: "number"
+    required: false
+    default: 0
+    advanced: true
+    description: "Log2 Fold Change筛选阈值"
+    nf_param: "params.deseq2_lfc_threshold"
+    cli_flag: "R: results(dds, lfcThreshold=1)"
+
+script: |
+  执行步骤：
+  22. Call peaks (merged replicates): MACS2 callpeak
+  23. Annotate peaks (merged): HOMER annotatePeaks.pl
+  24. Consensus peakset (merged): BEDTools merge
+  25. Count reads (merged): featureCounts
+  26. Differential accessibility (merged): DESeq2
+
+dependencies:
+  upstream: [acat_merge_samples]
+  downstream: [acat_visualization]

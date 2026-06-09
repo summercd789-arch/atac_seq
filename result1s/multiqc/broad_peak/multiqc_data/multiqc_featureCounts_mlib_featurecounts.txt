@@ -1,0 +1,5 @@
+Sample	Total	Assigned	Unassigned_Unmapped	Unassigned_Read_Type	Unassigned_Singleton	Unassigned_MappingQuality	Unassigned_Chimera	Unassigned_FragmentLength	Unassigned_Duplicate	Unassigned_MultiMapping	Unassigned_Secondary	Unassigned_NonSplit	Unassigned_NoFeatures	Unassigned_Overlapping_Length	Unassigned_Ambiguity	percent_assigned
+GM12878_OMNI_REP1	59260	27995	0	0	0	0	0	0	0	0	0	0	30227	1038	0	47.24097198785015
+GM12878_OMNI_REP2	60122	28202	0	0	0	0	0	0	0	0	0	0	30926	994	0	46.90795382721799
+GM12878_STD_REP1	49911	25233	0	0	0	0	0	0	0	0	0	0	23873	805	0	50.55598966159764
+GM12878_STD_REP2	41209	20910	0	0	0	0	0	0	0	0	0	0	19628	671	0	50.741342910529255

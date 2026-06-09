@@ -1,0 +1,15 @@
+Status	GM12878_STD_REP2_T1.mRp.clN.sorted.bam	GM12878_OMNI_REP1_T1.mRp.clN.sorted.bam	GM12878_STD_REP1_T1.mRp.clN.sorted.bam	GM12878_OMNI_REP2_T1.mRp.clN.sorted.bam
+Assigned	58501	53217	57506	51135
+Unassigned_Unmapped	6738	5199	4343	5277
+Unassigned_Read_Type	0	0	0	0
+Unassigned_Singleton	0	0	0	0
+Unassigned_MappingQuality	0	0	0	0
+Unassigned_Chimera	0	0	0	0
+Unassigned_FragmentLength	0	0	0	0
+Unassigned_Duplicate	0	0	0	0
+Unassigned_MultiMapping	0	0	0	0
+Unassigned_Secondary	0	0	0	0
+Unassigned_NonSplit	0	0	0	0
+Unassigned_NoFeatures	27576	36320	31847	38677
+Unassigned_Overlapping_Length	1713	1752	1605	1721
+Unassigned_Ambiguity	0	0	0	0

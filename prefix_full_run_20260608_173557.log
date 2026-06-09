@@ -1,0 +1,1042 @@
+Nextflow 26.04.3 is available - Please consider updating your version to it
+
+ N E X T F L O W   ~  version 25.10.4
+
+Launching `main_module.nf` [magical_borg] DSL2 - revision: 3c72cc2c70
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 14 more processes waiting for tasks…
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 26 more processes waiting for tasks…
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 36 more processes waiting for tasks…
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 48 more processes waiting for tasks…
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 53 more processes waiting for tasks…
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 55 more processes waiting for tasks…
+WARN: There's no process matching config selector: GUNZIP_.*
+WARN: There's no process matching config selector: UNTAR_.*
+WARN: There's no process matching config selector: BWA_INDEX|BOWTIE2_BUILD|STAR_GENOMEGENERATE|CHROMAP_INDEX
+WARN: There's no process matching config selector: GFFREAD
+WARN: There's no process matching config selector: GTF2BED
+WARN: There's no process matching config selector: CUSTOM_GETCHROMSIZES
+WARN: There's no process matching config selector: TSS_EXTRACT
+WARN: There's no process matching config selector: GENOME_BLACKLIST_REGIONS
+WARN: There's no process matching config selector: GET_AUTOSOMES
+WARN: There's no process matching config selector: KHMER_UNIQUEKMERS
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_LIBRARY
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_SORT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: MERGED_LIBRARY_PICARD_COLLECTMULTIPLEMETRICS
+WARN: There's no process matching config selector: MERGED_LIBRARY_PRESEQ_LCEXTRAP
+WARN: There's no process matching config selector: MERGED_LIBRARY_DEEPTOOLS_PLOTFINGERPRINT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_ATAQV
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_MKARV
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_REPLICATE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_BOWTIE2:BOWTIE2_ALIGN
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_CHROMAP:CHROMAP_CHROMAP
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_STAR:STAR_ALIGN
+
+[-        ] ACA…UT_CHECK:SAMPLESHEET_CHECK -
+[-        ] ACA…ACAT_QC_PROCESS:FASTQC_RAW -
+[-        ] ACA…ACAT_QC_PROCESS:TRIMGALORE -
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 55 more processes waiting for tasks…
+WARN: There's no process matching config selector: GUNZIP_.*
+WARN: There's no process matching config selector: UNTAR_.*
+WARN: There's no process matching config selector: BWA_INDEX|BOWTIE2_BUILD|STAR_GENOMEGENERATE|CHROMAP_INDEX
+WARN: There's no process matching config selector: GFFREAD
+WARN: There's no process matching config selector: GTF2BED
+WARN: There's no process matching config selector: CUSTOM_GETCHROMSIZES
+WARN: There's no process matching config selector: TSS_EXTRACT
+WARN: There's no process matching config selector: GENOME_BLACKLIST_REGIONS
+WARN: There's no process matching config selector: GET_AUTOSOMES
+WARN: There's no process matching config selector: KHMER_UNIQUEKMERS
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_LIBRARY
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_SORT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: MERGED_LIBRARY_PICARD_COLLECTMULTIPLEMETRICS
+WARN: There's no process matching config selector: MERGED_LIBRARY_PRESEQ_LCEXTRAP
+WARN: There's no process matching config selector: MERGED_LIBRARY_DEEPTOOLS_PLOTFINGERPRINT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_ATAQV
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_MKARV
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_REPLICATE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_BOWTIE2:BOWTIE2_ALIGN
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_CHROMAP:CHROMAP_CHROMAP
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_STAR:STAR_ALIGN
+
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4
+[-        ] ACA…_QC_PROCESS:FASTQC_TRIMMED -
+[-        ] ACA…_REMOVAL:ALIGN_BWA:BWA_MEM -
+[-        ] ACA…ATS_SAMTOOLS:SAMTOOLS_SORT -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…HOST:PICARD_MARKDUPLICATES -
+[-        ] ACA…ARKDUP_HOST:SAMTOOLS_INDEX -
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT -
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS -
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 55 more processes waiting for tasks…
+WARN: There's no process matching config selector: GUNZIP_.*
+WARN: There's no process matching config selector: UNTAR_.*
+WARN: There's no process matching config selector: BWA_INDEX|BOWTIE2_BUILD|STAR_GENOMEGENERATE|CHROMAP_INDEX
+WARN: There's no process matching config selector: GFFREAD
+WARN: There's no process matching config selector: GTF2BED
+WARN: There's no process matching config selector: CUSTOM_GETCHROMSIZES
+WARN: There's no process matching config selector: TSS_EXTRACT
+WARN: There's no process matching config selector: GENOME_BLACKLIST_REGIONS
+WARN: There's no process matching config selector: GET_AUTOSOMES
+WARN: There's no process matching config selector: KHMER_UNIQUEKMERS
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_LIBRARY
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_SORT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: MERGED_LIBRARY_PICARD_COLLECTMULTIPLEMETRICS
+WARN: There's no process matching config selector: MERGED_LIBRARY_PRESEQ_LCEXTRAP
+WARN: There's no process matching config selector: MERGED_LIBRARY_DEEPTOOLS_PLOTFINGERPRINT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_ATAQV
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_MKARV
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_REPLICATE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_BOWTIE2:BOWTIE2_ALIGN
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_CHROMAP:CHROMAP_CHROMAP
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_STAR:STAR_ALIGN
+
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4
+[ff/04c9d8] ACA…TAT (GM12878_OMNI_REP1_T1) | 2 of 2, cached: 2
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[-        ] ACA…ERGE_LIBRARIES:MARKDUP_LIB -
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 55 more processes waiting for tasks…
+WARN: There's no process matching config selector: GUNZIP_.*
+WARN: There's no process matching config selector: UNTAR_.*
+WARN: There's no process matching config selector: BWA_INDEX|BOWTIE2_BUILD|STAR_GENOMEGENERATE|CHROMAP_INDEX
+WARN: There's no process matching config selector: GFFREAD
+WARN: There's no process matching config selector: GTF2BED
+WARN: There's no process matching config selector: CUSTOM_GETCHROMSIZES
+WARN: There's no process matching config selector: TSS_EXTRACT
+WARN: There's no process matching config selector: GENOME_BLACKLIST_REGIONS
+WARN: There's no process matching config selector: GET_AUTOSOMES
+WARN: There's no process matching config selector: KHMER_UNIQUEKMERS
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_LIBRARY
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_SORT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: MERGED_LIBRARY_PICARD_COLLECTMULTIPLEMETRICS
+WARN: There's no process matching config selector: MERGED_LIBRARY_PRESEQ_LCEXTRAP
+WARN: There's no process matching config selector: MERGED_LIBRARY_DEEPTOOLS_PLOTFINGERPRINT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_ATAQV
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_MKARV
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_REPLICATE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_BOWTIE2:BOWTIE2_ALIGN
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_CHROMAP:CHROMAP_CHROMAP
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_STAR:STAR_ALIGN
+WARN: WARNING: GM12878_STD_REP1_T1 alignment rate is < 50% (0.0%)
+WARN: WARNING: GM12878_STD_REP2_T1 alignment rate is < 50% (0.1%)
+WARN: WARNING: GM12878_OMNI_REP2_T1 alignment rate is < 50% (0.0%)
+WARN: WARNING: GM12878_OMNI_REP1_T1 alignment rate is < 50% (0.0%)
+
+executor >  slurm (4)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[ba/d975e2] ACA…_LIB (GM12878_STD_REP1_T1) | 0 of 4
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 55 more processes waiting for tasks…
+WARN: There's no process matching config selector: GUNZIP_.*
+WARN: There's no process matching config selector: UNTAR_.*
+WARN: There's no process matching config selector: BWA_INDEX|BOWTIE2_BUILD|STAR_GENOMEGENERATE|CHROMAP_INDEX
+WARN: There's no process matching config selector: GFFREAD
+WARN: There's no process matching config selector: GTF2BED
+WARN: There's no process matching config selector: CUSTOM_GETCHROMSIZES
+WARN: There's no process matching config selector: TSS_EXTRACT
+WARN: There's no process matching config selector: GENOME_BLACKLIST_REGIONS
+WARN: There's no process matching config selector: GET_AUTOSOMES
+WARN: There's no process matching config selector: KHMER_UNIQUEKMERS
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_LIBRARY
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_SORT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: MERGED_LIBRARY_PICARD_COLLECTMULTIPLEMETRICS
+WARN: There's no process matching config selector: MERGED_LIBRARY_PRESEQ_LCEXTRAP
+WARN: There's no process matching config selector: MERGED_LIBRARY_DEEPTOOLS_PLOTFINGERPRINT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_ATAQV
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_MKARV
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_REPLICATE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_BOWTIE2:BOWTIE2_ALIGN
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_CHROMAP:CHROMAP_CHROMAP
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_STAR:STAR_ALIGN
+WARN: WARNING: GM12878_STD_REP1_T1 alignment rate is < 50% (0.0%)
+WARN: WARNING: GM12878_STD_REP2_T1 alignment rate is < 50% (0.1%)
+WARN: WARNING: GM12878_OMNI_REP2_T1 alignment rate is < 50% (0.0%)
+WARN: WARNING: GM12878_OMNI_REP1_T1 alignment rate is < 50% (0.0%)
+
+executor >  slurm (4)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[ba/d975e2] ACA…_LIB (GM12878_STD_REP1_T1) | 0 of 4
+[-        ] ACA…_MERGE_LIBRARIES:INDEX_LIB -
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 55 more processes waiting for tasks…
+WARN: There's no process matching config selector: GUNZIP_.*
+WARN: There's no process matching config selector: UNTAR_.*
+WARN: There's no process matching config selector: BWA_INDEX|BOWTIE2_BUILD|STAR_GENOMEGENERATE|CHROMAP_INDEX
+WARN: There's no process matching config selector: GFFREAD
+WARN: There's no process matching config selector: GTF2BED
+WARN: There's no process matching config selector: CUSTOM_GETCHROMSIZES
+WARN: There's no process matching config selector: TSS_EXTRACT
+WARN: There's no process matching config selector: GENOME_BLACKLIST_REGIONS
+WARN: There's no process matching config selector: GET_AUTOSOMES
+WARN: There's no process matching config selector: KHMER_UNIQUEKMERS
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_LIBRARY
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_SORT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: MERGED_LIBRARY_PICARD_COLLECTMULTIPLEMETRICS
+WARN: There's no process matching config selector: MERGED_LIBRARY_PRESEQ_LCEXTRAP
+WARN: There's no process matching config selector: MERGED_LIBRARY_DEEPTOOLS_PLOTFINGERPRINT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_ATAQV
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_MKARV
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_REPLICATE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_BOWTIE2:BOWTIE2_ALIGN
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_CHROMAP:CHROMAP_CHROMAP
+WARN: There's no process matching config selector: ACATSEQ:ACAT_HOST_REMOVAL:ALIGN_STAR:STAR_ALIGN
+WARN: WARNING: GM12878_STD_REP1_T1 alignment rate is < 50% (0.0%)
+WARN: WARNING: GM12878_STD_REP2_T1 alignment rate is < 50% (0.1%)
+WARN: WARNING: GM12878_OMNI_REP2_T1 alignment rate is < 50% (0.0%)
+WARN: WARNING: GM12878_OMNI_REP1_T1 alignment rate is < 50% (0.0%)
+
+executor >  slurm (8)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 0 of 4
+[-        ] ACA…FILTER_LIB:BAMTOOLS_FILTER -
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 55 more processes waiting for tasks…
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+executor >  slurm (9)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 0 of 1
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+Plus 55 more processes waiting for tasks…
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+executor >  slurm (10)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+[a3/411a83] ACA…SORT (GM12878_STD_REP2_T1) | 0 of 1
+Plus 54 more processes waiting for tasks…
+
+executor >  slurm (11)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+[a3/411a83] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[11/705674] ACA…HANS (GM12878_STD_REP2_T1) | 0 of 1
+Plus 53 more processes waiting for tasks…
+
+executor >  slurm (11)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+[a3/411a83] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[11/705674] ACA…HANS (GM12878_STD_REP2_T1) | 0 of 1 ✔
+Plus 53 more processes waiting for tasks…
+
+executor >  slurm (12)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+[a3/411a83] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[11/705674] ACA…HANS (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[34/5f23f4] ACA…SORT (GM12878_STD_REP2_T1) | 0 of 1
+Plus 52 more processes waiting for tasks…
+
+executor >  slurm (12)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+[a3/411a83] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[11/705674] ACA…HANS (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[34/5f23f4] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+Plus 52 more processes waiting for tasks…
+
+executor >  slurm (13)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+[a3/411a83] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[11/705674] ACA…HANS (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[34/5f23f4] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[2b/80c17b] ACA…NDEX (GM12878_STD_REP2_T1) | 0 of 1
+Plus 51 more processes waiting for tasks…
+
+executor >  slurm (13)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+[a3/411a83] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[11/705674] ACA…HANS (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[34/5f23f4] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[2b/80c17b] ACA…NDEX (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…SAMTOOLS:SAMTOOLS_FLAGSTAT | 0 of 1
+[-        ] ACA…XITYQC:PRESEQ_LCEXTRAP_LIB | 0 of 1
+[-        ] ACA…OTATE_PEAKS:MACS2_CALLPEAK | 0 of 1
+Plus 48 more processes waiting for tasks…
+WARN: Input tuple does not match tuple declaration in process `ACATSEQ:ACAT_COMPLEXITYQC:BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV` -- offending value: [[id:GM12878_STD_REP2_T1, single_end:false, control:, read_group:'@RG\tID:GM12878_STD_REP2_T1\tSM:GM12878_STD_REP2\tPL:ILLUMINA\tLB:GM12878_STD_REP2_T1\tPU:1'], /data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/work/34/5f23f4230dae8df2a17f6c6202756b/GM12878_STD_REP2_T1.mLb.clN.sorted.bam]
+ERROR ~ Execution aborted due to an unexpected error
+
+ -- Check '.nextflow.log' file for details
+
+executor >  slurm (14)
+[ab/b3a8f9] ACA…ET_CHECK (samplesheet.csv) | 1 of 1, cached: 1 ✔
+[2e/c79805] ACA…_RAW (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[74/08b57c] ACA…LORE (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f0/815833] ACA…MED (GM12878_OMNI_REP1_T1) | 4 of 4, cached: 4 ✔
+[e1/e6b43b] ACA…MEM (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[7a/49c521] ACA…ORT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[ca/f2c8d2] ACA…DEX (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[91/4d0242] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[7e/79f681] ACA…TAT (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[4b/5990a6] ACA…ATS (GM12878_OMNI_REP2_T1) | 4 of 4, cached: 4 ✔
+[24/9dca5e] ACA…ATES (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[d4/547784] ACA…NDEX (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[f5/793532] ACA…TATS (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[87/82752d] ACA…STAT (GM12878_STD_REP1_T1) | 4 of 4, cached: 4 ✔
+[a8/572835] ACA…TATS (GM12878_STD_REP2_T1) | 4 of 4, cached: 4 ✔
+[-        ] ACA…_MERGE_LIBRARIES:MERGE_LIB -
+[4f/018a84] ACA…_LIB (GM12878_STD_REP2_T1) | 4 of 4 ✔
+[77/082a02] ACA…_LIB (GM12878_STD_REP1_T1) | 4 of 4 ✔
+[16/604c2f] ACA…LTER (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…:FILTER_LIB:SAMTOOLS_INDEX -
+[a3/411a83] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[11/705674] ACA…HANS (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[34/5f23f4] ACA…SORT (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[2b/80c17b] ACA…NDEX (GM12878_STD_REP2_T1) | 1 of 1 ✔
+[-        ] ACA…TS_SAMTOOLS:SAMTOOLS_STATS | 0 of 1
+[92/197246] ACA…STAT (GM12878_STD_REP2_T1) | 0 of 1
+[-        ] ACA…SAMTOOLS:SAMTOOLS_IDXSTATS | 0 of 1
+[-        ] ACA…XITYQC:PRESEQ_LCEXTRAP_LIB | 0 of 1
+[-        ] ACA…PTOOLS_PLOTFINGERPRINT_LIB | 0 of 1
+[-        ] ACA…OTATE_PEAKS:MACS2_CALLPEAK | 0 of 1
+Plus 45 more processes waiting for tasks…
+WARN: Input tuple does not match tuple declaration in process `ACATSEQ:ACAT_COMPLEXITYQC:BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV` -- offending value: [[id:GM12878_STD_REP2_T1, single_end:false, control:, read_group:'@RG\tID:GM12878_STD_REP2_T1\tSM:GM12878_STD_REP2\tPL:ILLUMINA\tLB:GM12878_STD_REP2_T1\tPU:1'], /data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/work/34/5f23f4230dae8df2a17f6c6202756b/GM12878_STD_REP2_T1.mLb.clN.sorted.bam]
+WARN: Killing running tasks (1)
+ERROR ~ Execution aborted due to an unexpected error
+
+ -- Check '.nextflow.log' file for details
+WARN: Failed to render execution report -- see the log file for details
+WARN: Failed to render execution timeline -- see the log file for details
+

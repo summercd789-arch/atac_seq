@@ -1,0 +1,16 @@
+#id: 'mrep_deseq2_pca_1'
+#section_name: 'MERGED REP: consensus_peaks DESeq2 PCA plot'
+#description: "PCA plot of the samples in the experiment.
+#              These values are calculated using <a href='https://bioconductor.org/packages/release/bioc/html/DESeq2.html'>DESeq2</a>
+#              in the <a href='https://github.com/nf-core/atacseq/blob/master/bin/deseq2_qc.r'><code>deseq2_qc.r</code></a> script."
+#plot_type: 'scatter'
+#anchor: 'mrep_deseq2_pca_1'
+#pconfig:
+#    title: 'DESeq2: Principal component plot'
+#    xlab: PC1
+#    ylab: PC2
+"sample"	"PC1: 65% variance"	"PC2: 21% variance"
+"GM12878_STD_REP2"	-12.1547052825652	6.16956493161011
+"GM12878_STD_REP1"	-6.29804122019952	-8.50140138952819
+"GM12878_OMNI_REP2"	9.0280451481064	1.33565321901015
+"GM12878_OMNI_REP1"	9.42470135465829	0.996183238907923

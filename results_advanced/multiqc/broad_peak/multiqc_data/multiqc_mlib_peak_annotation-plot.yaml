@@ -1,0 +1,20 @@
+GM12878_OMNI_REP1:
+  Intergenic: 15.0
+  TTS: 112.0
+  exon: 46.0
+  promoter-TSS: 1332.0
+GM12878_OMNI_REP2:
+  Intergenic: 15.0
+  TTS: 100.0
+  exon: 27.0
+  promoter-TSS: 1395.0
+GM12878_STD_REP1:
+  Intergenic: 13.0
+  TTS: 97.0
+  exon: 50.0
+  promoter-TSS: 1309.0
+GM12878_STD_REP2:
+  Intergenic: 16.0
+  TTS: 91.0
+  exon: 39.0
+  promoter-TSS: 978.0

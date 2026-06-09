@@ -1,0 +1,281 @@
+/*
+========================================================================================
+    ACAT-seq: Module Config — SLURM cluster adapted
+    Fixed: igenomes_ignore, duplicate slurm loading, check_max, hardcoded paths
+========================================================================================
+*/
+
+nextflow.enable.dsl = 2
+
+// 参考基因组 map — 通过 --genome 外键参数选择（位于 params {} 之外）
+genomes = [
+    'hg19': [
+        fasta: '/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/reference/Homo_sapiens/UCSC/hg19/Sequence/WholeGenomeFasta/genome.chr.fa',
+        gtf:   '/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/reference/Homo_sapiens/UCSC/hg19/Annotation/Genes/genes.chr.gtf'
+    ],
+    'GRCh38': [
+        fasta: '/data-nfs/nextflow/database/reference/refdata-gex-GRCh38-2024-A/fasta/genome.fa',
+        gtf:   '/data-nfs/nextflow/database/reference/refdata-gex-GRCh38-2024-A/genes/genes.gtf'
+    ],
+    'mm10': [
+        fasta: '/data-nfs/nextflow/database/reference/refdata-gex-GRCm39-2024-A/fasta/genome.fa',
+        gtf:   '/data-nfs/nextflow/database/reference/refdata-gex-GRCm39-2024-A/genes/genes.gtf'
+    ]
+]
+
+params {
+    // --- genome selection ---
+    genome          = null
+    fasta           = null          // 由 genomes map 自动填充，禁止硬编码
+    gtf             = null          // 由 genomes map 自动填充，禁止硬编码
+
+    // --- index parameters (全部由流程内部构建) ---
+    bwa_index       = '/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/reference/Homo_sapiens/UCSC/hg19/Sequence/WholeGenomeFasta/genome_chr_index'
+    bowtie2_index   = null
+    chromap_index   = null
+    star_index      = null
+
+    // --- reference annotation files ---
+    gene_bed        = null
+    tss_bed         = null
+    blacklist       = null
+    mito_name       = 'chrM'
+    keep_mito       = false
+    macs_gsize      = null          // null=自动估算
+    read_length     = 50
+
+    // --- aligner selection ---
+    aligner         = 'bwa'
+    //aligner         = 'bowtie2'     // bwa, bowtie2, chromap, star
+
+    // --- input/output ---
+    input           = null
+    outdir          = './results'
+    publish_dir_mode = 'copy'
+
+    // --- sequencing mode ---
+    single_end      = true
+    seq_center      = null
+    with_control    = false
+    narrow_peak     = true
+
+    // --- saving options ---
+    save_reference     = false
+    save_unaligned     = false
+    save_trimmed       = false
+
+    // --- QC & trimming options ---
+    min_trimmed_reads       = 1000
+
+    // --- skipping options ---
+    skip_fastqc             = false
+    skip_trimming           = false
+    skip_preseq             = false
+    skip_picard_metrics     = false
+    skip_plot_profile       = false
+    skip_plot_fingerprint   = false
+    skip_peak_annotation    = false
+    skip_peak_qc            = false
+    skip_consensus_peaks    = false
+    skip_deseq2_qc          = false
+    skip_ataqv              = false
+    skip_merge_replicates   = false
+    skip_igv                = false
+    skip_multiqc            = false
+
+    // --- max resource limits (for check_max function) ---
+    max_memory              = '128.GB'
+    max_cpus                = 16
+    max_time                = '240.h'
+
+    // --- igenomes: disabled — use custom genomes map above ---
+    igenomes_ignore         = true
+
+    // --- asset paths ---
+    bamtools_filter_se_config = "${projectDir}/assets/bamtools_filter_se.json"
+    bamtools_filter_pe_config = "${projectDir}/assets/bamtools_filter_pe.json"
+    multiqc_config            = "${projectDir}/assets/multiqc_config.yml"
+    multiqc_logo              = "${projectDir}/assets/nf-core-atacseq_logo_light.png"
+
+    // --- module-specific params ---
+
+    // Module 1: ACAT_QC_PROCESS
+    qc_threads              = 4
+    fastqc_quiet            = false
+    trim_quality            = 20
+    trim_length             = 20
+    trim_paired             = true
+
+    // Module 2: ACAT_HOST_REMOVAL
+    aligner_threads         = 8
+    bwa_mark_split          = true
+    picard_validation_stringency = 'SILENT'
+    picard_remove_duplicates     = false
+
+    // Module 3: ACAT_MERGE_LIBRARIES
+    filter_max_mismatches   = 4
+    filter_max_insert_size  = 2000
+    filter_blacklist_invert = true
+    filter_require_fr       = true
+    filter_require_both_pass = true
+    filter_max_softclip     = 2
+    filter_dedup_flag       = 1024
+    filter_min_mapq         = 1
+    merge_threads           = 4
+
+    // Module 4 & 6: MACS2 + Peak + DESeq2
+    macs_qvalue             = 0.05
+    macs_shift              = -100
+    macs_extsize            = 200
+    macs_nomodel            = true
+    macs_keep_dup           = 'all'
+    macs_call_summits       = true
+    homer_genome            = 'hg38'
+    homer_ann_stats         = true
+    deseq2_padj             = 0.05
+    deseq2_lfc_threshold    = 1.0
+    deseq2_shrinkage        = 'apeglm'
+    consensus_merge_distance = 0
+    consensus_min_overlap   = 1
+    featurecounts_paired    = true
+    featurecounts_both_ends = true
+    featurecounts_format    = 'SAF'
+    deeptools_reference_point = 'TSS'
+    deeptools_average_type  = 'mean'
+    deeptools_scale_factors_method = ''
+
+    // Module 5: ACAT_MERGE_SAMPLES
+    bigwig_scale            = 1.0
+    bigwig_clip             = false
+
+    // Module 7: ACAT_VISUALIZATION
+    multiqc_title           = 'ACAT-seq Analysis Report'
+    igv_genome_build        = 'hg38'
+}
+
+// Auto-resolve fasta/gtf from genomes map when --genome is specified
+if (params.genome) {
+    def genome_config = genomes[params.genome]
+    if (genome_config) {
+        if (!params.fasta) { params.fasta = genome_config.fasta }
+        if (!params.gtf)   { params.gtf   = genome_config.gtf   }
+    } else {
+        error "Unknown genome: ${params.genome}. Available: ${genomes.keySet().join(', ')}"
+    }
+}
+
+// Startup validation: ensure fasta was resolved before workflow begins
+if (!params.fasta) {
+    error "ERROR: --fasta or --genome is required. Use --genome hg19 (or GRCh38, mm10) or provide --fasta directly."
+}
+
+// Process resource labels (SLURM — scheduler handles allocation; local = 64GB/4GPU)
+process {
+    withLabel: 'process_single' {
+        cpus   = 1
+        memory = '4 GB'
+        time   = '30m'
+    }
+    withLabel: 'process_low' {
+        cpus   = 2
+        memory = '8 GB'
+        time   = '2h'
+    }
+    withLabel: 'process_medium' {
+        cpus   = 8
+        memory = '32 GB'
+        time   = '8h'
+    }
+    withLabel: 'process_high' {
+        cpus   = 16
+        memory = '64 GB'
+        time   = '24h'
+    }
+    withLabel: 'process_long' {
+        cpus   = 4
+        memory = '64 GB'
+        time   = '48h'
+    }
+
+    // SAMPLESHEET_CHECK fix: provide FILE_OUT argument required by check_samplesheet.py
+    withName: 'SAMPLESHEET_CHECK' {
+        ext.args = 'samplesheet.valid.csv'
+    }
+}
+
+// Profiles
+profiles {
+    debug {
+        dumpHashes             = true
+        process.beforeScript   = 'echo $HOSTNAME'
+        cleanup                = false
+    }
+    docker {
+        docker.enabled         = true
+        conda.enabled          = false
+        singularity.enabled    = false
+    }
+    singularity {
+        singularity.enabled    = true
+        singularity.autoMounts = true
+        singularity.cacheDir   = '/data-nfs/nextflow/containers/'
+        conda.enabled          = false
+        docker.enabled         = false
+    }
+    slurm {
+        // slurm.config loaded ONLY here (not globally) — avoid duplicate loading and executor conflicts
+        includeConfig 'slurm.config'
+    }
+    test {
+        params {
+            input  = "${projectDir}/assets/samplesheet.csv"
+            genome = 'hg19'
+        }
+    }
+}
+
+// Container registry
+apptainer.registry   = 'quay.io'
+docker.registry      = 'quay.io'
+singularity.registry = 'quay.io'
+
+// Error handling
+process.errorStrategy = { task.attempt <= 2 ? 'retry' : 'ignore' }
+process.maxRetries     = 2
+process.maxErrors      = '-1'
+
+// Capture exit codes
+process.shell = ['/bin/bash', '-euo', 'pipefail']
+
+// Nextflow plugins
+plugins {
+    id 'nf-validation@1.1.3'
+}
+
+// Execution reports
+def trace_timestamp = new java.util.Date().format('yyyy-MM-dd_HH-mm-ss')
+timeline { enabled = true; file = "${params.outdir}/pipeline_info/execution_timeline_${trace_timestamp}.html" }
+report   { enabled = true; file = "${params.outdir}/pipeline_info/execution_report_${trace_timestamp}.html"   }
+trace    { enabled = true; file = "${params.outdir}/pipeline_info/execution_trace_${trace_timestamp}.txt"      }
+dag      { enabled = true; file = "${params.outdir}/pipeline_info/pipeline_dag_${trace_timestamp}.html"        }
+
+// Resource check function
+def check_max(obj, type) {
+    if (type == 'memory') {
+        try {
+            if (obj.compareTo(params.max_memory as nextflow.util.MemoryUnit) == 1)
+                return params.max_memory as nextflow.util.MemoryUnit
+            else return obj
+        } catch (all) { return obj }
+    } else if (type == 'time') {
+        try {
+            if (obj.compareTo(params.max_time as nextflow.util.Duration) == 1)
+                return params.max_time as nextflow.util.Duration
+            else return obj
+        } catch (all) { return obj }
+    } else if (type == 'cpus') {
+        try {
+            return Math.min(obj, params.max_cpus as int)
+        } catch (all) { return obj }
+    }
+}

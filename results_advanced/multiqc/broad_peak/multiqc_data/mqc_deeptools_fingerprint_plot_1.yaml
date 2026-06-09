@@ -1,0 +1,1617 @@
+GM12878_OMNI_REP1:
+  '0.0': !!python/object/apply:numpy.core.multiarray.scalar
+  - &id001 !!python/object/apply:numpy.dtype
+    args:
+    - f8
+    - false
+    - true
+    state: !!python/tuple
+    - 3
+    - <
+    - null
+    - null
+    - null
+    - -1
+    - -1
+    - 0
+  - !!binary |
+    BCy0/cBsOD4=
+  '0.01009876985037086': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    cW4BHqNNIz8=
+  '0.020200059982710867': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    kYf3/BSdQj8=
+  '0.030301350115050873': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Qq9dSkO3VD8=
+  '0.040402640247390875': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8tE3nNxQYj8=
+  '0.05050393037973088': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Y0UP5sx8bD8=
+  '0.060605220512070894': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    zL+ciMZudD8=
+  '0.0707065106444109': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    hUioG4VLez8=
+  '0.08080528049478175': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    6HFhFgglgT8=
+  '0.09090657062712176': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    oWHEiYqnhD8=
+  '0.10100786075946176': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    EQDeZb4ziD8=
+  '0.11110915089180178': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    gp73QfK/iz8=
+  '0.12121044102414179': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8jwRHiZMjz8=
+  '0.1313117311564818': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    sW0V/SxskT8=
+  '0.1414130212888218': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3Y2SW2cykz8=
+  '0.1515143114211618': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    XsfeXYATlT8=
+  '0.16161308127153265': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    280Yp/Aelz8=
+  '0.17171437140387266': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    PPoSJgVTmT8=
+  '0.18181566153621267': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    cze0I0qumz8=
+  '0.1919169516685527': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    V26VGowwnj8=
+  '0.20201824180089267': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yLx7ZtdsoD8=
+  '0.21211953193323269': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    GgkPLinUoT8=
+  '0.2222208220655727': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8yjQ0txOoz8=
+  '0.23231959191594356': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8XwKh+zbpD8=
+  '0.24242088204828358': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    48FJcI97pj8=
+  '0.25252217218062356': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    mcdeNfItqD8=
+  '0.2626234623129636': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    M/mY7ePqqT8=
+  '0.2727247524453036': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    OLjvQASrqz8=
+  '0.2828260425776436': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    T/JmUEJtrT8=
+  '0.2929273327099836': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    brkYcV8wrz8=
+  '0.3030286228423236': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    RkDlSL55sD8=
+  '0.31312739269269446': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    B16nK59csT8=
+  '0.3232286828250345': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    o8WtIqw/sj8=
+  '0.3333299729573745': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    QC20Gbkisz8=
+  '0.3434312630897145': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3JS6EMYFtD8=
+  '0.35353255322205446': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Z9RmFD7ptD8=
+  '0.36363384335439447': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ujegcafVtT8=
+  '0.3737351334867345': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    kn8rF/jNtj8=
+  '0.3838364236190745': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    +hsFrQ/Stz8=
+  '0.3939351934694454': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    A6k2MGPhuD8=
+  '0.40403648360178535': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    +UX8i2T8uT8=
+  '0.41413777373412536': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    9OHgL8giuz8=
+  '0.42423906386646537': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    W8DHmJRUvD8=
+  '0.4343403539988054': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1KORreKRvT8=
+  '0.4444416441311454': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    R2P6X17avj8=
+  '0.4545429342634854': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    b6f3Dv8UwD8=
+  '0.46464170411385625': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    GxjCbf+9wD8=
+  '0.47474299424619626': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    t476+K9nwT8=
+  '0.48484428437853627': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    bFw/svkRwj8=
+  '0.4949455745108763': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    vNGoLEC/wj8=
+  '0.5050468646432162': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    plmeHUxywz8=
+  '0.5151481547755563': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    MZQd9QcrxD8=
+  '0.5252494449078963': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    nA5ORKbpxD8=
+  '0.5353507350402363': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    j6NwzQquxT8=
+  '0.5454495048906072': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    jIO61Cp4xj8=
+  '0.5555507950229471': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ATng22ZIxz8=
+  '0.5656520851552872': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    o9JtF5IeyD8=
+  '0.5757533752876272': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    mDTnksX6yD8=
+  '0.5858546654199672': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    lhgaI/vayT8=
+  '0.5959559555523072': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    QJlmy728yj8=
+  '0.6060572456846472': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    iZML0GOfyz8=
+  '0.6161560155350181': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    sbsmArSEzD8=
+  '0.626257305667358': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Gpq959txzT8=
+  '0.6363585957996981': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    oAmA5fxmzj8=
+  '0.6464598859320381': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    FPwVQy5kzz8=
+  '0.6565611760643781': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    0J2Uu8E00D8=
+  '0.6666624661967181': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    fDFL1ne70D8=
+  '0.676763756329058': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    u8D69kRG0T8=
+  '0.6868650464613981': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3GTC+17T0T8=
+  '0.696963816311769': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    H4PZDKZi0j8=
+  '0.7070651064441089': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    HcTgNr/20j8=
+  '0.717166396576449': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    qUxjO9yP0z8=
+  '0.7272676867087889': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    iTsoeA8u1D8=
+  '0.737368976841129': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    KyyvNnTR1D8=
+  '0.747470266973469': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Jo2u4Zl51T8=
+  '0.757571557105809': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    CFjBnIYk1j8=
+  '0.767672847238149': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8QU9S6nV1j8=
+  '0.7777716170885198': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    exlIBbuN1z8=
+  '0.7878729072208599': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    jYo6Ix9N2D8=
+  '0.7979741973531999': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    KtTWn9sS2T8=
+  '0.8080754874855399': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    nrfQj4ff2T8=
+  '0.8181767776178799': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    0fxBt9q02j8=
+  '0.82827806775022': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    peMkI4OT2z8=
+  '0.8383793578825599': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    FLbSDad63D8=
+  '0.8484781277329307': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ucMAKtBt3T8=
+  '0.8585794178652708': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    S+YeivFs3j8=
+  '0.8686807079976108': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    /VYaNbV53z8=
+  '0.8787819981299507': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    MXuyJgdL4D8=
+  '0.8888832882622908': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    HX9nm47i4D8=
+  '0.8989845783946308': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    b0ZDMGGE4T8=
+  '0.9090858685269708': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    SgSwmX4y4j8=
+  '0.9191871586593108': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    H/Qu1sDu4j8=
+  '0.9292859285096816': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    2F7u9sK74z8=
+  '0.9393872186420217': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    v7ij8y+e5D8=
+  '0.9494885087743616': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    R8nLX2Kc5T8=
+  '0.9595897989067017': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    xMbgOITB5j8=
+  '0.9696910890390417': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    FFSht7wb6D8=
+  '0.9797923791713817': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    c8BbgqTE6T8=
+  '0.9898936693037217': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Y+GkxMrv6z8=
+  '0.9999949594360618': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    AAAAAAAA8D8=
+GM12878_OMNI_REP2:
+  '0.0': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yvwr1mH+OD4=
+  '0.01009910121022912': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    9+0b6ur6Iz8=
+  '0.020200722156289135': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yNJV32yPQz8=
+  '0.03030234310234915': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    bCPD8aXRVT8=
+  '0.04040144431257827': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3/nJb1xYYz8=
+  '0.050503065258638284': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    usm0vVwXbj8=
+  '0.0606046862046983': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3PuayqmJdT8=
+  '0.07070630715075832': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    EdbIXBeYfD8=
+  '0.08080540836098743': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    oA/xECzhgT8=
+  '0.09090702930704744': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    7HgVmNB7hT8=
+  '0.10100865025310747': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    MYMozGYdiT8=
+  '0.11111027119916748': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    do07AP2+jD8=
+  '0.1212093724093966': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    iR0T7CswkD8=
+  '0.13131099335545662': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    rKIcBvcAkj8=
+  '0.14141261430151664': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    W1YjeI3ekz8=
+  '0.15151423524757665': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    URBc+H3flT8=
+  '0.16161333645780576': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    pM7p7CsDmD8=
+  '0.17171495740386578': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    GpOJMq9Fmj8=
+  '0.1818165783499258': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    LMK+u1OonD8=
+  '0.1919181992959858': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    6i59Kjkrnz8=
+  '0.20201730050621494': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    y/Fo/DXooD8=
+  '0.21211892145227496': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    jtr+ATNLoj8=
+  '0.22222054239833497': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    KEF4cxe/oz8=
+  '0.23231964360856408': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    /kunOVJEpT8=
+  '0.2424212645546241': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    2pImvMHbpj8=
+  '0.25252288550068414': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    2CtWPraEqD8=
+  '0.2626245064467441': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    djeKrCo/qj8=
+  '0.27272360765697323': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    H4kjBvgFrD8=
+  '0.2828252286030333': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ZoKEgaXQrT8=
+  '0.29292684954909326': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ZvR795Sdrz8=
+  '0.3030284704951533': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    zZkYoai1sD8=
+  '0.3131275717053824': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Tv5I6gSdsT8=
+  '0.3232291926514424': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    38BNd2qFsj8=
+  '0.33333081359750244': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    cINSBNBtsz8=
+  '0.3434324345435624': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    AkZXkTVWtD8=
+  '0.3535315357537916': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    YD+H28Y+tT8=
+  '0.3636331566998516': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    9VMrTGcvtj8=
+  '0.3737347776459116': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    01hIFaYrtz8=
+  '0.3838363985919716': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ZnHNiSczuD8=
+  '0.3939354998022007': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    a3/9e3tFuT8=
+  '0.40403712074826076': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    M3jOtZljuj8=
+  '0.41413874169432074': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    iICTQtOMuz8=
+  '0.4242378429045499': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ax9EMhnBvD8=
+  '0.4343394638506099': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    H1zCOYwAvj8=
+  '0.44444108479666994': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    aMBxcQdLvz8=
+  '0.4545427057427299': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    5IpwoKZPwD8=
+  '0.46464180695295904': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    RlAybiP8wD8=
+  '0.4747434278990191': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Q+lgv6+pwT8=
+  '0.48484504884507906': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    MHsk6ftXwj8=
+  '0.4949466697911391': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    aSoB7xQJwz8=
+  '0.5050457710013683': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    FweCR3u/wz8=
+  '0.5151473919474282': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    k4+GSQp7xD8=
+  '0.5252490128934882': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    rswnWN87xT8=
+  '0.5353506338395483': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    XY7ruCACxj8=
+  '0.5454497350497773': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1giSyhfOxj8=
+  '0.5555513559958374': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Gp4aUMyfxz8=
+  '0.5656529769418974': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8/g/TCt3yD8=
+  '0.5757545978879575': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    oi7TkzdUyT8=
+  '0.5858536990981865': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    KijL+ek2yj8=
+  '0.5959553200442466': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    +Cq2pCwdyz8=
+  '0.6060569409903066': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    NruPPcQEzD8=
+  '0.6161560422005357': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    fTPqC2nuzD8=
+  '0.6262576631465957': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Qxp9zALfzT8=
+  '0.6363592840926557': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    agADhl7Xzj8=
+  '0.6464609050387158': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    /F+KJLnXzz8=
+  '0.6565600062489448': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    rx94hQZw0D8=
+  '0.6666616271950049': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    2PN4Zif40D8=
+  '0.6767632481410649': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1TjRHWmE0T8=
+  '0.6868648690871249': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    WDruKzYU0j8=
+  '0.696963970297354': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    p1maVjKm0j8=
+  '0.7070655912434141': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1MketbM80z8=
+  '0.7171672121894741': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    kPaYvwXY0z8=
+  '0.727268833135534': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    hAS64G541D8=
+  '0.7373679343457632': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yymSUyAe1T8=
+  '0.7474695552918232': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    +eXwOk/J1T8=
+  '0.7575711762378832': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    rPzmAUp41j8=
+  '0.7676727971839432': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Iv7/85Qt1z8=
+  '0.7777718983941724': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    6icB99Hp1z8=
+  '0.7878735193402324': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    HbQoZr6t2D8=
+  '0.7979751402862924': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Mb6WEZt42T8=
+  '0.8080742414965215': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    kMD/0ERL2j8=
+  '0.8181758624425816': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Tm0xsQ4n2z8=
+  '0.8282774833886415': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8LGBV0wM3D8=
+  '0.8383791043347015': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    NjgyiHH73D8=
+  '0.8484782055449307': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3S5FDF323T8=
+  '0.8585798264909907': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    cfhgPL793j8=
+  '0.8686814474370507': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ojTN7akJ4D8=
+  '0.8787830683831107': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    LhSTV1Kc4D8=
+  '0.8888821695933399': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    XHR4yEk44T8=
+  '0.8989837905393998': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    xdbZVuTe4T8=
+  '0.9090854114854598': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3SqO2aKR4j8=
+  '0.9191870324315199': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yaoEAYhS4z8=
+  '0.929286133641749': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    RUqAhd8k5D8=
+  '0.939387754587809': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1g9xyXMM5T8=
+  '0.949489375533869': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    2Qi/Zb8N5j8=
+  '0.9595909964799291': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    /+yqsFoy5z8=
+  '0.9696900976901581': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    QNms9MqF6D8=
+  '0.9797917186362182': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    iLlO3Zod6j8=
+  '0.9898933395822782': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    IaoB2XEk7D8=
+  '0.9999949605283383': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    AAAAAAAA8D8=
+GM12878_STD_REP1:
+  '0.0': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    S9rgGwTyPj4=
+  '0.01009942056190321': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    bBbq8vvpIj8=
+  '0.02020165120187039': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    xc+o6h8GQj8=
+  '0.0303010717637736': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    hBb+ECvyUz8=
+  '0.04040330240374078': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    591Wjr6SYT8=
+  '0.05050272296564399': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    pnRAZrZSaz8=
+  '0.06060495360561116': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    qSOuyhabcz8=
+  '0.07070437416751438': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    S64ixqqDej8=
+  '0.08080660480748156': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Zaozu2IegT8=
+  '0.09090602536938476': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    jntI43wThT8=
+  '0.10100825600935194': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    RiyV2f8NiT8=
+  '0.11111048664931912': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    AeL5ubARjT8=
+  '0.12120990721122232': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    PDY9W7+MkD8=
+  '0.1313121378511895': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    klziGMuQkj8=
+  '0.14141155841309272': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    zaEiF7KUlD8=
+  '0.1515137890530599': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    I8jH1L2Ylj8=
+  '0.16161320961496312': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    FcUu7QSimD8=
+  '0.17171544025493027': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Itit+OTFmj8=
+  '0.18181486081683348': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    7lx0IVkEnT8=
+  '0.19191709145680066': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    GQbOA9hjnz8=
+  '0.20201651201870388': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    hBTspBfxoD8=
+  '0.21211874265867106': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    LY+V584/oj8=
+  '0.22222097329863824': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    gUu/fh+boz8=
+  '0.23232039386054146': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    aVmDk5EFpT8=
+  '0.24242262450050864': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    VMGGTYd/pj8=
+  '0.2525220450624118': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    a5QjXi4JqD8=
+  '0.262624275702379': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3GI5m6GiqT8=
+  '0.2727236962642822': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    shsvPRVMqz8=
+  '0.2828259269042494': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    qDb5SQUGrT8=
+  '0.2929253474661526': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    F6iaYfHPrj8=
+  '0.3030275781061198': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    f28pAEVVsD8=
+  '0.313126998668023': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    hRUiR/BKsT8=
+  '0.3232292293079902': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    7FGZndxGsj8=
+  '0.3333314599479574': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    DVZavRJFsz8=
+  '0.34343088050986054': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    6Q8HTt1DtD8=
+  '0.3535331111498277': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    le85nDBEtT8=
+  '0.36363253171173093': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    0GKsqXFEtj8=
+  '0.3737347623516981': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    fULf98REtz8=
+  '0.38383418291360133': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    GmX/drhGuD8=
+  '0.3939364135535685': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    RvjRVb5IuT8=
+  '0.4040358341154717': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    4xry1LFKuj8=
+  '0.4141380647554389': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Dq7Es7dMuz8=
+  '0.4242374853173421': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    rNDkMqtOvD8=
+  '0.4343397159573093': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    lBnpdOtVvT8=
+  '0.4444419465972765': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1cJHYj5pvj8=
+  '0.4545413671591797': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    sT86RwmJvz8=
+  '0.4646435977991469': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    7VSHunFawD8=
+  '0.4747430183610501': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    4DTxQvP1wD8=
+  '0.4848452490010173': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    wy6eEZSXwT8=
+  '0.49494466956292044': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    vG17a1U/wj8=
+  '0.5050469002028877': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1a3noIDtwj8=
+  '0.5151463207647908': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    XOxbxcKhwz8=
+  '0.525248551404758': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3scGGzdcxD8=
+  '0.5353479719666613': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    PaAjgw0bxT8=
+  '0.5454502026066285': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    4PoLYW/bxT8=
+  '0.5555524332465956': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    GZVMpsucxj8=
+  '0.5656518538084988': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    oOmlhy1gxz8=
+  '0.575754084448466': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    R3niCBkpyD8=
+  '0.5858535050103691': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    G1FqvLv3yD8=
+  '0.5959557356503363': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    rQrg3k7MyT8=
+  '0.6060551562122396': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    PJHI62+myj8=
+  '0.6161573868522068': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    t5rQPRWHyz8=
+  '0.6262568074141099': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1UEdnj9uzD8=
+  '0.6363590380540771': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    9Rvb0U1czT8=
+  '0.6464584586159804': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    jgTVtS9Rzj8=
+  '0.6565606892559476': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ZIQccAdNzz8=
+  '0.6666629198959148': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    sJgrnGwm0D8=
+  '0.6767623404578179': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    053trxqn0D8=
+  '0.6868645710977851': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    THIRGq0p0T8=
+  '0.6969639916596883': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    m7z+HRax0T8=
+  '0.7070662222996554': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    gJtIS3w90j8=
+  '0.7171656428615587': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    RCHmTz7P0j8=
+  '0.7272678735015259': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    TlNu+EFm0z8=
+  '0.737367294063429': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Ek/PJsgC1D8=
+  '0.7474695247033962': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    YHb3Rjmj1D8=
+  '0.7575689452652995': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    mSAcs9tH1T8=
+  '0.7676711759052667': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    gwra3bjy1T8=
+  '0.7777734065452339': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    vBOn+22k1j8=
+  '0.787872827107137': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    5T6GoHNd1z8=
+  '0.7979750577471042': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    E/ouSRgd2D8=
+  '0.8080744783090075': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    /QZlSAfj2D8=
+  '0.8181767089489747': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    7PCZzGay2T8=
+  '0.8282761295108778': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    iZ3oswyM2j8=
+  '0.838378360150845': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yJ/EDIFv2z8=
+  '0.8484777807127482': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    1CGpyZte3D8=
+  '0.8585800113527153': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    HStSs9Va3T8=
+  '0.8686794319146186': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    xEdmufZk3j8=
+  '0.8787816625545858': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    X4RYVGGA3z8=
+  '0.888883893194553': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Ek8J9YdX4D8=
+  '0.8989833137564561': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    4P5BiCj64D8=
+  '0.9090855443964233': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    FOugNASq4T8=
+  '0.9191849649583266': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    TIW+gA1p4j8=
+  '0.9292871955982938': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    pOYtH0k64z8=
+  '0.9393866161601969': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    SYMpy5oi5D8=
+  '0.9494888468001641': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ggkpgiAo5T8=
+  '0.9595882673620674': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    IF7jqVBU5j8=
+  '0.9696904980020346': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    57qewEC25z8=
+  '0.9797899185639377': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    BJByAb1j6T8=
+  '0.9898921492039049': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    5BmW5JWR6z8=
+  '0.9999943798438721': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    AAAAAAAA8D8=
+GM12878_STD_REP2:
+  '0.0': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    XsG1noiKQj4=
+  '0.010100167939113138': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    2un5zRa2Iz8=
+  '0.020200335878226276': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    UKV1M0ecQj8=
+  '0.030300503817339414': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    YY+ODPuHVD8=
+  '0.04040364940030253': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    CrTu0Q0WYj8=
+  '0.05050381733941567': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8jg31N4abD8=
+  '0.0606039852785288': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    9VJbiREkdD8=
+  '0.07070415321764194': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    f+5utixMez8=
+  '0.08080729880060505': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    iwPZ0Mq6gT8=
+  '0.0909074667397182': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    41t/waIchj8=
+  '0.10100763467883134': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    /GnEOgWRij8=
+  '0.11110780261794448': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ssoleJkQjz8=
+  '0.12121094820090758': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    rslzT0LIkT8=
+  '0.13131111614002072': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    3jE8wbcMlD8=
+  '0.14141128407913386': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    e5l+PC9Ulj8=
+  '0.151511452018247': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    GAHBt6abmD8=
+  '0.1616145976012101': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    peEHPErjmj8=
+  '0.17171476554032325': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    QklKt8EqnT8=
+  '0.1818149334794364': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    37CMMjlynz8=
+  '0.19191510141854953': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    PoznVtjcoD8=
+  '0.20201824700151264': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    MODnN70Aoj8=
+  '0.21211841494062578': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    hhZxc2kxoz8=
+  '0.22221858287973892': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    pUQLldZzpD8=
+  '0.23232172846270202': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8xwmbt/GpT8=
+  '0.24242189640181516': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    sbuv2tMppz8=
+  '0.25252206434092833': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Hbgi64edqD8=
+  '0.26262223228004145': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    sokSjcIhqj8=
+  '0.27272537786300455': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    YChaNlK2qz8=
+  '0.2828255458021177': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    UaxohctbrT8=
+  '0.29292571374123083': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    dWs2LgQSrz8=
+  '0.303025881680344': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    wxzgIvNssD8=
+  '0.3131290272633071': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    HBdksiZasT8=
+  '0.3232291952024202': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    KZEs93ZQsj8=
+  '0.3333293631415334': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yfJk1Z1Psz8=
+  '0.3434295310806465': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    qe2MHT5YtD8=
+  '0.3535326766636096': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Z/aKi/FptT8=
+  '0.36363284460272277': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    S/5QIR2Etj8=
+  '0.3737330125418359': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    GQjG8Vuitz8=
+  '0.38383318048094905': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    RmAeAUHCuD8=
+  '0.39393632606391216': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ynDfVDLjuT8=
+  '0.40403649400302527': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yDZcuwIFuz8=
+  '0.41413666194213844': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    xvzYIdMmvD8=
+  '0.42423980752510154': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ky1joydJvT8=
+  '0.43433997546421466': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    YWEEYeNsvj8=
+  '0.4444401434033278': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    MJWlHp+Qvz8=
+  '0.45454031134244094': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    f2Qjbi1awD8=
+  '0.46464345692540404': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ohw1TxbswD8=
+  '0.4747436248645172': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ibYFLvR9wT8=
+  '0.4848437928036303': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    RbhGAA4Swj8=
+  '0.4949439607427435': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    iH6fDDWtwj8=
+  '0.5050471063257066': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    vTn1ioNPwz8=
+  '0.5151472742648198': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ACM7Q4z4wz8=
+  '0.5252474422039328': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    IL2D5C2oxD8=
+  '0.535347610143046': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    BCIJKbdexT8=
+  '0.5454507557260091': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    H7XRrF4cxj8=
+  '0.5555509236651223': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    QbUqmxHhxj8=
+  '0.5656510916042354': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    geXk6QCtxz8=
+  '0.5757512595433485': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    y363YDGAyD8=
+  '0.5858544051263117': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    OH6SvixYyT8=
+  '0.5959545730654248': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    9HR2kYUxyj8=
+  '0.6060547410045379': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Fgnc3cULyz8=
+  '0.616157886587501': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    q4jp0vXmyz8=
+  '0.6262580545266142': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    2TRf4aTHzD8=
+  '0.6363582224657274': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    mjfv4TCwzT8=
+  '0.6464583904048404': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    pnybfd6gzj8=
+  '0.6565615359878035': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    BH/C3oWZzz8=
+  '0.6666617039269167': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    POGCYgpN0D8=
+  '0.6767618718660299': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    TlcbCnjR0D8=
+  '0.6868620398051429': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    9wMxbAha0T8=
+  '0.6969651853881061': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Q1mUnQzn0T8=
+  '0.7070653533272192': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    9oJmfkR30j8=
+  '0.7171655212663324': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    Cc9brosI0z8=
+  '0.7272656892054455': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    XC7frkeb0z8=
+  '0.7373688347884086': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    xCFYJ2cz1D8=
+  '0.7474690027275218': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    5u5PvKTR1D8=
+  '0.7575691706666349': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    LNR1Exh21T8=
+  '0.767669338605748': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    KrWISw0h1j8=
+  '0.7777724841887111': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    h0v4ubvS1j8=
+  '0.7878726521278243': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    SvqyYGWI1z8=
+  '0.7979728200669375': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    vO0PuoVD2D8=
+  '0.8080759656499006': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    8rD8E9oG2T8=
+  '0.8181761335890136': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    gSaa/LvS2T8=
+  '0.8282763015281268': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    r49ES3Cn2j8=
+  '0.83837646946724': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    CUFkDp+C2z8=
+  '0.8484796150502031': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    yl8dVupn3D8=
+  '0.8585797829893163': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    opGeMGxZ3T8=
+  '0.8686799509284293': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    /uaaMsBW3j8=
+  '0.8787801188675425': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    PSun6x9i3z8=
+  '0.8888832644505056': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    ex5gG0A/4D8=
+  '0.8989834323896188': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    OV4dotfW4D8=
+  '0.9090836003287319': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    BcmYzxx64T8=
+  '0.919183768267845': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    mGqwtwUr4j8=
+  '0.9292869138508081': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    kzoq343s4j8=
+  '0.9393870817899213': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    MdqTTsXB4z8=
+  '0.9494872497290344': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    NNtU4cex5D8=
+  '0.9595874176681476': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    suv3U57D5T8=
+  '0.9696905632511107': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    31zI6O0F5z8=
+  '0.9797907311902238': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    +q+NepGX6D8=
+  '0.9898908991293369': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    lI6dFiWs6j8=
+  '0.9999940447123': !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    AAAAAAAA8D8=

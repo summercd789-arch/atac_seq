@@ -1,0 +1,120 @@
+name: "acat_visualization"
+
+description: |
+  Generate IGV session XML for genome browser visualization and aggregate all
+  QC metrics into an interactive MultiQC HTML report.
+  Steps 27-28, the final stage of the ATAC-seq pipeline.
+
+keywords:
+  - atac-seq
+  - igv
+  - multiqc
+  - visualization
+  - qc-report
+
+modules:
+  - IGV
+  - MULTIQC
+  - CUSTOM_DUMPSOFTWAREVERSIONS
+
+input:
+  - name: ch_bam_files
+    description: "BAM file collection from upstream modules for IGV display."
+    type: channel
+    required: true
+  - name: ch_bigwig_files
+    description: "Normalized bigWig tracks from ACAT_COMPLEXITYQC and ACAT_MERGE_SAMPLES."
+    type: channel
+    required: true
+  - name: ch_peak_files
+    description: "Peak files from ACAT_COMPLEXITYQC and ACAT_DIFFERENTIAL."
+    type: channel
+    required: true
+  - name: ch_genome_fasta
+    description: "Reference genome FASTA for IGV session."
+    type: path
+    required: true
+  - name: ch_fastqc_reports
+    description: "FastQC reports from ACAT_QC_PROCESS."
+    type: channel
+    required: true
+  - name: ch_trim_reports
+    description: "Trim Galore reports from ACAT_QC_PROCESS."
+    type: channel
+    required: true
+  - name: ch_alignment_metrics
+    description: "Picard MarkDuplicates metrics from ACAT_HOST_REMOVAL."
+    type: channel
+    required: true
+  - name: ch_complexity_metrics
+    description: "Library complexity metrics from ACAT_COMPLEXITYQC."
+    type: channel
+    required: true
+  - name: ch_preseq_data
+    description: "Preseq complexity curves from ACAT_COMPLEXITYQC."
+    type: channel
+    required: true
+  - name: ch_flagstat_reports
+    description: "SAMtools flagstat from ACAT_HOST_REMOVAL."
+    type: channel
+    required: true
+
+output:
+  - name: igv_session
+    description: "IGV session XML file."
+    type: channel
+    pattern: "igv_session.xml"
+  - name: multiqc_report
+    description: "MultiQC HTML report."
+    type: channel
+    pattern: "multiqc_report.html"
+  - name: multiqc_data
+    description: "MultiQC data directory."
+    type: channel
+    pattern: "multiqc_data/"
+  - name: versions
+    description: "Software versions. 格式: [ path(versions.yml) ]"
+    type: channel
+
+params:
+  - name: "title"
+    label_zh: "报告标题"
+    label_en: "Report Title"
+    type: "string"
+    required: false
+    default: "ACAT-seq Analysis Report"
+    advanced: false
+    description: "MultiQC报告标题"
+    nf_param: "params.multiqc_title"
+    cli_flag: "--title"
+  - name: "config"
+    label_zh: "MultiQC配置"
+    label_en: "Config File"
+    type: "string"
+    required: false
+    default: "multiqc_config.yaml"
+    advanced: true
+    description: "MultiQC自定义配置文件"
+    nf_param: "params.multiqc_config"
+    cli_flag: "--config"
+  - name: "genome_build"
+    label_zh: "IGV基因组版本"
+    label_en: "Genome Build"
+    type: "string"
+    required: false
+    default: "hg38"
+    advanced: false
+    description: "IGV参考基因组版本标识"
+    nf_param: "params.igv_genome_build"
+    cli_flag: "igv session parameter"
+
+script: |
+  执行步骤：
+  27. IGV session file: 生成包含所有BAM/bigWig/Peak轨迹的IGV会话XML
+  28. Present QC results: MultiQC汇总所有QC指标(FASTQC, TrimGalore, SAMtools,
+      Picard, Preseq, MACS2, featureCounts, DESeq2, ATAQV)
+  → CUSTOM_DUMPSOFTWAREVERSIONS: 汇总所有工具版本
+
+dependencies:
+  upstream: [acat_qc_process, acat_host_removal, acat_merge_libraries, acat_complexityqc, acat_merge_samples, acat_differential]
+  downstream: []
