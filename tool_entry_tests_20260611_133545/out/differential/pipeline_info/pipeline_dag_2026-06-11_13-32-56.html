@@ -1,0 +1,97 @@
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<pre class="mermaid" style="text-align: center;">
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+      'primaryColor': '#B6ECE2',
+      'primaryTextColor': '#160F26',
+      'primaryBorderColor': '#065647',
+      'lineColor': '#545555',
+      'clusterBkg': '#BABCBD22',
+      'clusterBorder': '#DDDEDE',
+      'fontFamily': 'arial'
+    }
+  }
+}%%
+flowchart TB
+    subgraph " "
+    v0["Channel.fromPath"]
+    v13["macs2_gsize"]
+    v29["ch_peak_count_header_multiqc"]
+    v30["ch_frip_score_multiqc"]
+    end
+    subgraph "ATAC_DIFFERENTIAL [ATAC_DIFFERENTIAL]"
+    subgraph "ATAC_DIFFERENTIAL:CALL_ANNOTATE_PEAKS_MERGED [CALL_ANNOTATE_PEAKS_MERGED]"
+    v14(["MACS2_CALLPEAK"])
+    v24(["FRIP_SCORE"])
+    v31(["MULTIQC_CUSTOM_PEAKS"])
+    v19(( ))
+    v21(( ))
+    end
+    v11(( ))
+    v48(( ))
+    v64(( ))
+    end
+    subgraph " "
+    v15["bedgraph"]
+    v16["bed"]
+    v17["gapped_peaks"]
+    v18["peaks_xls"]
+    v32["frip_multiqc"]
+    v33["peak_count_multiqc"]
+    v49["versions"]
+    v65[" "]
+    end
+    v1(( ))
+    v0 --> v1
+    v13 --> v14
+    v11 --> v14
+    v14 --> v18
+    v14 --> v17
+    v14 --> v16
+    v14 --> v15
+    v14 --> v19
+    v14 --> v21
+    v21 --> v24
+    v24 --> v19
+    v24 --> v21
+    v29 --> v31
+    v30 --> v31
+    v21 --> v31
+    v31 --> v33
+    v31 --> v32
+    v31 --> v19
+    v48 --> v49
+    v64 --> v65
+    v1 --> v11
+    v11 --> v21
+    v19 --> v48
+    v21 --> v64
+
+</pre>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, maxTextSize: Number.MAX_SAFE_INTEGER, maxEdges: Number.MAX_SAFE_INTEGER });
+</script>
+</body>
+</html>

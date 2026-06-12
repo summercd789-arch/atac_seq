@@ -1,0 +1,7 @@
+chr	start	end	interval_id	num_peaks	num_samples	GM12878_OMNI.mLb.mkD.sorted.mRp.clN.bool	GM12878_STD.mLb.mkD.sorted.mRp.clN.bool	GM12878_OMNI.mLb.mkD.sorted.mRp.clN.fc	GM12878_STD.mLb.mkD.sorted.mRp.clN.fc	GM12878_OMNI.mLb.mkD.sorted.mRp.clN.qval	GM12878_STD.mLb.mkD.sorted.mRp.clN.qval	GM12878_OMNI.mLb.mkD.sorted.mRp.clN.pval	GM12878_STD.mLb.mkD.sorted.mRp.clN.pval	GM12878_OMNI.mLb.mkD.sorted.mRp.clN.start	GM12878_STD.mLb.mkD.sorted.mRp.clN.start	GM12878_OMNI.mLb.mkD.sorted.mRp.clN.end	GM12878_STD.mLb.mkD.sorted.mRp.clN.end	GM12878_OMNI.mLb.mkD.sorted.mRp.clN.summit	GM12878_STD.mLb.mkD.sorted.mRp.clN.summit
+chrI	56	708	Interval_1	2	2	TRUE	TRUE	6.14023	12.2426	4.55578	22.6308	9.03268	26.9544	89	56	708	650	49	185
+chrI	9464	9946	Interval_2	1	1	TRUE	FALSE	3.78746	NA	2.47603	NA	4.47437	NA	9464	NA	9946	NA	73	NA
+chrI	11607	11807	Interval_3	1	1	FALSE	TRUE	NA	2.46539	NA	1.55412	NA	2.83994	NA	11607	NA	11807	NA	100
+chrI	12517	12714	Interval_4	1	1	TRUE	FALSE	2.65112	NA	1.3683	NA	2.72926	NA	12517	NA	12714	NA	81	NA
+chrI	13103	13445	Interval_5	1	1	TRUE	FALSE	2.63466	NA	1.3683	NA	2.7006	NA	13103	NA	13445	NA	49	NA
+chrI	20639	21072	Interval_6	2	2	TRUE	TRUE	6.06013	8.54836	4.55578	11.9109	8.68579	13.6819	20734	20639	21072	21067	202	272

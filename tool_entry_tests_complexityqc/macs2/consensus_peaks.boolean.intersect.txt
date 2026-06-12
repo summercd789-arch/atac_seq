@@ -1,0 +1,3 @@
+GM12878_OMNI.mLb.mkD.sorted	3
+GM12878_OMNI.mLb.mkD.sorted&GM12878_STD.mLb.mkD.sorted	2
+GM12878_STD.mLb.mkD.sorted	1

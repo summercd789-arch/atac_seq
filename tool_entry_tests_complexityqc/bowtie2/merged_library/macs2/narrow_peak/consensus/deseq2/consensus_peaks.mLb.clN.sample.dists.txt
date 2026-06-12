@@ -1,0 +1,3 @@
+sample	GM12878_STD.mLb.mkD.sorted.bam	GM12878_OMNI.mLb.mkD.sorted.bam
+GM12878_STD.mLb.mkD.sorted.bam	0	0.718898163693993
+GM12878_OMNI.mLb.mkD.sorted.bam	0.718898163693993	0

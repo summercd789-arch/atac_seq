@@ -1,0 +1,3 @@
+sample,condition,bam
+GM12878_STD,STD,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test_merge_libraries/bwa/merged_library/GM12878_STD.mLb.mkD.sorted.bam
+GM12878_OMNI,OMNI,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test_merge_libraries/bwa/merged_library/GM12878_OMNI.mLb.mkD.sorted.bam

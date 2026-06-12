@@ -1,0 +1,162 @@
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<pre class="mermaid" style="text-align: center;">
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+      'primaryColor': '#B6ECE2',
+      'primaryTextColor': '#160F26',
+      'primaryBorderColor': '#065647',
+      'lineColor': '#545555',
+      'clusterBkg': '#BABCBD22',
+      'clusterBorder': '#DDDEDE',
+      'fontFamily': 'arial'
+    }
+  }
+}%%
+flowchart TB
+    subgraph " "
+    v0["Channel.fromPath"]
+    v15[" "]
+    v18["ch_index"]
+    v19["save_unaligned"]
+    v20["sort_bam"]
+    v49[" "]
+    v53["ch_fai"]
+    end
+    subgraph "ATAC_HOST_REMOVAL [ATAC_HOST_REMOVAL]"
+    subgraph "ATAC_HOST_REMOVAL:ALIGN_BOWTIE2 [ALIGN_BOWTIE2]"
+    v21(["BOWTIE2_ALIGN"])
+    subgraph "ATAC_HOST_REMOVAL:ALIGN_BOWTIE2:BAM_SORT_STATS_SAMTOOLS [BAM_SORT_STATS_SAMTOOLS]"
+    v26(["SAMTOOLS_SORT"])
+    v30(["SAMTOOLS_INDEX"])
+    subgraph "ATAC_HOST_REMOVAL:ALIGN_BOWTIE2:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS [BAM_STATS_SAMTOOLS]"
+    v38(["SAMTOOLS_STATS"])
+    v41(["SAMTOOLS_FLAGSTAT"])
+    v43(["SAMTOOLS_IDXSTATS"])
+    v40(( ))
+    end
+    v28(( ))
+    v34(( ))
+    end
+    v24(( ))
+    end
+    subgraph "ATAC_HOST_REMOVAL:MARKDUP_HOST [MARKDUP_HOST]"
+    v54(["PICARD_MARKDUPLICATES"])
+    v59(["SAMTOOLS_INDEX"])
+    subgraph "ATAC_HOST_REMOVAL:MARKDUP_HOST:BAM_STATS_SAMTOOLS [BAM_STATS_SAMTOOLS]"
+    v67(["SAMTOOLS_STATS"])
+    v70(["SAMTOOLS_FLAGSTAT"])
+    v73(["SAMTOOLS_IDXSTATS"])
+    v69(( ))
+    end
+    v57(( ))
+    v63(( ))
+    end
+    v16(( ))
+    v48(( ))
+    v50(( ))
+    v51(( ))
+    v79(( ))
+    end
+    subgraph " "
+    v22["fastq"]
+    v23["log_out"]
+    v27[" "]
+    v31[" "]
+    v39["ch_samtools_stats"]
+    v44["ch_samtools_idxstats"]
+    v55["markdup_metrics"]
+    v56[" "]
+    v60[" "]
+    v68["stats"]
+    v71["flagstat"]
+    v74["idxstats"]
+    v78["versions"]
+    v80[" "]
+    end
+    v1(( ))
+    v0 --> v1
+    v15 --> v16
+    v18 --> v21
+    v19 --> v21
+    v20 --> v21
+    v1 --> v21
+    v21 --> v26
+    v21 --> v23
+    v21 --> v22
+    v21 --> v24
+    v26 --> v30
+    v26 --> v27
+    v26 --> v28
+    v26 --> v34
+    v26 --> v51
+    v30 --> v31
+    v30 --> v28
+    v30 --> v34
+    v16 --> v38
+    v34 --> v38
+    v38 --> v39
+    v38 --> v40
+    v34 --> v41
+    v41 --> v40
+    v41 --> v79
+    v34 --> v43
+    v43 --> v44
+    v43 --> v40
+    v49 --> v50
+    v53 --> v54
+    v50 --> v54
+    v51 --> v54
+    v54 --> v59
+    v54 --> v56
+    v54 --> v55
+    v54 --> v57
+    v54 --> v63
+    v59 --> v60
+    v59 --> v57
+    v59 --> v63
+    v50 --> v67
+    v63 --> v67
+    v67 --> v68
+    v67 --> v69
+    v63 --> v70
+    v70 --> v71
+    v70 --> v69
+    v63 --> v73
+    v73 --> v74
+    v73 --> v69
+    v48 --> v78
+    v79 --> v80
+    v28 --> v24
+    v24 --> v48
+    v40 --> v28
+    v57 --> v48
+    v69 --> v57
+
+</pre>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, maxTextSize: Number.MAX_SAFE_INTEGER, maxEdges: Number.MAX_SAFE_INTEGER });
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+sample	Unassigned
+GM12878_OMNI_REP1.mLb.clN.sorted.annotatePeaks.txt	763
+GM12878_OMNI_REP2.mLb.clN.sorted.annotatePeaks.txt	756
+GM12878_STD_REP1.mLb.clN.sorted.annotatePeaks.txt	820
+GM12878_STD_REP2.mLb.clN.sorted.annotatePeaks.txt	567

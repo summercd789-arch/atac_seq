@@ -1,0 +1,3 @@
+"sample"	"PC1: 100% variance"	"PC2: 0% variance"
+"GM12878_STD.mLb.mkD.sorted.bam"	-0.359449081846997	2.0024487981384e-16
+"GM12878_OMNI.mLb.mkD.sorted.bam"	0.359449081846996	2.95452353446533e-16

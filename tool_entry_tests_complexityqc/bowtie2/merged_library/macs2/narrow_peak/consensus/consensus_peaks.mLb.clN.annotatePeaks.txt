@@ -1,0 +1,7 @@
+PeakID (cmd=annotatePeaks.pl consensus_peaks.mLb.clN.bed genome.chr.fa -gid -gtf genes.chr.gtf -cpu 8)	Chr	Start	End	Strand	Peak Score	Focus Ratio/Region Size	Annotation	Detailed Annotation	Distance to TSS	Nearest PromoterID	Entrez ID	Nearest Unigene	Nearest Refseq	Nearest Ensembl	Gene Name	Gene Alias	Gene Description	Gene Type
+Interval_6	chrI	20640	21072	+	0	NA	NA	NA	NA	NA								
+Interval_3	chrI	11608	11807	+	0	NA	NA	NA	NA	NA								
+Interval_5	chrI	13104	13445	+	0	NA	NA	NA	NA	NA								
+Interval_1	chrI	57	708	+	0	NA	NA	NA	NA	NA								
+Interval_4	chrI	12518	12714	+	0	NA	NA	NA	NA	NA								
+Interval_2	chrI	9465	9946	+	0	NA	NA	NA	NA	NA								

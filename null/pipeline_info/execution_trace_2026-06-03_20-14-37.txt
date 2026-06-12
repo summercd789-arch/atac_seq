@@ -1,2 +1,0 @@
-task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
-1	be/12ccd8	518630	ATAC_ADVANCED_DOWNSTREAM:FINDMOTIFSGENOME (consensus)	FAILED	0	2026-06-03 20:14:41.460	1.5s	0ms	49.3%	3.9 MB	26.4 MB	485.4 KB	15 KB

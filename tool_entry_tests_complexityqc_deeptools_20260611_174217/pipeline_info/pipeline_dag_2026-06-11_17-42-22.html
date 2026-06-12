@@ -1,0 +1,187 @@
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<pre class="mermaid" style="text-align: center;">
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+      'primaryColor': '#B6ECE2',
+      'primaryTextColor': '#160F26',
+      'primaryBorderColor': '#065647',
+      'lineColor': '#545555',
+      'clusterBkg': '#BABCBD22',
+      'clusterBorder': '#DDDEDE',
+      'fontFamily': 'arial'
+    }
+  }
+}%%
+flowchart TB
+    subgraph " "
+    v0["Channel.fromPath"]
+    v18[" "]
+    v33["ch_chrom_sizes"]
+    v44["ch_gene_bed"]
+    v49["ch_tss_bed"]
+    v69["macs2_gsize"]
+    v85["ch_peak_count_header_multiqc"]
+    v86["ch_frip_score_multiqc"]
+    v127["organism"]
+    v128["mito_name"]
+    v129["ch_tss_bed"]
+    v130["excl_regs_file"]
+    v131["ch_autosomes"]
+    end
+    subgraph " "
+    v10["ch_bam_only"]
+    v20[" "]
+    v21["complexity_metrics"]
+    v30["scale_factor"]
+    v46["scale_regions_table"]
+    v51["reference_point_table"]
+    v55["plotprofile_table"]
+    v56["plotprofile_pdf"]
+    v60["plotheatmap_table"]
+    v61["plotheatmap_pdf"]
+    v71["bedgraph"]
+    v72["bed"]
+    v73["gapped_peaks"]
+    v74["peaks_xls"]
+    v88["frip_multiqc"]
+    v89["peak_count_multiqc"]
+    v133[" "]
+    v138["qc_html"]
+    v140["versions"]
+    v142[" "]
+    end
+    subgraph "ATAC_COMPLEXITY_QC [ATAC_COMPLEXITY_QC]"
+    v19(["PICARD_COLLECTMULTIPLEMETRICS_LIB"])
+    subgraph "ATAC_COMPLEXITY_QC:BAM_TO_BIGWIG [BAM_TO_BIGWIG]"
+    v29(["BEDTOOLS_GENOMECOV"])
+    v34(["UCSC_BEDGRAPHTOBIGWIG"])
+    v31(( ))
+    end
+    subgraph "ATAC_COMPLEXITY_QC:DEEPTOOLS_PLOTS [DEEPTOOLS_PLOTS]"
+    v45(["DEEPTOOLS_COMPUTEMATRIX_SCALE_REGIONS"])
+    v50(["DEEPTOOLS_COMPUTEMATRIX_REFERENCE_POINT"])
+    v54(["DEEPTOOLS_PLOTPROFILE"])
+    v59(["DEEPTOOLS_PLOTHEATMAP"])
+    v47(( ))
+    end
+    subgraph "ATAC_COMPLEXITY_QC:CALL_ANNOTATE_PEAKS [CALL_ANNOTATE_PEAKS]"
+    v70(["MACS2_CALLPEAK"])
+    v80(["FRIP_SCORE"])
+    v87(["MULTIQC_CUSTOM_PEAKS"])
+    v75(( ))
+    v77(( ))
+    end
+    v132(["ATAQV_ATAQV_LIB"])
+    v137(["ATAQV_MKARV_LIB"])
+    v9(( ))
+    v11(( ))
+    v16(( ))
+    v22(( ))
+    v42(( ))
+    v67(( ))
+    v123(( ))
+    v136(( ))
+    v141(( ))
+    end
+    v1(( ))
+    v0 --> v1
+    v9 --> v10
+    v18 --> v19
+    v16 --> v19
+    v19 --> v21
+    v19 --> v20
+    v19 --> v22
+    v11 --> v29
+    v29 --> v34
+    v29 --> v30
+    v29 --> v31
+    v33 --> v34
+    v34 --> v31
+    v34 --> v42
+    v44 --> v45
+    v42 --> v45
+    v45 --> v54
+    v45 --> v46
+    v45 --> v47
+    v49 --> v50
+    v42 --> v50
+    v50 --> v59
+    v50 --> v51
+    v50 --> v47
+    v54 --> v56
+    v54 --> v55
+    v54 --> v47
+    v59 --> v61
+    v59 --> v60
+    v59 --> v47
+    v69 --> v70
+    v67 --> v70
+    v70 --> v74
+    v70 --> v73
+    v70 --> v72
+    v70 --> v71
+    v70 --> v75
+    v70 --> v77
+    v77 --> v80
+    v80 --> v75
+    v80 --> v77
+    v85 --> v87
+    v86 --> v87
+    v77 --> v87
+    v87 --> v89
+    v87 --> v88
+    v87 --> v75
+    v127 --> v132
+    v128 --> v132
+    v129 --> v132
+    v130 --> v132
+    v131 --> v132
+    v123 --> v132
+    v132 --> v133
+    v132 --> v22
+    v132 --> v136
+    v136 --> v137
+    v137 --> v138
+    v137 --> v22
+    v22 --> v140
+    v141 --> v142
+    v1 --> v9
+    v1 --> v11
+    v1 --> v16
+    v1 --> v67
+    v1 --> v123
+    v31 --> v22
+    v47 --> v22
+    v75 --> v22
+    v67 --> v77
+    v77 --> v123
+    v77 --> v141
+
+</pre>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, maxTextSize: Number.MAX_SAFE_INTEGER, maxEdges: Number.MAX_SAFE_INTEGER });
+</script>
+</body>
+</html>

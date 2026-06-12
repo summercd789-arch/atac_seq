@@ -1,0 +1,231 @@
+[2026-06-11 13:35:45] RUN host_removal_bwa
+Nextflow 26.04.3 is available - Please consider updating your version to it
+N E X T F L O W  ~  version 25.10.4
+Launching `atac_host_removal.nf` [scruffy_meucci] DSL2 - revision: fe94c69618
+WARN: There's no process matching config selector: CUSTOM_DUMPSOFTWAREVERSIONS
+WARN: There's no process matching config selector: SAMPLESHEET_CHECK
+WARN: There's no process matching config selector: GUNZIP_.*
+WARN: There's no process matching config selector: UNTAR_.*
+WARN: There's no process matching config selector: BWA_INDEX|BOWTIE2_BUILD|STAR_GENOMEGENERATE|CHROMAP_INDEX
+WARN: There's no process matching config selector: GFFREAD
+WARN: There's no process matching config selector: GTF2BED
+WARN: There's no process matching config selector: CUSTOM_GETCHROMSIZES
+WARN: There's no process matching config selector: TSS_EXTRACT
+WARN: There's no process matching config selector: GENOME_BLACKLIST_REGIONS
+WARN: There's no process matching config selector: GET_AUTOSOMES
+WARN: There's no process matching config selector: KHMER_UNIQUEKMERS
+WARN: There's no process matching config selector: FASTQC
+WARN: There's no process matching config selector: TRIMGALORE
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: NFCORE_ATACSEQ:ATACSEQ:.*:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_LIBRARY
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: BAMTOOLS_FILTER -- Did you mean: SAMTOOLS_INDEX?
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:SAMTOOLS_SORT
+WARN: There's no process matching config selector: BAM_REMOVE_ORPHANS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_FILTER_BAM:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: MERGED_LIBRARY_PICARD_COLLECTMULTIPLEMETRICS
+WARN: There's no process matching config selector: MERGED_LIBRARY_PRESEQ_LCEXTRAP
+WARN: There's no process matching config selector: DEEPTOOLS_COMPUTEMATRIX_SCALE_REGIONS
+WARN: There's no process matching config selector: DEEPTOOLS_COMPUTEMATRIX_REFERENCE_POINT
+WARN: There's no process matching config selector: DEEPTOOLS_PLOTPROFILE
+WARN: There's no process matching config selector: DEEPTOOLS_PLOTHEATMAP
+WARN: There's no process matching config selector: MERGED_LIBRARY_DEEPTOOLS_PLOTFINGERPRINT
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_LIBRARY_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_ATAQV
+WARN: There's no process matching config selector: MERGED_LIBRARY_ATAQV_MKARV
+WARN: There's no process matching config selector: PICARD_MERGESAMFILES_REPLICATE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_MARKDUPLICATES_PICARD:BAM_STATS_SAMTOOLS:.*
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:FRIP_SCORE
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_MACS2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:MACS2_CONSENSUS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:DESEQ2_QC
+WARN: There's no process matching config selector: .*:MERGED_REPLICATE_CONSENSUS_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: IGV
+WARN: There's no process matching config selector: MULTIQC
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:ALIGN_BWA:BWA_MEM
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:ALIGN_BOWTIE2:BOWTIE2_ALIGN
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:ALIGN_CHROMAP:CHROMAP_CHROMAP
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:ALIGN_STAR:STAR_ALIGN
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:.*:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:.*:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:MARKDUP_HOST:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: ATACSEQ:ATAC_HOST_REMOVAL:MARKDUP_HOST:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:MERGE_LIB
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:MERGE_LIB
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:MARKDUP_LIB
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:MARKDUP_LIB
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:INDEX_LIB
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:INDEX_LIB
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:FILTER_LIB:BAMTOOLS_FILTER
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:FILTER_LIB:BAMTOOLS_FILTER
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:FILTER_LIB:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:FILTER_LIB:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:FILTER_LIB:SAMTOOLS_SORT
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:FILTER_LIB:SAMTOOLS_SORT
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_REMOVE_ORPHANS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_REMOVE_ORPHANS
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_LIBRARIES:FILTER_LIB:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:PICARD_COLLECTMULTIPLEMETRICS_LIB
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:PRESEQ_LCEXTRAP_LIB
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:BAM_TO_BIGWIG:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:BAM_TO_BIGWIG:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:DEEPTOOLS_PLOTS:DEEPTOOLS_COMPUTEMATRIX_SCALE_REGIONS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:DEEPTOOLS_PLOTS:DEEPTOOLS_COMPUTEMATRIX_REFERENCE_POINT
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:DEEPTOOLS_PLOTS:DEEPTOOLS_PLOTPROFILE
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:DEEPTOOLS_PLOTS:DEEPTOOLS_PLOTHEATMAP
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:DEEPTOOLS_PLOTFINGERPRINT_LIB
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:CALL_ANNOTATE_PEAKS:MACS2_CALLPEAK
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:CALL_ANNOTATE_PEAKS:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:CALL_ANNOTATE_PEAKS:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:CALL_ANNOTATE_PEAKS:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:CONSENSUS_QUANTIFY_QC:MACS2_CONSENSUS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:CONSENSUS_QUANTIFY_QC:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:CONSENSUS_QUANTIFY_QC:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_COMPLEXITY_QC:CONSENSUS_QUANTIFY_QC:DESEQ2_QC
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:MERGE_SAM
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:MARKDUP_SAM
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:INDEX_SAM
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:SORT_SAM
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:SORTSTATS_SAM:SAMTOOLS_SORT
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:SORTSTATS_SAM:SAMTOOLS_INDEX
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:SORTSTATS_SAM:BAM_STATS_SAMTOOLS:SAMTOOLS_.*
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:BAM2BW_SAM:BEDTOOLS_GENOMECOV
+WARN: There's no process matching config selector: ATACSEQ:ATAC_MERGE_SAMPLES:BAM2BW_SAM:UCSC_BEDGRAPHTOBIGWIG
+WARN: There's no process matching config selector: ATACSEQ:ATAC_DIFFERENTIAL:CALL_ANNOTATE_PEAKS_MERGED:MACS2_CALLPEAK
+WARN: There's no process matching config selector: ATACSEQ:ATAC_DIFFERENTIAL:CALL_ANNOTATE_PEAKS_MERGED:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_DIFFERENTIAL:CALL_ANNOTATE_PEAKS_MERGED:MULTIQC_CUSTOM_PEAKS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_DIFFERENTIAL:CALL_ANNOTATE_PEAKS_MERGED:PLOT_HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_DIFFERENTIAL:CONSENSUS_QUANTIFY_QC_MERGED:MACS2_CONSENSUS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_DIFFERENTIAL:CONSENSUS_QUANTIFY_QC_MERGED:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_DIFFERENTIAL:CONSENSUS_QUANTIFY_QC_MERGED:HOMER_ANNOTATEPEAKS
+WARN: There's no process matching config selector: ATACSEQ:ATAC_DIFFERENTIAL:CONSENSUS_QUANTIFY_QC_MERGED:DESEQ2_QC
+WARN: There's no process matching config selector: ATAC_COMPLEXITY_QC:CONSENSUS_QUANTIFY_QC:SUBREAD_FEATURECOUNTS
+WARN: There's no process matching config selector: ATAC_COMPLEXITY_QC:CONSENSUS_QUANTIFY_QC:DESEQ2_QC
+WARN: Access to undefined parameter `bwa_min_score` -- Initialise it to a default value eg. `params.bwa_min_score = some_value`
+[0f/235422] Submitted process > ATAC_HOST_REMOVAL:ALIGN_BWA:BWA_MEM (SRR1822153)
+[bb/7474af] Submitted process > ATAC_HOST_REMOVAL:ALIGN_BWA:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_SORT (SRR1822153)
+[6a/8a4192] Submitted process > ATAC_HOST_REMOVAL:ALIGN_BWA:BAM_SORT_STATS_SAMTOOLS:SAMTOOLS_INDEX (SRR1822153)
+[fe/cbed0e] Submitted process > ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES (SRR1822153)
+[bb/2336aa] Submitted process > ATAC_HOST_REMOVAL:ALIGN_BWA:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_FLAGSTAT (SRR1822153)
+[53/c2c4bb] Submitted process > ATAC_HOST_REMOVAL:ALIGN_BWA:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_IDXSTATS (SRR1822153)
+[18/afba81] Submitted process > ATAC_HOST_REMOVAL:ALIGN_BWA:BAM_SORT_STATS_SAMTOOLS:BAM_STATS_SAMTOOLS:SAMTOOLS_STATS (SRR1822153)
+WARN: WARNING: SRR1822153 alignment rate is < 50% (0.0%)
+[fe/cbed0e] NOTE: Missing output file(s) `*.bam` expected by process `ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES (SRR1822153)` (note: input files are not included in the default matching set) -- Execution is retried (1)
+[ed/34f985] Re-submitted process > ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES (SRR1822153)
+[ed/34f985] NOTE: Process `ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES (SRR1822153)` terminated with an error exit status (1) -- Execution is retried (2)
+[b3/2694ad] Re-submitted process > ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES (SRR1822153)
+ERROR ~ Error executing process > 'ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES (SRR1822153)'
+
+Caused by:
+  Process `ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES (SRR1822153)` terminated with an error exit status (1)
+
+
+Command executed:
+
+  picard \
+      -Xmx26214M \
+      MarkDuplicates \
+       \
+      --INPUT SRR1822153.bam \
+      --OUTPUT SRR1822153.bam \
+      --REFERENCE_SEQUENCE genome.chr.fa \
+      --METRICS_FILE SRR1822153.MarkDuplicates.metrics.txt
+  
+  cat <<-END_VERSIONS > versions.yml
+  "ATAC_HOST_REMOVAL:MARKDUP_HOST:PICARD_MARKDUPLICATES":
+      picard: $(echo $(picard MarkDuplicates --version 2>&1) | grep -o 'Version:.*' | cut -f2- -d:)
+  END_VERSIONS
+
+Command exit status:
+  1
+
+Command output:
+  (empty)
+
+Command error:
+  INFO:    Environment variable SINGULARITYENV_NXF_TASK_WORKDIR is set, but APPTAINERENV_NXF_TASK_WORKDIR is preferred
+  INFO:    Environment variable SINGULARITYENV_NXF_DEBUG is set, but APPTAINERENV_NXF_DEBUG is preferred
+  /usr/local/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+  05:36:15.289 INFO  NativeLibraryLoader - Loading libgkl_compression.so from jar:file:/usr/local/share/picard-3.0.0-1/picard.jar!/com/intel/gkl/native/libgkl_compression.so
+  [Thu Jun 11 05:36:15 GMT 2026] MarkDuplicates --INPUT SRR1822153.bam --OUTPUT SRR1822153.bam --METRICS_FILE SRR1822153.MarkDuplicates.metrics.txt --REFERENCE_SEQUENCE genome.chr.fa --MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP 50000 --MAX_FILE_HANDLES_FOR_READ_ENDS_MAP 8000 --SORTING_COLLECTION_SIZE_RATIO 0.25 --TAG_DUPLICATE_SET_MEMBERS false --REMOVE_SEQUENCING_DUPLICATES false --TAGGING_POLICY DontTag --CLEAR_DT true --DUPLEX_UMI false --FLOW_MODE false --FLOW_QUALITY_SUM_STRATEGY false --USE_END_IN_UNPAIRED_READS false --USE_UNPAIRED_CLIPPED_END false --UNPAIRED_END_UNCERTAINTY 0 --FLOW_SKIP_FIRST_N_FLOWS 0 --FLOW_Q_IS_KNOWN_END false --FLOW_EFFECTIVE_QUALITY_THRESHOLD 15 --ADD_PG_TAG_TO_READS true --REMOVE_DUPLICATES false --ASSUME_SORTED false --DUPLICATE_SCORING_STRATEGY SUM_OF_BASE_QUALITIES --PROGRAM_RECORD_ID MarkDuplicates --PROGRAM_GROUP_NAME MarkDuplicates --READ_NAME_REGEX <optimized capture of last three ':' separated fields as numeric values> --OPTICAL_DUPLICATE_PIXEL_DISTANCE 100 --MAX_OPTICAL_DUPLICATE_SET_SIZE 300000 --VERBOSITY INFO --QUIET false --VALIDATION_STRINGENCY STRICT --COMPRESSION_LEVEL 5 --MAX_RECORDS_IN_RAM 500000 --CREATE_INDEX false --CREATE_MD5_FILE false --help false --version false --showHidden false --USE_JDK_DEFLATER false --USE_JDK_INFLATER false
+  [Thu Jun 11 05:36:15 GMT 2026] Executing as user@sr-b6 on Linux 5.15.0-179-generic amd64; OpenJDK 64-Bit Server VM 17.0.3-internal+0-adhoc..src; Deflater: Intel; Inflater: Intel; Provider GCS is not available; Picard version: Version:3.0.0
+  INFO	2026-06-11 05:36:15	MarkDuplicates	Start of doWork freeMemory: 312993344; totalMemory: 335544320; maxMemory: 27497857024
+  INFO	2026-06-11 05:36:15	MarkDuplicates	Reading input file and constructing read end information.
+  INFO	2026-06-11 05:36:15	MarkDuplicates	Will retain up to 99629916 data points before spilling to disk.
+  WARNING	2026-06-11 05:36:15	AbstractOpticalDuplicateFinderCommandLineProgram	A field field parsed out of a read name was expected to contain an integer and did not. Read name: SRR1822153.380407. Cause: String 'SRR1822153.380407' did not start with a parsable number.
+  INFO	2026-06-11 05:36:15	MarkDuplicates	Read 269 records. 5 pairs never matched.
+  INFO	2026-06-11 05:36:16	MarkDuplicates	After buildSortedReadEndLists freeMemory: 714671000; totalMemory: 1543503872; maxMemory: 27497857024
+  INFO	2026-06-11 05:36:16	MarkDuplicates	Will retain up to 859308032 duplicate indices before spilling to disk.
+  INFO	2026-06-11 05:36:19	MarkDuplicates	Traversing read pair information and detecting duplicates.
+  INFO	2026-06-11 05:36:19	MarkDuplicates	Traversing fragment information and detecting duplicates.
+  INFO	2026-06-11 05:36:19	MarkDuplicates	Sorting list of duplicate records.
+  INFO	2026-06-11 05:36:19	MarkDuplicates	After generateDuplicateIndexes freeMemory: 6126301992; totalMemory: 13035896832; maxMemory: 27497857024
+  INFO	2026-06-11 05:36:19	MarkDuplicates	Marking 2 records as duplicates.
+  INFO	2026-06-11 05:36:19	MarkDuplicates	Found 0 optical duplicate clusters.
+  INFO	2026-06-11 05:36:19	MarkDuplicates	Reads are assumed to be ordered by: coordinate
+  [Thu Jun 11 05:36:19 GMT 2026] picard.sam.markduplicates.MarkDuplicates done. Elapsed time: 0.07 minutes.
+  Runtime.totalMemory()=13035896832
+  To get help, see http://broadinstitute.github.io/picard/index.html#GettingHelp
+  Exception in thread "main" htsjdk.samtools.util.RuntimeEOFException: Premature EOF. Expected 227 but only received 215; BinaryCodec in readmode; file: SRR1822153.bam
+  	at htsjdk.samtools.util.BinaryCodec.readBytes(BinaryCodec.java:397)
+  	at htsjdk.samtools.util.BinaryCodec.readBytes(BinaryCodec.java:380)
+  	at htsjdk.samtools.BAMRecordCodec.decode(BAMRecordCodec.java:282)
+  	at htsjdk.samtools.BAMFileReader$BAMFileIterator.getNextRecord(BAMFileReader.java:880)
+  	at htsjdk.samtools.BAMFileReader$BAMFileIterator.advance(BAMFileReader.java:854)
+  	at htsjdk.samtools.BAMFileReader$BAMFileIterator.next(BAMFileReader.java:848)
+  	at htsjdk.samtools.BAMFileReader$BAMFileIterator.next(BAMFileReader.java:816)
+  	at htsjdk.samtools.SamReader$AssertingIterator.next(SamReader.java:591)
+  	at htsjdk.samtools.SamReader$AssertingIterator.next(SamReader.java:570)
+  	at picard.sam.markduplicates.MarkDuplicates.doWork(MarkDuplicates.java:339)
+  	at picard.cmdline.CommandLineProgram.instanceMain(CommandLineProgram.java:289)
+  	at picard.cmdline.PicardCommandLine.instanceMain(PicardCommandLine.java:104)
+  	at picard.cmdline.PicardCommandLine.main(PicardCommandLine.java:114)
+
+Work dir:
+  /data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/work/b3/2694adbc8feb93084760d06ae58d34
+
+Container:
+  /data-nfs/nextflow/containers/depot.galaxyproject.org-singularity-picard-3.0.0--hdfd78af_1.img
+
+Tip: you can try to figure out what's wrong by changing to the process work dir and showing the script file named `.command.sh`
+
+ -- Check '.nextflow.log' file for details
+WARN: Failed to render execution report -- see the log file for details
+WARN: Failed to render execution timeline -- see the log file for details
+[2026-06-11 13:36:20] EXIT 1 host_removal_bwa

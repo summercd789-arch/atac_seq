@@ -1,0 +1,289 @@
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<pre class="mermaid" style="text-align: center;">
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+      'primaryColor': '#B6ECE2',
+      'primaryTextColor': '#160F26',
+      'primaryBorderColor': '#065647',
+      'lineColor': '#545555',
+      'clusterBkg': '#BABCBD22',
+      'clusterBorder': '#DDDEDE',
+      'fontFamily': 'arial'
+    }
+  }
+}%%
+flowchart TB
+    subgraph " "
+    v0["Channel.fromPath"]
+    v12["Channel.fromPath"]
+    v13["Channel.fromPath"]
+    v14["Channel.fromPath"]
+    v15["Channel.fromPath"]
+    v16["Channel.fromPath"]
+    v17["Channel.fromPath"]
+    v18["Channel.fromPath"]
+    v28[" "]
+    v91["macs2_gsize"]
+    v124["ch_fasta"]
+    v130["is_narrow_peak"]
+    v136["suffix"]
+    v162["is_narrow_peak"]
+    v224["organism"]
+    v225["mito_name"]
+    v226["excl_regs_file"]
+    end
+    subgraph "ATAC_COMPLEXITY_QC [ATAC_COMPLEXITY_QC]"
+    v29(["PICARD_COLLECTMULTIPLEMETRICS_LIB"])
+    v34(["PRESEQ_LCEXTRAP_LIB"])
+    subgraph "ATAC_COMPLEXITY_QC:BAM_TO_BIGWIG [BAM_TO_BIGWIG]"
+    v44(["BEDTOOLS_GENOMECOV"])
+    v48(["UCSC_BEDGRAPHTOBIGWIG"])
+    v46(( ))
+    end
+    subgraph "ATAC_COMPLEXITY_QC:DEEPTOOLS_PLOTS [DEEPTOOLS_PLOTS]"
+    v60(["DEEPTOOLS_COMPUTEMATRIX_SCALE_REGIONS"])
+    v64(["DEEPTOOLS_COMPUTEMATRIX_REFERENCE_POINT"])
+    v68(["DEEPTOOLS_PLOTPROFILE"])
+    v73(["DEEPTOOLS_PLOTHEATMAP"])
+    v62(( ))
+    end
+    v82(["DEEPTOOLS_PLOTFINGERPRINT_LIB"])
+    subgraph "ATAC_COMPLEXITY_QC:CALL_ANNOTATE_PEAKS [CALL_ANNOTATE_PEAKS]"
+    v92(["MACS2_CALLPEAK"])
+    v102(["FRIP_SCORE"])
+    v107(["MULTIQC_CUSTOM_PEAKS"])
+    v125(["HOMER_ANNOTATEPEAKS"])
+    v131(["PLOT_MACS2_QC"])
+    v137(["PLOT_HOMER_ANNOTATEPEAKS"])
+    v97(( ))
+    v99(( ))
+    v135(( ))
+    end
+    subgraph "ATAC_COMPLEXITY_QC:CONSENSUS_QUANTIFY_QC [CONSENSUS_QUANTIFY_QC]"
+    v163(["MACS2_CONSENSUS"])
+    v170(["HOMER_ANNOTATEPEAKS"])
+    v182(["SUBREAD_FEATURECOUNTS"])
+    v203(["DESEQ2_QC"])
+    v159(( ))
+    v167(( ))
+    v174(( ))
+    end
+    v227(["ATAQV_ATAQV_LIB"])
+    v232(["ATAQV_MKARV_LIB"])
+    v20(( ))
+    v21(( ))
+    v26(( ))
+    v32(( ))
+    v56(( ))
+    v81(( ))
+    v89(( ))
+    v157(( ))
+    v219(( ))
+    v231(( ))
+    v236(( ))
+    end
+    subgraph " "
+    v30[" "]
+    v31["complexity_metrics"]
+    v35[" "]
+    v36["preseq_curve"]
+    v45["scale_factor"]
+    v61["scale_regions_table"]
+    v65["reference_point_table"]
+    v69["plotprofile_table"]
+    v70["plotprofile_pdf"]
+    v74["plotheatmap_table"]
+    v75["plotheatmap_pdf"]
+    v83[" "]
+    v84["fingerprint_matrix"]
+    v85[" "]
+    v93["bedgraph"]
+    v94["bed"]
+    v95["gapped_peaks"]
+    v96["peaks_xls"]
+    v108["frip_multiqc"]
+    v109["peak_count_multiqc"]
+    v126[" "]
+    v132["plot_macs2_qc_pdf"]
+    v133["plot_macs2_qc_txt"]
+    v138["plot_homer_annotatepeaks_tsv"]
+    v139["plot_homer_annotatepeaks_pdf"]
+    v140["plot_homer_annotatepeaks_txt"]
+    v164["consensus_intersect_txt"]
+    v165["consensus_boolean_txt"]
+    v166["consensus_pdf"]
+    v171[" "]
+    v172["homer_annotatepeaks"]
+    v183["counts_summary"]
+    v204["deseq2_qc_size_factors"]
+    v205["deseq2_qc_log"]
+    v206["deseq2_cluster"]
+    v207["deseq2_qc_dists_txt"]
+    v208["deseq2_pca"]
+    v209["deseq2_qc_pca_txt"]
+    v210["deseq2_qc_rds"]
+    v211["deseq2_qc_rdata"]
+    v212["deseq2_qc_pdf"]
+    v228[" "]
+    v233["qc_html"]
+    v235["versions"]
+    v237[" "]
+    end
+    v1(( ))
+    v0 --> v1
+    v12 --> v107
+    v13 --> v107
+    v14 --> v137
+    v15 --> v203
+    v16 --> v203
+    v17 --> v227
+    v18 --> v48
+    v28 --> v29
+    v26 --> v29
+    v29 --> v31
+    v29 --> v30
+    v29 --> v32
+    v20 --> v34
+    v34 --> v36
+    v34 --> v35
+    v34 --> v32
+    v21 --> v44
+    v44 --> v48
+    v44 --> v45
+    v44 --> v46
+    v48 --> v46
+    v48 --> v56
+    v56 --> v60
+    v60 --> v68
+    v60 --> v61
+    v60 --> v62
+    v56 --> v64
+    v64 --> v73
+    v64 --> v65
+    v64 --> v62
+    v68 --> v70
+    v68 --> v69
+    v68 --> v62
+    v73 --> v75
+    v73 --> v74
+    v73 --> v62
+    v81 --> v82
+    v82 --> v85
+    v82 --> v84
+    v82 --> v83
+    v82 --> v32
+    v91 --> v92
+    v89 --> v92
+    v92 --> v96
+    v92 --> v95
+    v92 --> v94
+    v92 --> v93
+    v92 --> v97
+    v92 --> v99
+    v99 --> v102
+    v102 --> v97
+    v102 --> v99
+    v99 --> v107
+    v107 --> v109
+    v107 --> v108
+    v107 --> v97
+    v124 --> v125
+    v124 --> v170
+    v99 --> v125
+    v125 --> v126
+    v125 --> v97
+    v125 --> v135
+    v130 --> v131
+    v99 --> v131
+    v131 --> v133
+    v131 --> v132
+    v131 --> v97
+    v136 --> v137
+    v135 --> v137
+    v137 --> v140
+    v137 --> v139
+    v137 --> v138
+    v137 --> v97
+    v162 --> v163
+    v159 --> v163
+    v163 --> v170
+    v163 --> v166
+    v163 --> v165
+    v163 --> v164
+    v163 --> v167
+    v163 --> v174
+    v170 --> v172
+    v170 --> v171
+    v170 --> v167
+    v174 --> v182
+    v182 --> v203
+    v182 --> v183
+    v182 --> v167
+    v203 --> v212
+    v203 --> v211
+    v203 --> v210
+    v203 --> v209
+    v203 --> v208
+    v203 --> v207
+    v203 --> v206
+    v203 --> v205
+    v203 --> v204
+    v203 --> v167
+    v224 --> v227
+    v225 --> v227
+    v226 --> v227
+    v219 --> v227
+    v227 --> v228
+    v227 --> v32
+    v227 --> v231
+    v231 --> v232
+    v232 --> v233
+    v232 --> v32
+    v32 --> v235
+    v236 --> v237
+    v1 --> v20
+    v1 --> v21
+    v1 --> v26
+    v1 --> v81
+    v1 --> v89
+    v1 --> v157
+    v1 --> v219
+    v46 --> v32
+    v62 --> v32
+    v97 --> v32
+    v167 --> v32
+    v89 --> v99
+    v99 --> v159
+    v99 --> v174
+    v99 --> v219
+    v99 --> v236
+    v157 --> v174
+
+</pre>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, maxTextSize: Number.MAX_SAFE_INTEGER, maxEdges: Number.MAX_SAFE_INTEGER });
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+sample,fastq_1,fastq_2,replicate,single_end,control
+GM12878_OMNI_REP1_T1,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/testdata/SRR1822157_1.fastq.gz,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/testdata/SRR1822157_2.fastq.gz,1,0,
+GM12878_OMNI_REP2_T1,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/testdata/SRR1822158_1.fastq.gz,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/testdata/SRR1822158_2.fastq.gz,2,0,
+GM12878_STD_REP1_T1,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/testdata/SRR1822153_1.fastq.gz,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/testdata/SRR1822153_2.fastq.gz,1,0,
+GM12878_STD_REP2_T1,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/testdata/SRR1822154_1.fastq.gz,/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/test-datasets-atacseq/testdata/SRR1822154_2.fastq.gz,2,0,

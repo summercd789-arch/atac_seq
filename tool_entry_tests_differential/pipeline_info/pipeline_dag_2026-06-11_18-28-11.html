@@ -1,0 +1,192 @@
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<pre class="mermaid" style="text-align: center;">
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+      'primaryColor': '#B6ECE2',
+      'primaryTextColor': '#160F26',
+      'primaryBorderColor': '#065647',
+      'lineColor': '#545555',
+      'clusterBkg': '#BABCBD22',
+      'clusterBorder': '#DDDEDE',
+      'fontFamily': 'arial'
+    }
+  }
+}%%
+flowchart TB
+    subgraph " "
+    v0["Channel.fromPath"]
+    v13["macs2_gsize"]
+    v29["ch_peak_count_header_multiqc"]
+    v30["ch_frip_score_multiqc"]
+    v48["ch_fasta"]
+    v49["ch_gtf"]
+    v55["is_narrow_peak"]
+    v61["ch_peak_annotation_header_multiqc"]
+    v62["suffix"]
+    v88["is_narrow_peak"]
+    v129["ch_deseq2_pca_header_multiqc"]
+    v130["ch_deseq2_clustering_header_multiqc"]
+    end
+    subgraph "ATAC_DIFFERENTIAL [ATAC_DIFFERENTIAL]"
+    subgraph "ATAC_DIFFERENTIAL:CALL_ANNOTATE_PEAKS_MERGED [CALL_ANNOTATE_PEAKS_MERGED]"
+    v14(["MACS2_CALLPEAK"])
+    v24(["FRIP_SCORE"])
+    v31(["MULTIQC_CUSTOM_PEAKS"])
+    v50(["HOMER_ANNOTATEPEAKS"])
+    v56(["PLOT_MACS2_QC"])
+    v63(["PLOT_HOMER_ANNOTATEPEAKS"])
+    v19(( ))
+    v21(( ))
+    v60(( ))
+    end
+    subgraph "ATAC_DIFFERENTIAL:CONSENSUS_QUANTIFY_QC_MERGED [CONSENSUS_QUANTIFY_QC_MERGED]"
+    v89(["MACS2_CONSENSUS"])
+    v96(["HOMER_ANNOTATEPEAKS"])
+    v108(["SUBREAD_FEATURECOUNTS"])
+    v131(["DESEQ2_QC"])
+    v85(( ))
+    v93(( ))
+    v100(( ))
+    end
+    v11(( ))
+    v68(( ))
+    v83(( ))
+    v144(( ))
+    end
+    subgraph " "
+    v15["bedgraph"]
+    v16["bed"]
+    v17["gapped_peaks"]
+    v18["peaks_xls"]
+    v32["frip_multiqc"]
+    v33["peak_count_multiqc"]
+    v51[" "]
+    v57["plot_macs2_qc_pdf"]
+    v58["plot_macs2_qc_txt"]
+    v64["plot_homer_annotatepeaks_tsv"]
+    v65["plot_homer_annotatepeaks_pdf"]
+    v66["plot_homer_annotatepeaks_txt"]
+    v90["consensus_intersect_txt"]
+    v91["consensus_boolean_txt"]
+    v92["consensus_pdf"]
+    v97[" "]
+    v98["homer_annotatepeaks"]
+    v109["counts_summary"]
+    v132["deseq2_qc_size_factors"]
+    v133["deseq2_qc_log"]
+    v134["deseq2_cluster"]
+    v135["deseq2_qc_dists_txt"]
+    v136["deseq2_pca"]
+    v137["deseq2_qc_pca_txt"]
+    v138["deseq2_qc_rds"]
+    v139["deseq2_qc_rdata"]
+    v140["deseq2_qc_pdf"]
+    v143["versions"]
+    v145[" "]
+    end
+    v1(( ))
+    v0 --> v1
+    v13 --> v14
+    v11 --> v14
+    v14 --> v18
+    v14 --> v17
+    v14 --> v16
+    v14 --> v15
+    v14 --> v19
+    v14 --> v21
+    v21 --> v24
+    v24 --> v19
+    v24 --> v21
+    v29 --> v31
+    v30 --> v31
+    v21 --> v31
+    v31 --> v33
+    v31 --> v32
+    v31 --> v19
+    v48 --> v50
+    v48 --> v96
+    v49 --> v50
+    v49 --> v96
+    v21 --> v50
+    v50 --> v51
+    v50 --> v19
+    v50 --> v60
+    v55 --> v56
+    v21 --> v56
+    v56 --> v58
+    v56 --> v57
+    v56 --> v19
+    v61 --> v63
+    v62 --> v63
+    v60 --> v63
+    v63 --> v66
+    v63 --> v65
+    v63 --> v64
+    v63 --> v19
+    v88 --> v89
+    v85 --> v89
+    v89 --> v96
+    v89 --> v92
+    v89 --> v91
+    v89 --> v90
+    v89 --> v93
+    v89 --> v100
+    v96 --> v98
+    v96 --> v97
+    v96 --> v93
+    v100 --> v108
+    v108 --> v131
+    v108 --> v109
+    v108 --> v93
+    v129 --> v131
+    v130 --> v131
+    v131 --> v140
+    v131 --> v139
+    v131 --> v138
+    v131 --> v137
+    v131 --> v136
+    v131 --> v135
+    v131 --> v134
+    v131 --> v133
+    v131 --> v132
+    v131 --> v93
+    v68 --> v143
+    v144 --> v145
+    v1 --> v11
+    v1 --> v83
+    v11 --> v21
+    v19 --> v68
+    v21 --> v85
+    v21 --> v100
+    v21 --> v144
+    v93 --> v68
+    v83 --> v100
+
+</pre>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, maxTextSize: Number.MAX_SAFE_INTEGER, maxEdges: Number.MAX_SAFE_INTEGER });
+</script>
+</body>
+</html>

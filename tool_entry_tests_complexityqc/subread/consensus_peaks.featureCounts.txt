@@ -1,0 +1,8 @@
+# Program:featureCounts v2.0.1; Command:"featureCounts" "-F" "SAF" "-p" "-T" "8" "-a" "consensus_peaks.saf" "-s" "0" "-o" "consensus_peaks.featureCounts.txt" "GM12878_OMNI.mLb.mkD.sorted.bam" "GM12878_STD.mLb.mkD.sorted.bam" 
+Geneid	Chr	Start	End	Strand	Length	GM12878_OMNI.mLb.mkD.sorted.bam	GM12878_STD.mLb.mkD.sorted.bam
+Interval_1	chrI	56	708	+	653	29	87
+Interval_2	chrI	9464	9946	+	483	7	2
+Interval_3	chrI	11607	11807	+	201	0	2
+Interval_4	chrI	12517	12714	+	198	2	1
+Interval_5	chrI	13103	13445	+	343	2	2
+Interval_6	chrI	20639	21072	+	434	18	13

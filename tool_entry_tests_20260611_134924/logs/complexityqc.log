@@ -1,0 +1,4 @@
+[2026-06-11 13:49:26] RUN complexityqc
+/usr/bin/timeout: invalid option -- 't'
+Try '/usr/bin/timeout --help' for more information.
+[2026-06-11 13:49:26] EXIT 125 complexityqc

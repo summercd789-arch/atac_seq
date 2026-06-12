@@ -1,0 +1,6 @@
+tool	rc	log
+host_removal_bwa	1	/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/tool_entry_tests_20260611_133545/logs/host_removal_bwa.log
+merge_libraries	1	/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/tool_entry_tests_20260611_133545/logs/merge_libraries.log
+merge_samples	1	/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/tool_entry_tests_20260611_133545/logs/merge_samples.log
+complexityqc	0	/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/tool_entry_tests_20260611_133545/logs/complexityqc.log
+differential	0	/data-nfs/nextflow/apps/atacSeq/nf-core-atacseq_2.1.2/2_1_2/tool_entry_tests_20260611_133545/logs/differential.log

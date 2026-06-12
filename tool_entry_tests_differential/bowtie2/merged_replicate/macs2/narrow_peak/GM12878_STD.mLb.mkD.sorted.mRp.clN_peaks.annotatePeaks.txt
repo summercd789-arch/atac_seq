@@ -1,0 +1,4 @@
+PeakID (cmd=annotatePeaks.pl GM12878_STD.mLb.mkD.sorted.mRp.clN_peaks.narrowPeak genome.chr.fa -gtf genes.chr.gtf -cpu 8)	Chr	Start	End	Strand	Peak Score	Focus Ratio/Region Size	Annotation	Detailed Annotation	Distance to TSS	Nearest PromoterID	Entrez ID	Nearest Unigene	Nearest Refseq	Nearest Ensembl	Gene Name	Gene Alias	Gene Description	Gene Type
+GM12878_STD.mLb.mkD.sorted.mRp.clN_peak_1	chrI	57	650	+	226	NA	NA	NA	NA	NA								
+GM12878_STD.mLb.mkD.sorted.mRp.clN_peak_3	chrI	20640	21067	+	119	NA	NA	NA	NA	NA								
+GM12878_STD.mLb.mkD.sorted.mRp.clN_peak_2	chrI	11608	11807	+	15	NA	NA	NA	NA	NA								
